@@ -33,7 +33,7 @@ export default async function CoursePage({ params }: Props) {
     { icon: CalendarIcon, label: 'Length', value: course.weeks === 1 ? '1 week' : `${course.weeks} weeks` },
     { icon: ClockIcon, label: 'Time', value: `${course.hoursPerWeek} hrs / week` },
     { icon: LayersIcon, label: 'Level', value: course.level },
-    { icon: MapPinIcon, label: 'Where', value: 'Studio, Ahmedabad' }
+    { icon: MapPinIcon, label: 'Where', value: 'Ahmedabad studio' }
   ]
 
   return (
@@ -54,6 +54,10 @@ export default async function CoursePage({ params }: Props) {
           <h1 className='mt-4 text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] font-bold'>{course.title}</h1>
           <p className='text-ink-soft mt-4 text-lg leading-relaxed'>{course.summary}</p>
           {course.description && <p className='mt-4 leading-relaxed'>{course.description}</p>}
+
+          <Link href={`/enquire?course=${course.slug}`} className='bg-gold mt-6 inline-flex h-12 w-full items-center justify-center rounded-full font-semibold lg:hidden'>
+            Enquire about this course
+          </Link>
 
           <dl className='mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4'>
             {facts.map(f => (

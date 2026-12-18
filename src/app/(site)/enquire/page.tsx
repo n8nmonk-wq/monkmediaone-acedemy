@@ -28,6 +28,26 @@ export default async function EnquirePage({ searchParams }: Props) {
   const requested = sp.course ?? sp.interest ?? (sp.path ? `path-${sp.path}` : undefined)
   const defaultInterest = options.some(o => o.value === requested) ? requested : 'not-sure'
 
+  const contacts = (
+    <ul className='mt-10 grid gap-4 max-lg:mt-0'>
+      {[
+        { icon: PhoneIcon, label: CONTACT.phone, href: CONTACT.phoneHref },
+        { icon: MessageCircleIcon, label: 'Chat on WhatsApp', href: CONTACT.whatsapp, external: true },
+        { icon: MailIcon, label: CONTACT.email, href: `mailto:${CONTACT.email}` },
+        { icon: MapPinIcon, label: `${CONTACT.address} · ${CONTACT.hours}`, href: CONTACT.maps, external: true }
+      ].map(c => (
+        <li key={c.label}>
+          <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})} className='flex items-start gap-3 hover:underline'>
+            <span className='bg-gold-soft grid size-10 shrink-0 place-items-center rounded-full'>
+              <c.icon className='size-4.5' />
+            </span>
+            <span className='pt-2 text-sm'>{c.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+
   return (
     <section className='mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-20'>
       <div>
@@ -40,27 +60,12 @@ export default async function EnquirePage({ searchParams }: Props) {
           }
           lead='We will suggest the right course and batch, and share dates and fees. Most enquiries get a reply within one working day.'
         />
-        <ul className='mt-10 grid gap-4'>
-          {[
-            { icon: PhoneIcon, label: CONTACT.phone, href: CONTACT.phoneHref },
-            { icon: MessageCircleIcon, label: 'Chat on WhatsApp', href: CONTACT.whatsapp, external: true },
-            { icon: MailIcon, label: CONTACT.email, href: `mailto:${CONTACT.email}` },
-            { icon: MapPinIcon, label: `${CONTACT.address} · ${CONTACT.hours}`, href: CONTACT.maps, external: true }
-          ].map(c => (
-            <li key={c.label}>
-              <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})} className='flex items-start gap-3 hover:underline'>
-                <span className='bg-gold-soft grid size-10 shrink-0 place-items-center rounded-full'>
-                  <c.icon className='size-4.5' />
-                </span>
-                <span className='pt-2 text-sm'>{c.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className='max-lg:hidden'>{contacts}</div>
       </div>
       <div className='rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.25)] sm:p-9'>
         <EnquiryForm options={options} defaultInterest={defaultInterest} />
       </div>
+      <div className='-mt-4 lg:hidden'>{contacts}</div>
     </section>
   )
 }

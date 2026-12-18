@@ -76,8 +76,14 @@ export default function SiteHeader() {
               />
             </form>
             {NAV.map(item => (
-              <Link key={item.href} href={item.href} className='border-b border-black/5 py-3.5 text-base font-medium'>
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={pathname.startsWith(item.href) ? 'page' : undefined}
+                className={`flex items-center justify-between border-b border-black/5 py-3.5 text-base ${pathname.startsWith(item.href) ? 'font-bold' : 'font-medium'}`}
+              >
                 {item.label}
+                {pathname.startsWith(item.href) && <span className='bg-gold size-2 rounded-full' />}
               </Link>
             ))}
             <Link href='/enquire' className='bg-ink my-4 rounded-full py-3 text-center font-semibold text-white'>

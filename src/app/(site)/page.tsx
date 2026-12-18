@@ -175,12 +175,12 @@ export default async function HomePage() {
       {/* ============================ NUMBERS ============================ */}
       <section className='mx-auto max-w-7xl px-4 py-20 sm:px-6'>
         <SectionHead center eyebrow='The studio behind the Academy' title={<>You learn from a studio with a track record</>} />
-        <div className='mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+        <div className='mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4'>
           {NUMBERS.map((n, i) => (
-            <div key={n.label} className={`rounded-3xl p-6 ${i === 0 ? 'bg-ink text-white' : 'bg-white'}`}>
-              <div className='font-display text-5xl font-bold tracking-tight'>{n.value}</div>
-              <div className='mt-3 font-semibold'>{n.label}</div>
-              <p className={`mt-1 text-sm ${i === 0 ? 'text-white/70' : 'text-ink-soft'}`}>{n.note}</p>
+            <div key={n.label} className={`rounded-3xl p-4 sm:p-6 ${i === 0 ? 'bg-ink text-white' : 'bg-white'}`}>
+              <div className='font-display text-3xl font-bold tracking-tight sm:text-5xl'>{n.value}</div>
+              <div className='mt-2 text-sm font-semibold sm:mt-3 sm:text-base'>{n.label}</div>
+              <p className={`mt-1 text-xs sm:text-sm ${i === 0 ? 'text-white/70' : 'text-ink-soft'}`}>{n.note}</p>
             </div>
           ))}
         </div>
@@ -212,9 +212,9 @@ export default async function HomePage() {
             <CurvyArrow className='text-sapphire absolute -top-10 -left-8 w-24 max-lg:hidden' />
             {[
               ['founders-flea-gate.webp', "GGIS Founders' Flea entrance", '-rotate-2'],
-              ['big-ideas.webp', 'Big ideas. Young minds.', 'mt-10 rotate-2'],
+              ['big-ideas.webp', 'Big ideas. Young minds.', 'sm:mt-10 rotate-2'],
               ['partner-wall.webp', 'Partner wall with the Monk Media One logo', 'rotate-1'],
-              ['reflection.webp', "The intern's handwritten reflection", 'mt-10 -rotate-1']
+              ['reflection.webp', "The intern's handwritten reflection", 'sm:mt-10 -rotate-1']
             ].map(([file, alt, cls]) => (
               <div key={file} className={`overflow-hidden rounded-2xl border-4 border-white shadow-lg ${cls}`}>
                 <Image src={`/img/event/${file}`} alt={alt} width={640} height={640} className='aspect-square object-cover' />
@@ -255,9 +255,11 @@ export default async function HomePage() {
               Browse all {courses.length} courses <ArrowRightIcon className='size-4' />
             </Link>
           </div>
-          <div className='mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+          <div className='mt-10 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-2 no-scrollbar'>
             {featured.map(c => (
-              <CourseCard key={c.slug} course={c} />
+              <div key={c.slug} className='max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start flex'>
+                <CourseCard course={c} />
+              </div>
             ))}
           </div>
         </div>
@@ -270,9 +272,9 @@ export default async function HomePage() {
           title='Taught by people who still do the job'
           lead='Every mentor works on client projects at Monk Media One. You learn the way the work is really done, with the shortcuts and the standards.'
         />
-        <div className='mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4'>
+        <div className='mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-2 no-scrollbar'>
           {MENTORS.map(m => (
-            <div key={m.role} className='overflow-hidden rounded-3xl bg-white'>
+            <div key={m.role} className='overflow-hidden rounded-3xl bg-white max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start'>
               <div className='relative aspect-[4/3]'>
                 <Image src={m.img} alt='' fill sizes='(min-width: 1024px) 25vw, 50vw' className='object-cover' />
               </div>

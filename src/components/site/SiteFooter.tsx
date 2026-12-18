@@ -7,9 +7,9 @@ import { Stripes } from '@/components/site/Doodles'
 export default function SiteFooter() {
   return (
     <footer className='relative overflow-hidden border-t border-black/5 bg-white'>
-      <Stripes className='pointer-events-none absolute -right-6 -bottom-6 w-44 opacity-90 max-sm:w-28' />
-      <div className='relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]'>
-        <div>
+      <Stripes className='pointer-events-none absolute -top-6 -right-8 w-28 opacity-90 max-sm:w-20' />
+      <div className='relative mx-auto grid max-w-7xl gap-10 px-4 py-14 max-md:grid-cols-2 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]'>
+        <div className='max-md:col-span-2'>
           <Brand />
           <p className='text-ink-soft mt-4 max-w-xs text-sm leading-relaxed'>
             The learning side of Monk Media One, an award-winning creative and technology studio in Ahmedabad since 2017.
@@ -54,7 +54,7 @@ export default function SiteFooter() {
             </li>
           </ul>
         </div>
-        <div>
+        <div className='max-md:col-span-2'>
           <h2 className='text-ink-soft mb-4 text-xs font-semibold tracking-[0.14em] uppercase'>Visit the studio</h2>
           <ul className='space-y-2.5 text-sm'>
             <li>
@@ -76,7 +76,7 @@ export default function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className='text-ink-soft relative mx-auto flex max-w-7xl flex-wrap justify-between gap-2 border-t border-black/5 px-4 py-5 text-xs sm:px-6'>
+      <div className='text-ink-soft relative mx-auto flex max-w-7xl flex-wrap justify-between gap-2 border-t border-black/5 px-4 py-5 pr-20 text-xs sm:px-6 sm:pr-24'>
         <span>© {new Date().getFullYear()} Monk Media One. All rights reserved.</span>
         <span>academy.monkmediaone.tech</span>
       </div>

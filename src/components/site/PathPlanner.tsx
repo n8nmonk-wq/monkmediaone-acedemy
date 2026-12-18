@@ -112,18 +112,18 @@ export default function PathPlanner({ courses }: { courses: Course[] }) {
         <ol className='mt-3 flex flex-col gap-3'>
           {plan.stages.map((s, i) => (
             <li key={s.course.slug}>
-              <Link href={`/courses/${s.course.slug}`} className='hover:border-ink flex items-center gap-4 rounded-2xl border border-black/5 p-4 transition-colors'>
+              <Link href={`/courses/${s.course.slug}`} className='hover:border-ink flex items-center gap-3 rounded-2xl border border-black/5 p-3.5 transition-colors sm:gap-4 sm:p-4'>
                 <span className={`${COLORS[i % COLORS.length]} grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold ${i === 0 ? 'text-ink' : 'text-white'}`}>
                   {i + 1}
                 </span>
                 <span className='min-w-0 flex-1'>
-                  <span className='block truncate font-semibold'>{s.course.title}</span>
+                  <span className='block leading-snug font-semibold'>{s.course.title}</span>
                   <span className='text-ink-soft text-xs'>
                     {s.hours} hrs · {s.course.level}
                   </span>
                 </span>
                 <span className='text-ink-soft shrink-0 text-xs font-medium tabular-nums'>
-                  {s.from === s.to ? `Week ${s.from}` : `Weeks ${s.from}–${s.to}`}
+                  {s.from === s.to ? `Wk ${s.from}` : `Wk ${s.from}–${s.to}`}
                 </span>
               </Link>
             </li>

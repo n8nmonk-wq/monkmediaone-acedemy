@@ -12,7 +12,7 @@ export default function CourseCard({ course: c }: { course: Course }) {
   return (
     <Link
       href={`/courses/${c.slug}`}
-      className='group flex flex-col overflow-hidden rounded-3xl border border-black/5 bg-white transition-all hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]'
+      className='group flex w-full flex-col overflow-hidden rounded-3xl border border-black/5 bg-white transition-all hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]'
     >
       <div className='relative aspect-[16/10] overflow-hidden bg-black/5'>
         <Image
