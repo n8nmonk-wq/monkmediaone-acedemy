@@ -37,12 +37,14 @@ const MENTORS = [
 const FORMATS = [
   {
     name: 'Workshop',
+    interest: 'not-sure',
     length: '1 day – 3 weeks',
     text: 'A focused, hands-on taster. Great for trying a field before committing, or for a school or college group.',
     points: ['Small groups', 'One finished piece', 'On campus or in studio']
   },
   {
     name: 'Course',
+    interest: 'not-sure',
     length: '3 – 6 weeks',
     text: 'The core of the Academy. Weekly sessions with a mentor, real-style briefs and reviews.',
     points: ['Mentor reviews every week', 'Portfolio-ready work', 'Mentor-signed certificate'],
@@ -50,6 +52,7 @@ const FORMATS = [
   },
   {
     name: 'Studio internship',
+    interest: 'studio-internship',
     length: '7 days, full time',
     text: 'Join the team for a week. The programme our first intern took, with school approval supported.',
     points: ['A desk and a named mentor', 'Hour logs for your school', 'Showcase at the end']
@@ -114,32 +117,32 @@ export default async function HomePage() {
             </div>
             <Sparkle className='text-ink absolute top-[4%] left-[6%] size-9' />
             <Burst className='text-coral absolute right-[2%] bottom-[22%] size-10' />
-            <Squiggle className='text-sapphire absolute top-[2%] right-[8%] w-24' />
+            <Squiggle className='text-sapphire absolute top-[2%] right-[8%] w-24 max-sm:hidden' />
 
-            <div className='float-y absolute top-[14%] -left-2 max-w-[230px] rounded-2xl bg-white p-3.5 shadow-lg sm:-left-6'>
+            <div className='float-y absolute top-[16%] -left-1 max-w-[150px] rounded-2xl bg-white p-2.5 shadow-lg sm:top-[14%] sm:-left-6 sm:max-w-[230px] sm:p-3.5'>
               <div className='flex items-center justify-between text-xs'>
                 <span className='flex items-center gap-1.5 font-semibold'>
                   <span className='bg-sapphire grid size-5 place-items-center rounded-full text-[0.6rem] text-white'>M</span>
                   Mentor note
                 </span>
-                <span className='text-ink-soft font-mono'>00:12</span>
+                <span className='text-ink-soft font-mono max-sm:hidden'>00:12</span>
               </div>
-              <p className='mt-2 text-sm leading-snug font-medium'>Cut on the beat, not on the word. Try it again from the hook.</p>
+              <p className='mt-1.5 text-xs leading-snug font-medium sm:mt-2 sm:text-sm'>Cut on the beat, not on the word.<span className='max-sm:hidden'> Try it again from the hook.</span></p>
             </div>
 
-            <div className='float-y-slow absolute top-[8%] -right-1 rounded-2xl bg-white px-3.5 py-2.5 shadow-lg sm:-right-4'>
+            <div className='float-y-slow absolute top-[2%] -right-1 rounded-2xl bg-white px-3 py-2 shadow-lg sm:top-[8%] sm:-right-4 sm:px-3.5 sm:py-2.5'>
               <div className='flex items-center gap-1.5 text-sm font-semibold'>
-                <StarIcon className='fill-gold text-gold size-4' /> 4.9 Google rating
+                <StarIcon className='fill-gold text-gold size-4' /> 4.9<span className='max-sm:hidden'> Google rating</span><span className='sm:hidden'> on Google</span>
               </div>
-              <p className='text-ink-soft text-xs'>450+ clients · since 2017</p>
+              <p className='text-ink-soft text-xs max-sm:hidden'>450+ clients · since 2017</p>
             </div>
 
-            <div className='float-y absolute right-0 bottom-[6%] left-[18%] flex items-center gap-3 rounded-2xl bg-white p-3 shadow-lg sm:left-[24%]'>
-              <span className='bg-ink grid size-10 shrink-0 place-items-center rounded-full text-white'>
+            <div className='float-y absolute right-0 bottom-[1%] left-[30%] flex items-center gap-2.5 rounded-2xl bg-white p-2 shadow-lg sm:bottom-[6%] sm:left-[24%] sm:gap-3 sm:p-3'>
+              <span className='bg-ink grid size-8 shrink-0 place-items-center rounded-full text-white sm:size-10'>
                 <PlayIcon className='size-4 fill-white' />
               </span>
               <div className='min-w-0 flex-1'>
-                <p className='truncate text-sm font-semibold'>Product reel · final cut</p>
+                <p className='truncate text-xs font-semibold sm:text-sm'>Product reel · final cut</p>
                 <div className='mt-1.5 h-1.5 overflow-hidden rounded-full bg-black/10'>
                   <div className='bg-gold h-full w-3/4 rounded-full' />
                 </div>
@@ -364,7 +367,7 @@ export default async function HomePage() {
               </div>
               <p className='mt-1 text-sm font-semibold'>{f.length}</p>
               <p className={`mt-4 text-sm leading-relaxed ${f.highlight ? 'text-ink' : 'text-ink-soft'}`}>{f.text}</p>
-              <ul className='mt-5 grid gap-2 text-sm'>
+              <ul className='mt-5 grid gap-2.5 text-sm'>
                 {f.points.map(p => (
                   <li key={p} className='flex gap-2'>
                     <span aria-hidden='true'>✦</span>
@@ -372,12 +375,16 @@ export default async function HomePage() {
                   </li>
                 ))}
               </ul>
-              <Link
-                href='/enquire'
-                className={`mt-auto inline-flex h-11 items-center justify-center rounded-full pt-0 text-sm font-semibold ${f.highlight ? 'bg-ink text-white' : 'border-ink border'} mt-7`}
-              >
-                Ask about dates &amp; fees
-              </Link>
+              <div className='mt-auto pt-7'>
+                <Link
+                  href={`/enquire?interest=${f.interest}`}
+                  className={`inline-flex h-12 w-full items-center justify-center rounded-full text-sm font-semibold transition-colors ${
+                    f.highlight ? 'bg-ink hover:bg-ink/85 text-white' : 'border-ink hover:bg-ink border-2 hover:text-white'
+                  }`}
+                >
+                  Ask about dates &amp; fees
+                </Link>
+              </div>
             </div>
           ))}
         </div>
