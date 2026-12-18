@@ -1,0 +1,58 @@
+export const CONTACT = {
+  phone: '+91 88668 19349',
+  phoneHref: 'tel:+918866819349',
+  email: 'hello@monkmediaone.com',
+  whatsapp: 'https://wa.me/918866819349?text=Hi%20Monk%20Media%20One%20Academy!%20I%27d%20like%20to%20know%20more.',
+  address: '1239, Sun Gravitas, Shyamal Cross Road, Shyamal, Ahmedabad 380015',
+  hours: 'Mon–Sat, 10am–7pm',
+  maps: 'https://maps.google.com/?q=Sun+Gravitas+Shyamal+Cross+Road+Ahmedabad'
+}
+
+export const SOCIALS = [
+  { label: 'Instagram', href: 'https://www.instagram.com/monkmediaone/' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@monkmediaone' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/monk-media-one/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/monkmediaone' }
+]
+
+export const NAV = [
+  { label: 'Courses', href: '/courses' },
+  { label: 'Paths', href: '/paths' },
+  { label: 'Our story', href: '/about' },
+  { label: 'For schools', href: '/for-schools' }
+]
+
+export const CATEGORY_STYLE: Record<string, { dot: string; chip: string }> = {
+  Video: { dot: 'bg-gold', chip: 'bg-gold-soft text-ink' },
+  '3D': { dot: 'bg-sapphire', chip: 'bg-sapphire-soft text-sapphire' },
+  Design: { dot: 'bg-coral', chip: 'bg-coral-soft text-coral' },
+  Social: { dot: 'bg-sapphire', chip: 'bg-sapphire-soft text-sapphire' },
+  AI: { dot: 'bg-coral', chip: 'bg-coral-soft text-coral' }
+}
+
+export const FAQS = [
+  {
+    q: 'Who are the courses for?',
+    a: 'Anyone who wants to make things people watch: school and college students, people starting a creative career, and professionals adding video, 3D or AI to their skills. Our first intern was in Grade 7; most learners are older. Levels go by skill, not age.'
+  },
+  {
+    q: 'Do I need experience or my own equipment?',
+    a: 'No experience is needed for Starter courses. Studio sessions use our workstations; phone-based workshops work with any recent smartphone. Each course page lists exactly what you need.'
+  },
+  {
+    q: 'Where do classes happen?',
+    a: 'At the Monk Media One studio on Shyamal Cross Road, Ahmedabad. Workshops for schools and colleges can run on campus.'
+  },
+  {
+    q: 'What about learners under 18?',
+    a: 'We take written consent from a parent or guardian before anyone under 18 joins. For school-approved internships we also coordinate with the school and share hour logs and a named mentor.'
+  },
+  {
+    q: 'What does it cost?',
+    a: 'Fees depend on the format and length. Send an enquiry and we will share the current batch dates and fees, usually within one working day.'
+  },
+  {
+    q: 'Do I get a certificate?',
+    a: 'Yes, a mentor-signed certificate with a record of what you finished. More useful: the work itself, which you keep for your portfolio.'
+  }
+]

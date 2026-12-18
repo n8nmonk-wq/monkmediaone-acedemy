@@ -1,0 +1,209 @@
+[
+  {
+    "slug": "studio-internship",
+    "title": "7-Day Studio Internship",
+    "summary": "A week inside the Monk Media One studio: a mentor, a desk, live-style briefs and a showcase at the end.",
+    "description": "The programme that started the Academy. You join the team for seven days, work on real tools beside our editors and designers, and finish with a piece you present. School-approved placements are supported, with hour logs and a named mentor.",
+    "category": "Video",
+    "level": "Starter",
+    "format": "Studio internship",
+    "weeks": 1,
+    "hoursPerWeek": 49,
+    "image": "/img/work/20.jpg",
+    "modules": [
+      "Day 1: The studio, the tools and your brief",
+      "Days 2–3: AI-assisted editing on real footage",
+      "Days 4–5: A brand product ad reel, start to finish",
+      "Day 6: Blender + AI shots inside video",
+      "Day 7: Polish, review and showcase"
+    ],
+    "outcomes": [
+      "A finished product reel",
+      "A mentor-signed hours record",
+      "A showcase presentation"
+    ],
+    "badge": "Where it began",
+    "featured": true,
+    "published": true,
+    "updatedAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ai-video-editing",
+    "title": "AI Video Editing",
+    "summary": "Cut, colour, caption and sound-design faster with AI tools, then learn the taste tools can't give you.",
+    "description": "From rough footage to a finished edit. You learn the editing workflow our studio uses on client work, where AI saves time, and where your judgement still makes the cut.",
+    "category": "Video",
+    "level": "Starter",
+    "format": "Course",
+    "weeks": 4,
+    "hoursPerWeek": 6,
+    "image": "/img/work/14.webp",
+    "modules": [
+      "Story first: cutting for attention",
+      "AI rough cuts and transcripts",
+      "Colour and captions",
+      "Sound design and music",
+      "Final edit review"
+    ],
+    "outcomes": [
+      "Three finished edits",
+      "A repeatable editing workflow"
+    ],
+    "badge": "Most popular",
+    "featured": true,
+    "published": true,
+    "updatedAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "slug": "product-ad-reels",
+    "title": "Product Ad Reels",
+    "summary": "Write a hook, shoot a product and edit a 30-second reel that sells, on briefs like the ones brands send us.",
+    "description": "A brief-driven course. Each week you receive a product brief, plan the hook, shoot on whatever camera you have, and cut a reel that gets reviewed the way a client would review it.",
+    "category": "Video",
+    "level": "Builder",
+    "format": "Course",
+    "weeks": 4,
+    "hoursPerWeek": 6,
+    "image": "/img/work/1.webp",
+    "modules": [
+      "Reading a brand brief",
+      "Hooks and scripts",
+      "Shooting products",
+      "Editing for retention",
+      "Client-style review"
+    ],
+    "outcomes": [
+      "Two portfolio-ready ad reels",
+      "Experience taking client feedback"
+    ],
+    "featured": true,
+    "published": true,
+    "updatedAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "title": "Blender + AI",
+    "slug": "blender-ai",
+    "summary": "Model, light and render simple 3D product shots, then use AI to blend them into live footage.",
+    "description": "3D without the fear. You build simple product models in Blender, light and render them, and composite them into video with AI-assisted tools.",
+    "category": "3D",
+    "level": "Builder",
+    "format": "Course",
+    "weeks": 6,
+    "hoursPerWeek": 6,
+    "image": "/img/work/VideoStrategy.webp",
+    "badge": "New",
+    "modules": [
+      "Blender basics",
+      "Modelling a product",
+      "Lighting and materials",
+      "Rendering",
+      "AI compositing into live footage"
+    ],
+    "outcomes": [
+      "A 3D product shot",
+      "A short mixed 3D + live-action clip"
+    ],
+    "featured": false,
+    "published": true,
+    "updatedAt": "2026-12-18T14:10:54.765Z"
+  },
+  {
+    "slug": "mobile-storytelling",
+    "title": "Mobile Storytelling",
+    "summary": "Plan a story, shoot it on any phone and edit a short film. The easiest way into filmmaking.",
+    "description": "All you need is a phone. You learn framing, sound and story structure, then shoot and edit a short film of your own.",
+    "category": "Video",
+    "level": "Starter",
+    "format": "Workshop",
+    "weeks": 3,
+    "hoursPerWeek": 4,
+    "image": "/img/work/11.webp",
+    "modules": [
+      "Story structure",
+      "Framing and light",
+      "Clean sound on a phone",
+      "Editing on mobile"
+    ],
+    "outcomes": [
+      "A finished short film"
+    ],
+    "featured": false,
+    "published": true,
+    "updatedAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "slug": "design-brand-basics",
+    "title": "Design & Brand Basics",
+    "summary": "Colour, type, layout and logos. Learn why some posters stop the scroll and others don't.",
+    "description": "The foundations every creator needs. You study real brand work, then design a mini identity and a set of social posts.",
+    "category": "Design",
+    "level": "Starter",
+    "format": "Course",
+    "weeks": 3,
+    "hoursPerWeek": 5,
+    "image": "/img/work/BrandPositioningMessaging.webp",
+    "modules": [
+      "Colour and contrast",
+      "Type that reads",
+      "Layout and grids",
+      "A mini brand identity"
+    ],
+    "outcomes": [
+      "A mini brand kit",
+      "Five social post designs"
+    ],
+    "featured": false,
+    "published": true,
+    "updatedAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "slug": "content-creation-social",
+    "title": "Content Creation for Social",
+    "summary": "Plan a calendar, script reels, read analytics and grow a page the way agencies do it for brands.",
+    "description": "Run a page like an agency runs it for a client: strategy, calendar, production, and the numbers that tell you what to change.",
+    "category": "Social",
+    "level": "Builder",
+    "format": "Course",
+    "weeks": 4,
+    "hoursPerWeek": 5,
+    "image": "/img/work/social-media-marketing.webp",
+    "modules": [
+      "Positioning a page",
+      "Content calendars",
+      "Scripting and batching",
+      "Analytics that matter"
+    ],
+    "outcomes": [
+      "A 30-day content plan",
+      "Four published reels"
+    ],
+    "featured": false,
+    "published": true,
+    "updatedAt": "2026-12-18T00:00:00.000Z"
+  },
+  {
+    "slug": "ai-tools-for-creators",
+    "title": "AI Tools for Creators",
+    "summary": "Image, voice and video generation, plus automations that remove the boring parts of creative work.",
+    "description": "A practical tour of the AI tools our studio uses on paid projects, and how to chain them into workflows that save hours each week.",
+    "category": "AI",
+    "level": "Pro",
+    "format": "Course",
+    "weeks": 3,
+    "hoursPerWeek": 5,
+    "image": "/img/work/AiAutomation.webp",
+    "modules": [
+      "Image and video generation",
+      "Voice and audio",
+      "Prompting for consistency",
+      "Automating a workflow"
+    ],
+    "outcomes": [
+      "A personal AI toolkit",
+      "One automated workflow"
+    ],
+    "featured": false,
+    "published": true,
+    "updatedAt": "2026-12-18T00:00:00.000Z"
+  }
+]

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 // Next Imports
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Inter, Space_Grotesk } from 'next/font/google'
 
 // Third-party Imports
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
@@ -17,55 +17,41 @@ import { cn } from '@/lib/utils'
 
 // Style Imports
 import './globals.css'
-import ScrollToTop from '@/components/layout/ScrollToTop'
 
-import DownloadButton from '@/components/layout/Download'
+const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
+const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] })
+const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
+const spaceGrotesk = Space_Grotesk({ variable: '--font-space-grotesk', subsets: ['latin'] })
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin']
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin']
-})
+const description =
+  'Learn AI video editing, product ad reels, Blender + AI, design and content creation inside a working creative studio. Courses, workshops and studio internships by Monk Media One, Ahmedabad.'
 
 export const metadata: Metadata = {
-  title: 'AdminCN - Free Shadcn Admin Dashboard Template',
-  description:
-    'Build modern admin dashboards faster with AdminCN Free. A free shadcn admin dashboard template built with Tailwind CSS, featuring responsive layouts and essential pages.',
-  metadataBase: new URL(`${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}`),
+  title: { default: 'Monk Media One Academy · Learn inside a working studio', template: '%s · Monk Media One Academy' },
+  description,
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'),
+  icons: { icon: '/img/favicon.png' },
   openGraph: {
-    title: 'AdminCN - Free Shadcn Admin Dashboard Template',
-    description:
-      'Build modern admin dashboards faster with AdminCN Free. A free shadcn admin dashboard template built with Tailwind CSS, featuring responsive layouts and essential pages.',
+    title: 'Monk Media One Academy',
+    description,
     type: 'website',
-    siteName: 'AdminCN',
-    url: process.env.NEXT_PUBLIC_APP_URL,
-    images: [
-      {
-        url: '/images/og-image.png',
-        type: 'image/png',
-        width: 1200,
-        height: 630,
-        alt: 'AdminCN - Free Shadcn Admin Dashboard Template'
-      }
-    ]
+    siteName: 'Monk Media One Academy',
+    images: [{ url: '/img/event/big-ideas.webp', width: 1280, height: 1280, alt: 'Monk Media One Academy' }]
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'AdminCN - Free Shadcn Admin Dashboard Template',
-    description:
-      'Build modern admin dashboards faster with AdminCN Free. A free shadcn admin dashboard template built with Tailwind CSS, featuring responsive layouts and essential pages.'
-  }
+  twitter: { card: 'summary_large_image', title: 'Monk Media One Academy', description }
 }
 
 const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
     <html
       lang='en'
-      className={cn(geistSans.variable, geistMono.variable, 'flex min-h-full w-full antialiased')}
+      className={cn(
+        geistSans.variable,
+        geistMono.variable,
+        inter.variable,
+        spaceGrotesk.variable,
+        'flex min-h-full w-full antialiased'
+      )}
       data-scroll-behavior='smooth'
       suppressHydrationWarning
     >
@@ -75,10 +61,6 @@ const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
             <TooltipProvider>{children}</TooltipProvider>
           </Providers>
         </NuqsAdapter>
-
-        <ScrollToTop />
-
-        <DownloadButton />
       </body>
     </html>
   )

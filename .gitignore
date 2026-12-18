@@ -47,3 +47,7 @@ next-env.d.ts
 # Skills
 .agent/
 .claude/
+
+# Academy data: enquiries hold personal details, keep them out of git
+/data/enquiries.json
+/data/*.tmp

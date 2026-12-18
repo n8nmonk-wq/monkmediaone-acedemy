@@ -1,24 +1,19 @@
-// React Imports
 import Link from 'next/link'
 
-// Component Imports
-import { Button } from '@/components/ui/button'
-
-// SVG Imports
-import Icon404 from '@/assets/svg/404'
-
-const NotFound = () => {
+export default function NotFound() {
   return (
-    <div className='flex h-screen w-screen flex-col items-center justify-center gap-9 p-6'>
-      <Icon404 className='h-auto w-full sm:h-120 sm:w-146' />
-      <div className='flex flex-col items-center gap-4 text-center'>
-        <p className='text-muted-foreground text-xl sm:text-2xl'>We couldn&apos;t find the page you are looking for</p>
-        <Button className='rounded-full' render={<Link href='/' />} nativeButton={false}>
-          Go back to home
-        </Button>
+    <div className='site flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center'>
+      <p className='font-display text-gold text-7xl font-bold'>404</p>
+      <h1 className='text-3xl font-bold'>This page is not on the syllabus.</h1>
+      <p className='text-ink-soft'>The link may be old, or the course may have moved.</p>
+      <div className='flex gap-3'>
+        <Link href='/' className='bg-ink rounded-full px-6 py-3 font-semibold text-white'>
+          Home
+        </Link>
+        <Link href='/courses' className='border-ink rounded-full border px-6 py-3 font-semibold'>
+          Courses
+        </Link>
       </div>
     </div>
   )
 }
-
-export default NotFound

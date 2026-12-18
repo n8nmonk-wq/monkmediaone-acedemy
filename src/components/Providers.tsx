@@ -13,7 +13,7 @@ type Props = {
 
 const Providers = ({ children, sidebarDefaultOpen }: Props) => {
   return (
-    <ThemeProvider attribute='class' defaultTheme='system' enableSystem={true}>
+    <ThemeProvider attribute='class' defaultTheme='light' enableSystem={true}>
       <TooltipProvider>
         <SidebarProvider defaultOpen={sidebarDefaultOpen}>{children}</SidebarProvider>
       </TooltipProvider>

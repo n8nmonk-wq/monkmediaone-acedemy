@@ -1,6 +1,6 @@
 const themeConfig = {
-  templateName: 'AdminCN',
-  homePageUrl: '/dashboard/orders'
+  templateName: 'MMO Academy',
+  homePageUrl: '/admin'
 } as const
 
 export default themeConfig
