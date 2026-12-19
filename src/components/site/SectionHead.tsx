@@ -1,16 +1,24 @@
 import type { ReactNode } from 'react'
 
-type Props = { eyebrow: string; title: ReactNode; lead?: ReactNode; center?: boolean; className?: string }
+type Props = {
+  eyebrow: string
+  title: ReactNode
+  lead?: ReactNode
+  center?: boolean
+  className?: string
+  as?: 'h1' | 'h2'
+}
 
-export default function SectionHead({ eyebrow, title, lead, center, className = '' }: Props) {
+/** Section heading: Kanit label, large medium-weight title, quiet lead. Reveals on scroll. */
+export default function SectionHead({ eyebrow, title, lead, center, className = '', as: Tag = 'h2' }: Props) {
   return (
-    <div className={`${center ? 'mx-auto text-center' : ''} max-w-2xl ${className}`}>
-      <span className='bg-gold-soft text-ink inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.7rem] font-semibold tracking-[0.14em] uppercase'>
-        <span className='bg-gold size-1.5 rounded-full' />
+    <div data-reveal className={`${center ? 'mx-auto text-center' : ''} max-w-3xl ${className}`}>
+      <span className={`label text-ink-soft inline-flex items-center gap-2 ${center ? 'justify-center' : ''}`}>
+        <span className='bg-brand size-1.5 rounded-full' />
         {eyebrow}
       </span>
-      <h2 className='mt-4 text-[clamp(1.8rem,4vw,2.9rem)] leading-[1.1] font-bold'>{title}</h2>
-      {lead && <p className='text-ink-soft mt-4 text-lg leading-relaxed'>{lead}</p>}
+      <Tag className={`mt-5 ${Tag === 'h1' ? 'text-[clamp(2.4rem,6vw,4.25rem)]' : 'text-[clamp(2rem,4.4vw,3.25rem)]'}`}>{title}</Tag>
+      {lead && <p className={`text-ink-soft mt-5 max-w-xl text-base leading-relaxed sm:text-[1.05rem] ${center ? 'mx-auto' : ''}`}>{lead}</p>}
     </div>
   )
 }

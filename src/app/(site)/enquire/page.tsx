@@ -29,7 +29,7 @@ export default async function EnquirePage({ searchParams }: Props) {
   const defaultInterest = options.some(o => o.value === requested) ? requested : 'not-sure'
 
   const contacts = (
-    <ul className='mt-10 grid gap-4 max-lg:mt-0'>
+    <ul className='border-line divide-line mt-12 divide-y border-y max-lg:mt-0'>
       {[
         { icon: PhoneIcon, label: CONTACT.phone, href: CONTACT.phoneHref },
         { icon: MessageCircleIcon, label: 'Chat on WhatsApp', href: CONTACT.whatsapp, external: true },
@@ -37,11 +37,9 @@ export default async function EnquirePage({ searchParams }: Props) {
         { icon: MapPinIcon, label: `${CONTACT.address} · ${CONTACT.hours}`, href: CONTACT.maps, external: true }
       ].map(c => (
         <li key={c.label}>
-          <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})} className='flex items-start gap-3 hover:underline'>
-            <span className='bg-gold-soft grid size-10 shrink-0 place-items-center rounded-full'>
-              <c.icon className='size-4.5' />
-            </span>
-            <span className='pt-2 text-sm'>{c.label}</span>
+          <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})} className='group flex items-center gap-4 py-4'>
+            <c.icon className='text-ink-faint group-hover:text-brand size-4 shrink-0 transition-colors duration-200' />
+            <span className='text-ink-soft group-hover:text-ink text-sm transition-colors duration-200'>{c.label}</span>
           </a>
         </li>
       ))}
@@ -49,23 +47,24 @@ export default async function EnquirePage({ searchParams }: Props) {
   )
 
   return (
-    <section className='mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-20'>
+    <section className='mx-auto grid w-full max-w-7xl gap-12 px-5 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20'>
       <div>
         <SectionHead
+          as='h1'
           eyebrow='Enquire'
           title={
             <>
-              Tell us what you want to <span className='brush'>make.</span>
+              Tell us what you <span className='accent'>want to make.</span>
             </>
           }
           lead='We will suggest the right course and batch, and share dates and fees. Most enquiries get a reply within one working day.'
         />
         <div className='max-lg:hidden'>{contacts}</div>
       </div>
-      <div className='rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.25)] sm:p-9'>
+      <div className='fade-up shadow-soft-lg rounded-[1.75rem] bg-white p-6 sm:p-10' style={{ '--d': '150ms' } as React.CSSProperties}>
         <EnquiryForm options={options} defaultInterest={defaultInterest} />
       </div>
-      <div className='-mt-4 lg:hidden'>{contacts}</div>
+      <div className='lg:hidden'>{contacts}</div>
     </section>
   )
 }

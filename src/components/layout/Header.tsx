@@ -19,7 +19,7 @@ import {
 import { Separator } from '@/components/ui/separator'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 
-const Header = () => {
+const Header = ({ email }: { email: string }) => {
   const pathname = usePathname()
 
   const segments = pathname.split('/').filter(Boolean)
@@ -51,7 +51,7 @@ const Header = () => {
         </div>
         <div className='flex items-center gap-1.5'>
           <ModeToggle />
-          <ProfileDropdown />
+          <ProfileDropdown email={email} />
         </div>
       </div>
     </header>

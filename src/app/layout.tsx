@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 // Next Imports
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Inter, Space_Grotesk } from 'next/font/google'
+import { Geist, Geist_Mono, Kanit, Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google'
 
 // Third-party Imports
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
@@ -20,8 +20,11 @@ import './globals.css'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] })
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
-const spaceGrotesk = Space_Grotesk({ variable: '--font-space-grotesk', subsets: ['latin'] })
+
+// Monk Media One brand fonts
+const jakarta = Plus_Jakarta_Sans({ variable: '--font-jakarta', subsets: ['latin'] })
+const playfair = Playfair_Display({ variable: '--font-playfair', subsets: ['latin'], style: ['italic'], weight: ['400', '500'] })
+const kanit = Kanit({ variable: '--font-kanit', subsets: ['latin'], weight: ['400', '500', '600'] })
 
 const description =
   'Learn AI video editing, product ad reels, Blender + AI, design and content creation inside a working creative studio. Courses, workshops and studio internships by Monk Media One, Ahmedabad.'
@@ -48,8 +51,9 @@ const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
       className={cn(
         geistSans.variable,
         geistMono.variable,
-        inter.variable,
-        spaceGrotesk.variable,
+        jakarta.variable,
+        playfair.variable,
+        kanit.variable,
         'flex min-h-full w-full antialiased'
       )}
       data-scroll-behavior='smooth'

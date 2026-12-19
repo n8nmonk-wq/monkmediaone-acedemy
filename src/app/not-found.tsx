@@ -2,15 +2,17 @@ import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <div className='site flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center'>
-      <p className='font-display text-gold text-7xl font-bold'>404</p>
-      <h1 className='text-3xl font-bold'>This page is not on the syllabus.</h1>
+    <div className='site flex min-h-screen flex-col items-center justify-center gap-5 px-5 text-center'>
+      <p className='label text-ink-faint'>Error 404</p>
+      <h1 className='text-[clamp(2.2rem,5vw,3.5rem)]'>
+        This page is <span className='accent'>not on the syllabus.</span>
+      </h1>
       <p className='text-ink-soft'>The link may be old, or the course may have moved.</p>
-      <div className='flex gap-3'>
-        <Link href='/' className='bg-ink rounded-full px-6 py-3 font-semibold text-white'>
+      <div className='mt-4 flex gap-3'>
+        <Link href='/' className='btn btn-ink'>
           Home
         </Link>
-        <Link href='/courses' className='border-ink rounded-full border px-6 py-3 font-semibold'>
+        <Link href='/courses' className='btn btn-ghost'>
           Courses
         </Link>
       </div>

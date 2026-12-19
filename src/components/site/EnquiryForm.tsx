@@ -10,7 +10,7 @@ import { LEARNER_STAGES } from '@/lib/types'
 type Option = { value: string; label: string }
 
 const input =
-  'w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-base outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/30 aria-[invalid=true]:border-coral'
+  'bg-shade w-full rounded-xl px-4 py-3 text-[0.95rem] outline-none transition-[box-shadow,background-color] duration-200 placeholder:text-ink-faint focus:bg-white focus:ring-4 focus:ring-brand/20 aria-[invalid=true]:bg-coral-tint aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-coral/40'
 
 export default function EnquiryForm({ options, defaultInterest }: { options: Option[]; defaultInterest?: string }) {
   const [state, action, pending] = useActionState(submitEnquiry, undefined)
@@ -19,9 +19,11 @@ export default function EnquiryForm({ options, defaultInterest }: { options: Opt
 
   if (state?.ok) {
     return (
-      <div className='flex flex-col items-center gap-3 rounded-3xl bg-white p-10 text-center'>
-        <CheckCircle2Icon className='text-sapphire size-12' />
-        <h3 className='text-2xl font-bold'>Thanks, we have it.</h3>
+      <div className='fade-up flex flex-col items-center gap-3 p-10 text-center'>
+        <span className='bg-leaf-tint grid size-16 place-items-center rounded-full'>
+          <CheckCircle2Icon className='text-leaf-ink size-8' />
+        </span>
+        <h3 className='mt-2 text-2xl font-medium'>Thanks, we have it.</h3>
         <p className='text-ink-soft max-w-sm'>Someone from the studio will call or WhatsApp you within one working day with batch dates and fees.</p>
       </div>
     )
@@ -29,11 +31,11 @@ export default function EnquiryForm({ options, defaultInterest }: { options: Opt
 
   const field = (name: string, label: string, el: React.ReactNode) => (
     <div className='flex flex-col gap-1.5'>
-      <label htmlFor={`f-${name}`} className='text-sm font-medium'>
+      <label htmlFor={`f-${name}`} className='text-ink-soft text-[0.8rem] font-medium'>
         {label}
       </label>
       {el}
-      {err(name) && <p className='text-coral text-sm'>{err(name)}</p>}
+      {err(name) && <p className='text-coral-ink text-xs'>{err(name)}</p>}
     </div>
   )
 
@@ -84,15 +86,15 @@ export default function EnquiryForm({ options, defaultInterest }: { options: Opt
       )}
       {/* Honeypot for bots */}
       <input type='text' name='website' tabIndex={-1} autoComplete='off' className='hidden' aria-hidden='true' />
-      {state?.error && <p className='text-coral text-sm'>{state.error}</p>}
+      {state?.error && <p className='text-coral-ink text-sm'>{state.error}</p>}
       <button
         type='submit'
         disabled={pending}
-        className='bg-ink hover:bg-ink/85 h-13 rounded-full text-base font-semibold text-white transition-colors disabled:opacity-60'
+        className='btn btn-ink btn-lg mt-2 w-full disabled:opacity-60'
       >
         {pending ? 'Sending…' : 'Send enquiry'}
       </button>
-      <p className='text-ink-soft text-xs'>We only use these details to reply to you. For learners under 18 we will also speak with a parent or guardian.</p>
+      <p className='text-ink-faint text-xs leading-relaxed'>We only use these details to reply to you. For learners under 18 we will also speak with a parent or guardian.</p>
     </form>
   )
 }

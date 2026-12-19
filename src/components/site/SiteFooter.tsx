@@ -1,84 +1,87 @@
 import Link from 'next/link'
 
+import { ArrowUpRightIcon } from 'lucide-react'
+
 import Brand from '@/components/site/Brand'
 import { CONTACT, NAV, SOCIALS } from '@/components/site/data'
-import { Stripes } from '@/components/site/Doodles'
+
+const head = 'label text-ink-faint mb-5'
+const link = 'text-ink-soft hover:text-ink text-sm transition-colors duration-200'
 
 export default function SiteFooter() {
   return (
-    <footer className='relative overflow-hidden border-t border-black/5 bg-white'>
-      <Stripes className='pointer-events-none absolute -top-6 -right-8 w-28 opacity-90 max-sm:w-20' />
-      <div className='relative mx-auto grid max-w-7xl gap-10 px-4 py-14 max-md:grid-cols-2 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]'>
-        <div className='max-md:col-span-2'>
+    <footer className='border-line mt-24 border-t sm:mt-28'>
+      <div className='mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr_1.3fr] md:gap-0'>
+        <div className='md:pr-10'>
           <Brand />
-          <p className='text-ink-soft mt-4 max-w-xs text-sm leading-relaxed'>
-            The learning side of Monk Media One, an award-winning creative and technology studio in Ahmedabad since 2017.
+          <p className='text-ink-soft mt-5 max-w-xs text-sm leading-relaxed'>
+            The learning side of Monk Media One, a creative and technology studio in Ahmedabad since 2017.
           </p>
-          <div className='mt-5 flex flex-wrap gap-2'>
+          <div className='mt-6 flex flex-wrap gap-2'>
             {SOCIALS.map(s => (
-              <a key={s.label} href={s.href} target='_blank' rel='noopener' className='hover:border-ink rounded-full border border-black/10 px-3 py-1.5 text-xs font-medium'>
+              <a key={s.label} href={s.href} target='_blank' rel='noopener' className='chip bg-shade text-ink-soft hover:text-ink transition-colors duration-200'>
                 {s.label}
               </a>
             ))}
           </div>
         </div>
-        <div>
-          <h2 className='text-ink-soft mb-4 text-xs font-semibold tracking-[0.14em] uppercase'>Academy</h2>
-          <ul className='space-y-2.5 text-sm'>
-            {NAV.map(n => (
-              <li key={n.href}>
-                <Link href={n.href} className='hover:underline'>
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href='/enquire' className='hover:underline'>
-                Enquire
-              </Link>
-            </li>
-          </ul>
+        <div className='grid grid-cols-2 gap-10 md:contents'>
+          <div className='md:border-line md:border-l md:px-10'>
+            <h2 className={head}>Academy</h2>
+            <ul className='space-y-3'>
+              {[...NAV, { label: 'Enquire', href: '/enquire' }].map(n => (
+                <li key={n.href}>
+                  <Link href={n.href} className={link}>
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className='md:border-line md:border-l md:px-10'>
+            <h2 className={head}>Monk Media One</h2>
+            <ul className='space-y-3'>
+              {[
+                ['Agency website', 'https://www.monkmediaone.com/'],
+                ['Monk Media One Tech', 'https://monkmediaone.tech/']
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <a href={href} target='_blank' rel='noopener' className={`${link} inline-flex items-center gap-1`}>
+                    {label}
+                    <ArrowUpRightIcon className='size-3.5' />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div>
-          <h2 className='text-ink-soft mb-4 text-xs font-semibold tracking-[0.14em] uppercase'>Monk Media One</h2>
-          <ul className='space-y-2.5 text-sm'>
+        <div className='md:border-line md:border-l md:pl-10'>
+          <h2 className={head}>Visit the studio</h2>
+          <ul className='space-y-3'>
             <li>
-              <a href='https://www.monkmediaone.com/' target='_blank' rel='noopener' className='hover:underline'>
-                Agency website
-              </a>
-            </li>
-            <li>
-              <a href='https://monkmediaone.tech/' target='_blank' rel='noopener' className='hover:underline'>
-                Monk Media One Tech
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div className='max-md:col-span-2'>
-          <h2 className='text-ink-soft mb-4 text-xs font-semibold tracking-[0.14em] uppercase'>Visit the studio</h2>
-          <ul className='space-y-2.5 text-sm'>
-            <li>
-              <a href={CONTACT.maps} target='_blank' rel='noopener' className='hover:underline'>
+              <a href={CONTACT.maps} target='_blank' rel='noopener' className={link}>
                 {CONTACT.address}
               </a>
             </li>
-            <li>{CONTACT.hours}</li>
+            <li className='text-ink-soft text-sm'>{CONTACT.hours}</li>
             <li>
-              <a href={CONTACT.phoneHref} className='hover:underline'>
+              <a href={CONTACT.phoneHref} className={link}>
                 {CONTACT.phone}
               </a>
             </li>
             <li>
-              <a href={`mailto:${CONTACT.email}`} className='hover:underline'>
+              <a href={`mailto:${CONTACT.email}`} className={link}>
                 {CONTACT.email}
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <div className='text-ink-soft relative mx-auto flex max-w-7xl flex-wrap justify-between gap-2 border-t border-black/5 px-4 py-5 pr-20 text-xs sm:px-6 sm:pr-24'>
-        <span>© {new Date().getFullYear()} Monk Media One. All rights reserved.</span>
-        <span>academy.monkmediaone.tech</span>
+      <div className='border-line border-t'>
+        <div className='text-ink-faint mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-5 py-6 pr-24 text-xs sm:px-8'>
+          <span>© {new Date().getFullYear()} Monk Media One. All rights reserved.</span>
+          <span>academy.monkmediaone.tech</span>
+        </div>
       </div>
     </footer>
   )

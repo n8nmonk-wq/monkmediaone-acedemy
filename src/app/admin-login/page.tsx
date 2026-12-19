@@ -13,7 +13,7 @@ export default async function AdminLoginPage() {
   if (await isAdmin()) redirect('/admin')
 
   return (
-    <div className='relative flex min-h-screen items-center justify-center overflow-x-hidden px-4 py-10'>
+    <div className='relative flex min-h-screen w-full flex-1 items-center justify-center overflow-x-hidden px-4 py-10'>
       <div className='absolute'>
         <AuthBackgroundShape />
       </div>

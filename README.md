@@ -15,11 +15,19 @@ Enquiries sent from the website appear in the admin straight away. Courses edite
 
 ```bash
 pnpm install
-cp .env.example .env.local   # then set ADMIN_PASSWORD and ADMIN_SESSION_SECRET
+cp .env.example .env.local   # then set ADMIN_EMAIL, ADMIN_PASSWORD and ADMIN_SESSION_SECRET
 pnpm dev                     # http://localhost:3000
 ```
 
-In development, if `.env.local` is missing, the admin password is `academy-admin`. In production the app refuses to start the admin without `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`.
+The admin signs in with email + password from `ADMIN_EMAIL` and `ADMIN_PASSWORD` (the email is not case-sensitive). Changing `ADMIN_EMAIL` signs out existing sessions. In local development with no env file, the account is `admin@monkmediaone.com` / `academy-admin`. In production the admin refuses to run without `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`.
+
+## Design
+
+- White canvas, hairline borders, layered soft shadows, generous section spacing (128–160px).
+- Brand fonts from monkmediaone.com: Plus Jakarta Sans (headings and body), Kanit (small labels), Playfair Display italic for accent words in headings.
+- Colours: ink `#1b1a18`, brand blue `#526fff`, gold `#fdbd4b`, coral `#ff5c5c`, each with a light tint for chips.
+- Motion: one ease-out curve, sections fade up as they scroll in, hero words rise in, gold underlines draw themselves, numbers count up, springy button presses. All of it switches off for people who ask their device for reduced motion.
+- Tokens and motion CSS live at the end of `src/app/globals.css`; motion helpers in `src/components/site/motion.tsx`.
 
 ## Data
 

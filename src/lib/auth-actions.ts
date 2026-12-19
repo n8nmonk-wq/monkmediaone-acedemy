@@ -2,13 +2,24 @@
 
 import { redirect } from 'next/navigation'
 
-import { adminPassword, createSession, destroySession, safeEqual } from '@/lib/auth'
+import { checkCredentials, createSession, destroySession } from '@/lib/auth'
 
-export async function login(_prev: { error?: string } | undefined, formData: FormData) {
+export type LoginState = { error?: string; email?: string } | undefined
+
+export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const email = String(formData.get('email') ?? '').trim()
   const password = String(formData.get('password') ?? '')
 
-  if (!safeEqual(password, adminPassword())) return { error: 'That password is not right.' }
-  await createSession()
+  if (!email || !password) return { error: 'Enter your email and password.', email }
+
+  if (!checkCredentials(email, password)) {
+    // A short pause slows down password guessing.
+    await new Promise(r => setTimeout(r, 600))
+
+    return { error: 'That email and password do not match.', email }
+  }
+
+  await createSession(email.toLowerCase())
   redirect('/admin')
 }
 

@@ -17,21 +17,23 @@ import {
 // Action Imports
 import { logout } from '@/lib/auth-actions'
 
-const ProfileDropdown = () => {
+const ProfileDropdown = ({ email }: { email: string }) => {
+  const initials = email.slice(0, 2).toUpperCase()
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={<Button variant='ghost' size='icon' className='relative rounded-full hover:bg-transparent' />}
       >
         <Avatar>
-          <AvatarFallback className='bg-[#fdbd4b] font-semibold text-black'>MM</AvatarFallback>
+          <AvatarFallback className='bg-[#fdbd4b] font-semibold text-black'>{initials}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-60'>
         <DropdownMenuGroup>
           <DropdownMenuLabel className='flex flex-col items-start px-2 py-2.5 font-normal'>
             <span className='text-foreground text-base font-semibold'>Academy admin</span>
-            <span className='text-muted-foreground text-sm'>Monk Media One</span>
+            <span className='text-muted-foreground max-w-full truncate text-sm'>{email}</span>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

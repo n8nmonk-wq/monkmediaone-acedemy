@@ -13,13 +13,18 @@ export default async function PathsPage() {
   const courses = await getCourses()
 
   return (
-    <div className='mx-auto max-w-7xl px-4 py-14 sm:px-6'>
+    <div className='mx-auto w-full max-w-7xl px-5 pt-10 sm:px-8 sm:pt-16'>
       <SectionHead
+        as='h1'
         eyebrow='Learning paths'
-        title='Name a goal. The courses line up.'
+        title={
+          <>
+            Name a goal. <span className='accent'>The courses line up.</span>
+          </>
+        }
         lead='Each path puts courses in the order they build on each other. Move the slider to see how your week changes the finish date.'
       />
-      <div className='mt-10'>
+      <div data-reveal className='mt-14'>
         <PathPlanner courses={courses} />
       </div>
     </div>

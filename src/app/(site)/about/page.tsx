@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+
 import SectionHead from '@/components/site/SectionHead'
 
 export const metadata: Metadata = {
@@ -25,66 +27,78 @@ const PHOTOS = [
   ['/img/work/14.webp', 'Interview recording seen on a camera screen', 'Interviews']
 ]
 
+const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties
+
 export default function AboutPage() {
   return (
-    <>
-      <section className='mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-20'>
+    <div className='flex flex-col gap-32 sm:gap-40'>
+      <section className='mx-auto grid w-full max-w-7xl gap-14 px-5 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:gap-20'>
         <div>
           <SectionHead
+            as='h1'
             eyebrow='Our story'
             title={
               <>
-                It started with <span className='brush'>one curious student.</span>
+                It started with <span className='accent'>one curious student.</span>
               </>
             }
             lead='Monk Media One has made films, ads, brands and software for clients since 2017. We never planned to teach, until a seventh grader showed us how much a week inside a real studio can do.'
           />
-          <ol className='relative mt-10 grid gap-6 border-l-2 border-dashed border-black/15 pl-8'>
-            {TIMELINE.map(([t, d], i) => (
-              <li key={t} className='relative'>
-                <span className={`absolute top-0.5 -left-[2.6rem] grid size-7 place-items-center rounded-full text-xs font-bold ${['bg-gold', 'bg-sapphire text-white', 'bg-coral text-white'][i % 3]}`}>
-                  {i + 1}
-                </span>
-                <h2 className='text-lg font-bold'>{t}</h2>
-                <p className='text-ink-soft mt-1 leading-relaxed'>{d}</p>
+          <ol className='mt-14'>
+            {TIMELINE.map(([t, text], i) => (
+              <li key={t} data-reveal style={d(i * 70)} className='border-line grid grid-cols-[3rem_1fr] gap-2 border-t py-6'>
+                <span className='label text-ink-faint pt-1'>{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h2 className='text-base font-semibold tracking-[-0.01em]'>{t}</h2>
+                  <p className='text-ink-soft mt-1 text-sm leading-relaxed'>{text}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
-        <div className='grid grid-cols-2 content-start gap-4'>
+        <div className='grid grid-cols-2 content-start gap-3 sm:gap-4 lg:sticky lg:top-28'>
           {['founders-flea-gate', 'big-ideas', 'partner-wall', 'reflection'].map((f, i) => (
-            <a key={f} href={`/img/event/${f}.webp`} target='_blank' rel='noopener' className={`overflow-hidden rounded-2xl border-4 border-white shadow-lg ${i % 2 ? 'mt-8' : ''}`}>
-              <Image src={`/img/event/${f}.webp`} alt='' width={640} height={640} className='aspect-square object-cover' />
+            <a
+              key={f}
+              href={`/img/event/${f}.webp`}
+              target='_blank'
+              rel='noopener'
+              className={`fade-up shadow-soft group overflow-hidden rounded-2xl bg-white p-1.5 ${i % 2 ? 'sm:translate-y-10' : ''}`}
+              style={d(150 + i * 90)}
+            >
+              <Image src={`/img/event/${f}.webp`} alt='' width={640} height={640} className='aspect-square rounded-xl object-cover transition-transform duration-700 ease-(--ease-quint) group-hover:scale-[1.03]' />
             </a>
           ))}
         </div>
       </section>
 
-      <section className='bg-white'>
-        <div className='mx-auto max-w-7xl px-4 py-20 sm:px-6'>
-          <SectionHead
-            eyebrow='The studio'
-            title='You learn where client work happens'
-            lead='The Academy runs out of the Monk Media One studio on Shyamal Cross Road, Ahmedabad. 900+ projects, 450+ clients and a 4.9 Google rating later, this is where you will sit.'
-          />
-          <div className='mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4'>
-            {PHOTOS.map(([src, alt, cap]) => (
-              <figure key={src} className='relative aspect-[4/5] overflow-hidden rounded-3xl'>
-                <Image src={src} alt={alt} fill sizes='(min-width: 1024px) 25vw, 50vw' className='object-cover' />
-                <figcaption className='absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold'>{cap}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className='mt-12 flex flex-col gap-3 sm:flex-row'>
-            <Link href='/courses' className='bg-ink inline-flex h-12 items-center justify-center rounded-full px-7 font-semibold text-white'>
-              See the courses
-            </Link>
-            <a href='https://www.monkmediaone.com/' target='_blank' rel='noopener' className='border-ink inline-flex h-12 items-center justify-center rounded-full border px-7 font-semibold'>
-              Visit the agency site
-            </a>
-          </div>
+      <section className='mx-auto w-full max-w-7xl px-5 sm:px-8'>
+        <SectionHead
+          eyebrow='The studio'
+          title={
+            <>
+              You learn where <span className='accent'>client work happens</span>
+            </>
+          }
+          lead='The Academy runs out of the Monk Media One studio on Shyamal Cross Road, Ahmedabad. 900+ projects, 450+ clients and a 4.9 Google rating later, this is where you will sit.'
+        />
+        <div className='mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4'>
+          {PHOTOS.map(([src, alt, cap], i) => (
+            <figure key={src} data-reveal style={d(i * 80)} className='bg-shade group relative aspect-[4/5] overflow-hidden rounded-[1.5rem]'>
+              <Image src={src} alt={alt} fill sizes='(min-width: 1024px) 25vw, 50vw' className='object-cover transition-transform duration-700 ease-(--ease-quint) group-hover:scale-[1.04]' />
+              <figcaption className='chip absolute bottom-3 left-3 bg-white/90 backdrop-blur'>{cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div data-reveal className='mt-12 flex flex-col gap-3 sm:flex-row'>
+          <Link href='/courses' className='btn btn-ink btn-lg'>
+            See the courses <ArrowRightIcon className='nudge size-4' />
+          </Link>
+          <a href='https://www.monkmediaone.com/' target='_blank' rel='noopener' className='btn btn-ghost btn-lg'>
+            Visit the agency site <ArrowUpRightIcon className='size-4' />
+          </a>
         </div>
       </section>
-    </>
+    </div>
   )
 }

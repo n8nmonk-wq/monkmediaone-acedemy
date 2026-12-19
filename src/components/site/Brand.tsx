@@ -4,11 +4,11 @@ import LogoSvg from '@/assets/svg/logo'
 
 export default function Brand({ className = '' }: { className?: string }) {
   return (
-    <Link href='/' className={`inline-flex items-center gap-2 ${className}`} aria-label='Monk Media One Academy home'>
-      <LogoSvg className='size-8' />
-      <span className='font-display text-[1.05rem] leading-none font-bold whitespace-nowrap'>
+    <Link href='/' className={`group inline-flex items-center gap-2.5 ${className}`} aria-label='Monk Media One Academy home'>
+      <LogoSvg className='size-8 transition-transform duration-500 ease-(--ease-quint) group-hover:-rotate-6' />
+      <span className='text-[1.02rem] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap'>
         Monk Media One
-        <span className='text-ink-soft block text-[0.62rem] font-medium tracking-[0.18em] uppercase'>Academy</span>
+        <span className='label text-ink-soft mt-1 block text-[0.58rem] tracking-[0.24em]'>Academy</span>
       </span>
     </Link>
   )

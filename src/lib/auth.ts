@@ -15,12 +15,26 @@ function secret() {
   return s ?? 'dev-only-secret-change-me'
 }
 
-export function adminPassword() {
-  const p = process.env.ADMIN_PASSWORD
+/** The admin account comes from ADMIN_EMAIL + ADMIN_PASSWORD. Dev-only defaults apply when unset locally. */
+export function adminAccount() {
+  const email = process.env.ADMIN_EMAIL
+  const password = process.env.ADMIN_PASSWORD
 
-  if (!p && process.env.NODE_ENV === 'production') throw new Error('ADMIN_PASSWORD is not set')
+  if ((!email || !password) && process.env.NODE_ENV === 'production') {
+    throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD must be set')
+  }
 
-  return p ?? 'academy-admin'
+  return { email: (email ?? 'admin@monkmediaone.com').trim().toLowerCase(), password: password ?? 'academy-admin' }
+}
+
+export function checkCredentials(email: string, password: string) {
+  const account = adminAccount()
+
+  // Compare both, always, so a wrong email and a wrong password take the same time.
+  const emailOk = safeEqual(email.trim().toLowerCase(), account.email)
+  const passwordOk = safeEqual(password, account.password)
+
+  return emailOk && passwordOk
 }
 
 function sign(value: string) {
@@ -34,9 +48,9 @@ export function safeEqual(a: string, b: string) {
   return ab.length === bb.length && timingSafeEqual(ab, bb)
 }
 
-export async function createSession() {
+export async function createSession(email: string) {
   const expires = Date.now() + MAX_AGE * 1000
-  const payload = `admin.${expires}`
+  const payload = `${Buffer.from(email).toString('base64url')}.${expires}`
   const jar = await cookies()
 
   jar.set(SESSION_COOKIE, `${payload}.${sign(payload)}`, {
@@ -52,16 +66,26 @@ export async function destroySession() {
   ;(await cookies()).delete(SESSION_COOKIE)
 }
 
-export async function isAdmin() {
+/** The signed-in admin's email, or null. */
+export async function currentAdmin() {
   const raw = (await cookies()).get(SESSION_COOKIE)?.value
 
-  if (!raw) return false
+  if (!raw) return null
   const i = raw.lastIndexOf('.')
   const payload = raw.slice(0, i)
   const sig = raw.slice(i + 1)
-  const expires = Number(payload.split('.')[1])
+  const [who, exp] = payload.split('.')
+  const expires = Number(exp)
 
-  return safeEqual(sig, sign(payload)) && Number.isFinite(expires) && expires > Date.now()
+  if (!safeEqual(sig, sign(payload)) || !Number.isFinite(expires) || expires <= Date.now()) return null
+  const email = Buffer.from(who ?? '', 'base64url').toString()
+
+  // A session made for an earlier ADMIN_EMAIL stops working when the email changes.
+  return email === adminAccount().email ? email : null
+}
+
+export async function isAdmin() {
+  return (await currentAdmin()) !== null
 }
 
 export async function requireAdmin() {

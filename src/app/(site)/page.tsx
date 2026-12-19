@@ -1,30 +1,34 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { ArrowRightIcon, AwardIcon, BriefcaseIcon, FolderOpenIcon, PlayIcon, SearchIcon, StarIcon, UsersIcon } from 'lucide-react'
+import { ArrowRightIcon, ArrowUpRightIcon, BriefcaseIcon, CheckIcon, FolderOpenIcon, PlayIcon, SearchIcon, StarIcon, UsersIcon } from 'lucide-react'
 
 import CourseCard from '@/components/site/CourseCard'
-import { Burst, CurvyArrow, Sparkle, Squiggle } from '@/components/site/Doodles'
+import { Sparkle } from '@/components/site/Doodles'
 import Faq from '@/components/site/Faq'
+import { CountUp, RiseWords, Scribble } from '@/components/site/motion'
 import PathPlanner from '@/components/site/PathPlanner'
 import SectionHead from '@/components/site/SectionHead'
 import { getCourses } from '@/lib/store'
 
 export const revalidate = 60
 
+const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8'
+const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties
+
 const TOPICS = [
   { label: 'AI video editing', q: 'editing', dot: 'bg-gold' },
   { label: 'Ad reels', q: 'reel', dot: 'bg-coral' },
-  { label: 'Blender + AI', q: 'blender', dot: 'bg-sapphire' },
+  { label: 'Blender + AI', q: 'blender', dot: 'bg-brand' },
   { label: 'Design', q: 'design', dot: 'bg-coral' },
   { label: 'Content creation', q: 'content', dot: 'bg-gold' }
 ]
 
 const NUMBERS = [
-  { value: '900+', label: 'Projects shipped', note: 'by the studio that teaches here, since 2017.' },
-  { value: '450+', label: 'Clients served', note: 'brands, government and global organisations.' },
-  { value: '4.9★', label: 'Google rating', note: 'for Monk Media One, from real clients.' },
-  { value: '7 days', label: 'To a finished ad reel', note: 'for our youngest intern so far.' }
+  { to: 900, suffix: '+', label: 'Projects shipped', note: 'by the studio that teaches here, since 2017.' },
+  { to: 450, suffix: '+', label: 'Clients served', note: 'from local brands to government and global organisations.' },
+  { to: 4.9, suffix: '★', decimals: 1, label: 'Google rating', note: 'for Monk Media One, from real clients.' },
+  { to: 7, suffix: ' days', label: 'To a finished ad reel', note: 'for the youngest intern we have had so far.' }
 ]
 
 const MENTORS = [
@@ -37,25 +41,25 @@ const MENTORS = [
 const FORMATS = [
   {
     name: 'Workshop',
-    interest: 'not-sure',
     length: '1 day – 3 weeks',
-    text: 'A focused, hands-on taster. Great for trying a field before committing, or for a school or college group.',
-    points: ['Small groups', 'One finished piece', 'On campus or in studio']
+    text: 'A focused, hands-on taster. Try a field before committing, or book one for a school or college group.',
+    points: ['Small groups', 'One finished piece', 'On campus or in the studio'],
+    interest: 'not-sure'
   },
   {
     name: 'Course',
-    interest: 'not-sure',
     length: '3 – 6 weeks',
-    text: 'The core of the Academy. Weekly sessions with a mentor, real-style briefs and reviews.',
-    points: ['Mentor reviews every week', 'Portfolio-ready work', 'Mentor-signed certificate'],
+    text: 'The core of the Academy. Weekly sessions with a mentor, client-style briefs and honest reviews.',
+    points: ['Mentor review every week', 'Portfolio-ready work', 'Mentor-signed certificate'],
+    interest: 'not-sure',
     highlight: true
   },
   {
     name: 'Studio internship',
-    interest: 'studio-internship',
     length: '7 days, full time',
-    text: 'Join the team for a week. The programme our first intern took, with school approval supported.',
-    points: ['A desk and a named mentor', 'Hour logs for your school', 'Showcase at the end']
+    text: 'Join the team for a week, the way our first intern did. School approval supported.',
+    points: ['A desk and a named mentor', 'Hour logs for your school', 'Showcase at the end'],
+    interest: 'studio-internship'
   }
 ]
 
@@ -73,35 +77,42 @@ export default async function HomePage() {
   const featured = courses.filter(c => c.featured).slice(0, 3)
 
   return (
-    <>
-      {/* ============================ HERO ============================ */}
-      <section className='relative overflow-hidden'>
-        <div className='mx-auto grid max-w-7xl items-center gap-12 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pt-16 lg:pb-24'>
+    <div className='flex flex-col gap-32 overflow-x-clip sm:gap-40'>
+      {/* ================================ HERO ================================ */}
+      <section className={`${wrap} pt-8 sm:pt-14`}>
+        <div className='grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10'>
           <div>
-            <span className='bg-gold-soft inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.7rem] font-semibold tracking-[0.14em] uppercase'>
-              <span className='bg-gold size-1.5 rounded-full' /> Studio-taught courses · Ahmedabad
+            <span className='fade-up label text-ink-soft inline-flex items-center gap-2' style={d(0)}>
+              <span className='bg-brand size-1.5 rounded-full' /> Studio-taught courses · Ahmedabad
             </span>
-            <h1 className='mt-5 text-[clamp(2.5rem,6vw,4.6rem)] leading-[1.02] font-bold'>
-              Learn creative tech where it&apos;s <span className='brush'>actually made.</span>
+            <h1 className='mt-6 text-[clamp(2.6rem,6.4vw,5rem)]'>
+              <RiseWords text="Learn creative tech where it's" />
+              <span className='rise-word relative' style={{ '--i': 5 } as React.CSSProperties}>
+                <span className='accent'>actually made.</span>
+                <Scribble delay='0.9s' />
+              </span>
             </h1>
-            <p className='text-ink-soft mt-6 max-w-xl text-lg leading-relaxed'>
-              AI video editing, ad reels, Blender + AI and design, taught by the editors and artists of Monk Media One.
-              You work on real-style briefs and leave with work you can show.
+            <p className='fade-up text-ink-soft mt-7 max-w-lg text-base leading-relaxed sm:text-[1.075rem]' style={d(450)}>
+              AI video editing, ad reels, Blender + AI and design, taught by the editors and artists of Monk Media One. You work on
+              client-style briefs and leave with work you can show.
             </p>
 
-            <form action='/courses' role='search' className='mt-8 flex max-w-lg items-center gap-2 rounded-full border border-black/10 bg-white p-1.5 pl-5 shadow-sm'>
-              <SearchIcon className='text-ink-soft size-5 shrink-0' />
-              <input name='q' aria-label='Search courses' placeholder='Try “reels” or “blender”' className='h-10 min-w-0 flex-1 bg-transparent text-base outline-none' />
-              <button type='submit' aria-label='Search courses' className='bg-gold grid size-11 shrink-0 place-items-center rounded-full'>
-                <ArrowRightIcon className='size-5' />
+            <form action='/courses' role='search' className='fade-up shadow-soft mt-9 flex max-w-md items-center gap-2 rounded-full bg-white p-1.5 pl-5' style={d(560)}>
+              <SearchIcon className='text-ink-faint size-4 shrink-0' />
+              <input name='q' aria-label='Search courses' placeholder='Try “reels” or “blender”' className='h-10 min-w-0 flex-1 bg-transparent text-[0.95rem] outline-none placeholder:text-ink-faint' />
+              <button type='submit' aria-label='Search courses' className='btn btn-ink size-10 p-0'>
+                <ArrowRightIcon className='nudge size-4' />
               </button>
             </form>
 
-            <ul className='mt-5 flex flex-wrap gap-2' aria-label='Popular topics'>
+            <ul className='fade-up mt-5 flex flex-wrap gap-2' aria-label='Popular topics' style={d(660)}>
               {TOPICS.map(t => (
                 <li key={t.label}>
-                  <Link href={`/courses?q=${t.q}`} className='hover:border-ink inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-sm'>
-                    <span className={`${t.dot} size-2 rounded-full`} />
+                  <Link
+                    href={`/courses?q=${t.q}`}
+                    className='text-ink-soft hover:text-ink inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.8rem] shadow-[inset_0_0_0_1px_var(--color-line)] transition-colors duration-200'
+                  >
+                    <span className={`${t.dot} size-1.5 rounded-full`} />
                     {t.label}
                   </Link>
                 </li>
@@ -110,61 +121,66 @@ export default async function HomePage() {
           </div>
 
           {/* Visual */}
-          <div className='relative mx-auto aspect-square w-full max-w-[520px]'>
-            <div className='bg-gold absolute inset-[8%] rounded-full' />
-            <div className='absolute inset-[13%] overflow-hidden rounded-full border-[6px] border-white shadow-xl'>
-              <Image src='/img/work/20.jpg' alt='A Monk Media One mentor setting up a camera shot with learners' fill priority sizes='(min-width: 1024px) 480px, 90vw' className='object-cover' />
+          <div className='fade-up relative mx-auto aspect-square w-full max-w-[540px]' style={d(200)}>
+            <div className='from-brand-tint to-gold-tint absolute inset-[7%] rounded-full bg-gradient-to-br' />
+            <div className='absolute inset-[12%] overflow-hidden rounded-full'>
+              <Image
+                src='/img/work/20.jpg'
+                alt='A Monk Media One mentor setting up a camera shot with learners'
+                fill
+                priority
+                sizes='(min-width: 1024px) 470px, 80vw'
+                className='object-cover'
+              />
             </div>
-            <Sparkle className='text-ink absolute top-[4%] left-[6%] size-9' />
-            <Burst className='text-coral absolute right-[2%] bottom-[22%] size-10' />
-            <Squiggle className='text-sapphire absolute top-[2%] right-[8%] w-24 max-sm:hidden' />
+            <Sparkle className='text-ink absolute top-[5%] left-[8%] size-7' />
+            <Sparkle className='text-brand absolute right-[6%] bottom-[24%] size-5' />
 
-            <div className='float-y absolute top-[16%] -left-1 max-w-[150px] rounded-2xl bg-white p-2.5 shadow-lg sm:top-[14%] sm:-left-6 sm:max-w-[230px] sm:p-3.5'>
+            <div className='float-y shadow-float absolute top-[18%] -left-1 max-w-[150px] rounded-2xl bg-white p-3 sm:-left-8 sm:max-w-[220px] sm:p-4'>
               <div className='flex items-center justify-between text-xs'>
                 <span className='flex items-center gap-1.5 font-semibold'>
-                  <span className='bg-sapphire grid size-5 place-items-center rounded-full text-[0.6rem] text-white'>M</span>
+                  <span className='bg-brand grid size-5 place-items-center rounded-full text-[0.6rem] text-white'>M</span>
                   Mentor note
                 </span>
-                <span className='text-ink-soft font-mono max-sm:hidden'>00:12</span>
+                <span className='label text-ink-faint max-sm:hidden'>00:12</span>
               </div>
-              <p className='mt-1.5 text-xs leading-snug font-medium sm:mt-2 sm:text-sm'>Cut on the beat, not on the word.<span className='max-sm:hidden'> Try it again from the hook.</span></p>
+              <p className='mt-2 text-xs leading-snug sm:text-sm'>
+                Cut on the beat, not on the word.<span className='max-sm:hidden'> Try it again from the hook.</span>
+              </p>
             </div>
 
-            <div className='float-y-slow absolute top-[2%] -right-1 rounded-2xl bg-white px-3 py-2 shadow-lg sm:top-[8%] sm:-right-4 sm:px-3.5 sm:py-2.5'>
+            <div className='float-y-slow shadow-float absolute top-[3%] right-0 rounded-2xl bg-white px-3.5 py-2.5 sm:top-[9%] sm:-right-4'>
               <div className='flex items-center gap-1.5 text-sm font-semibold'>
-                <StarIcon className='fill-gold text-gold size-4' /> 4.9<span className='max-sm:hidden'> Google rating</span><span className='sm:hidden'> on Google</span>
+                <StarIcon className='fill-gold text-gold size-4' /> 4.9<span className='text-ink-soft font-normal'> Google</span>
               </div>
-              <p className='text-ink-soft text-xs max-sm:hidden'>450+ clients · since 2017</p>
+              <p className='text-ink-faint text-[0.7rem] max-sm:hidden'>450+ clients since 2017</p>
             </div>
 
-            <div className='float-y absolute right-0 bottom-[1%] left-[30%] flex items-center gap-2.5 rounded-2xl bg-white p-2 shadow-lg sm:bottom-[6%] sm:left-[24%] sm:gap-3 sm:p-3'>
-              <span className='bg-ink grid size-8 shrink-0 place-items-center rounded-full text-white sm:size-10'>
-                <PlayIcon className='size-4 fill-white' />
+            <div className='float-y shadow-float absolute right-0 bottom-[2%] left-[28%] flex items-center gap-3 rounded-2xl bg-white p-2.5 sm:bottom-[7%] sm:left-[30%] sm:p-3'>
+              <span className='bg-ink grid size-9 shrink-0 place-items-center rounded-full text-white'>
+                <PlayIcon className='size-3.5 fill-white' />
               </span>
               <div className='min-w-0 flex-1'>
                 <p className='truncate text-xs font-semibold sm:text-sm'>Product reel · final cut</p>
-                <div className='mt-1.5 h-1.5 overflow-hidden rounded-full bg-black/10'>
-                  <div className='bg-gold h-full w-3/4 rounded-full' />
+                <div className='bg-shade mt-2 h-1 overflow-hidden rounded-full'>
+                  <div className='bg-brand h-full w-3/4 rounded-full' />
                 </div>
               </div>
-              <span className='text-ink-soft font-mono text-xs'>0:30</span>
+              <span className='label text-ink-faint'>0:30</span>
             </div>
           </div>
         </div>
 
-        {/* Three value props */}
-        <div className='mx-auto grid max-w-7xl gap-px overflow-hidden border-y border-black/5 sm:grid-cols-3'>
+        <div className='border-line mt-20 grid border-y sm:grid-cols-3 sm:divide-x sm:divide-[var(--color-line)]'>
           {[
-            { icon: BriefcaseIcon, color: 'bg-gold-soft', title: 'Real-style briefs', text: 'Every project is modelled on work brands send our studio.' },
-            { icon: UsersIcon, color: 'bg-sapphire-soft', title: 'Mentors who ship', text: 'Taught by the people who edit, shoot and design for clients.' },
-            { icon: FolderOpenIcon, color: 'bg-coral-soft', title: 'Leave with a portfolio', text: 'Finished pieces you can show, not just a certificate.' }
-          ].map(v => (
-            <div key={v.title} className='flex gap-4 bg-white/60 p-6 sm:p-8'>
-              <span className={`${v.color} grid size-11 shrink-0 place-items-center rounded-2xl`}>
-                <v.icon className='size-5' />
-              </span>
+            { icon: BriefcaseIcon, title: 'Client-style briefs', text: 'Every project is modelled on work brands send our studio.' },
+            { icon: UsersIcon, title: 'Mentors who ship', text: 'Taught by the people who edit, shoot and design for clients.' },
+            { icon: FolderOpenIcon, title: 'Leave with a portfolio', text: 'Finished pieces you can show, not just a certificate.' }
+          ].map((v, i) => (
+            <div key={v.title} data-reveal style={d(i * 90)} className='border-line flex gap-4 py-7 max-sm:border-b max-sm:last:border-0 sm:px-8 sm:first:pl-0 sm:last:pr-0'>
+              <v.icon className='text-brand mt-0.5 size-5 shrink-0' strokeWidth={1.75} />
               <div>
-                <h3 className='text-lg font-bold'>{v.title}</h3>
+                <h3 className='text-[0.95rem] font-semibold'>{v.title}</h3>
                 <p className='text-ink-soft mt-1 text-sm leading-relaxed'>{v.text}</p>
               </div>
             </div>
@@ -172,218 +188,252 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ============================ NUMBERS ============================ */}
-      <section className='mx-auto max-w-7xl px-4 py-20 sm:px-6'>
-        <SectionHead center eyebrow='The studio behind the Academy' title={<>You learn from a studio with a track record</>} />
-        <div className='mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4'>
-          {NUMBERS.map((n, i) => (
-            <div key={n.label} className={`rounded-3xl p-4 sm:p-6 ${i === 0 ? 'bg-ink text-white' : 'bg-white'}`}>
-              <div className='font-display text-3xl font-bold tracking-tight sm:text-5xl'>{n.value}</div>
-              <div className='mt-2 text-sm font-semibold sm:mt-3 sm:text-base'>{n.label}</div>
-              <p className={`mt-1 text-xs sm:text-sm ${i === 0 ? 'text-white/70' : 'text-ink-soft'}`}>{n.note}</p>
-            </div>
-          ))}
+      {/* ================================ NUMBERS ================================ */}
+      <section className={wrap}>
+        <SectionHead
+          center
+          eyebrow='The studio behind the Academy'
+          title={
+            <>
+              You learn from a studio with <span className='accent'>a track record</span>
+            </>
+          }
+        />
+        <div data-reveal className='from-brand-tint via-shade to-gold-tint mt-14 rounded-[2rem] bg-gradient-to-br p-3 sm:p-10'>
+          <dl className='shadow-soft-lg mx-auto max-w-3xl overflow-hidden rounded-[1.5rem] bg-white'>
+            {NUMBERS.map((n, i) => (
+              <div key={n.label} className={`grid grid-cols-[6.5rem_1fr] items-center gap-5 px-5 py-6 sm:grid-cols-[12rem_1fr] sm:gap-8 sm:px-10 ${i ? 'border-line border-t' : 'bg-ink text-white'}`}>
+                <dd className='text-[2rem] leading-none font-medium tracking-[-0.05em] sm:text-[3.25rem]'>
+                  <CountUp to={n.to} suffix={n.suffix} decimals={n.decimals} />
+                </dd>
+                <dt>
+                  <span className='block text-sm font-semibold sm:text-base'>{n.label}</span>
+                  <span className={`mt-0.5 block text-xs sm:text-sm ${i ? 'text-ink-soft' : 'text-white/60'}`}>{n.note}</span>
+                </dt>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* ============================ STORY ============================ */}
-      <section className='bg-white'>
-        <div className='mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2'>
+      {/* ================================ STORY ================================ */}
+      <section className={wrap}>
+        <div className='grid items-center gap-14 lg:grid-cols-2 lg:gap-20'>
           <div>
             <SectionHead
               eyebrow='How the Academy started'
               title={
                 <>
-                  Curiosity was the only <span className='brush'>entry requirement.</span>
+                  Curiosity was the only <span className='accent'>entry requirement.</span>
                 </>
               }
               lead='A school in Ahmedabad asked its students to find real industry exposure in a field they loved. One student chose video editing, researched studios, and applied to us. He was in Grade 7.'
             />
-            <p className='text-ink-soft mt-4 leading-relaxed'>
-              With his school&apos;s approval and his parents&apos; consent, he spent seven days in our studio learning AI-assisted
-              editing, product ad reels and Blender + AI. Then he presented his work, and our studio, at the school&apos;s public
-              Founders&apos; Flea. If he could do that in a week, imagine what a focused course does for you.
+            <p data-reveal className='text-ink-soft mt-4 max-w-xl leading-relaxed' style={d(100)}>
+              With his school&apos;s approval and his parents&apos; consent, he spent seven days in our studio learning AI-assisted editing,
+              product ad reels and Blender + AI. Then he presented his work, and our studio, at the school&apos;s public Founders&apos; Flea.
             </p>
-            <Link href='/about' className='mt-6 inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline'>
-              Read the full story <ArrowRightIcon className='size-4' />
+            <Link href='/about' data-reveal style={d(160)} className='group mt-8 inline-flex items-center gap-2 text-sm font-semibold'>
+              Read the full story
+              <ArrowRightIcon className='size-4 transition-transform duration-200 group-hover:translate-x-1' />
             </Link>
           </div>
-          <div className='relative grid grid-cols-2 gap-4'>
-            <CurvyArrow className='text-sapphire absolute -top-10 -left-8 w-24 max-lg:hidden' />
+          <div className='grid grid-cols-2 gap-3 sm:gap-4'>
             {[
-              ['founders-flea-gate.webp', "GGIS Founders' Flea entrance", '-rotate-2'],
-              ['big-ideas.webp', 'Big ideas. Young minds.', 'sm:mt-10 rotate-2'],
-              ['partner-wall.webp', 'Partner wall with the Monk Media One logo', 'rotate-1'],
-              ['reflection.webp', "The intern's handwritten reflection", 'sm:mt-10 -rotate-1']
-            ].map(([file, alt, cls]) => (
-              <div key={file} className={`overflow-hidden rounded-2xl border-4 border-white shadow-lg ${cls}`}>
-                <Image src={`/img/event/${file}`} alt={alt} width={640} height={640} className='aspect-square object-cover' />
+              ['founders-flea-gate.webp', "GGIS Founders' Flea entrance"],
+              ['big-ideas.webp', 'Big ideas. Young minds.'],
+              ['partner-wall.webp', 'Partner wall with the Monk Media One logo'],
+              ['reflection.webp', "The intern's handwritten reflection"]
+            ].map(([file, alt], i) => (
+              <div key={file} data-reveal style={d(i * 90)} className={`shadow-soft overflow-hidden rounded-2xl bg-white p-1.5 ${i % 2 ? 'sm:translate-y-10' : ''}`}>
+                <Image src={`/img/event/${file}`} alt={alt} width={640} height={640} className='aspect-square rounded-xl object-cover' />
               </div>
             ))}
           </div>
         </div>
-        <div className='mx-auto max-w-4xl px-4 pb-20 sm:px-6'>
-          <figure className='bg-cream relative rounded-[2rem] p-8 sm:p-12'>
-            <span className='font-display text-gold absolute -top-6 left-8 text-8xl leading-none' aria-hidden='true'>
-              “
-            </span>
-            <blockquote className='font-display text-[clamp(1.25rem,2.6vw,1.75rem)] leading-snug font-medium'>
-              The part that the company used modern technology &amp; creativity to deliver the work to the clients while keeping the
-              same human touch with some icing of originality.
-            </blockquote>
-            <figcaption className='text-ink-soft mt-5 text-sm'>
-              <strong className='text-ink'>Studio intern, GGIS</strong> · from his handwritten reflection on what excited him most
-            </figcaption>
-          </figure>
-        </div>
+
+        <figure data-reveal className='mx-auto mt-28 max-w-4xl text-center'>
+          <blockquote className='accent text-[clamp(1.5rem,3.2vw,2.4rem)] leading-[1.3]'>
+            &ldquo;The company used modern technology &amp; creativity to deliver the work to the clients while keeping the same human touch
+            with some icing of originality.&rdquo;
+          </blockquote>
+          <figcaption className='text-ink-soft mt-6 text-sm'>
+            <span className='text-ink font-semibold'>Studio intern, GGIS</span> · from his handwritten reflection
+          </figcaption>
+        </figure>
       </section>
 
-      {/* ============================ PATH PLANNER ============================ */}
-      <section className='mx-auto max-w-7xl px-4 py-20 sm:px-6'>
-        <SectionHead eyebrow='Plan a path' title='Name a goal. The courses line up.' lead='Pick where you want to end up and how many hours you can give each week. We will order the courses and estimate a finish date.' />
-        <div className='mt-10'>
+      {/* ================================ PATH PLANNER ================================ */}
+      <section className={wrap}>
+        <SectionHead
+          eyebrow='Plan a path'
+          title={
+            <>
+              Name a goal. <span className='accent'>The courses line up.</span>
+            </>
+          }
+          lead='Pick where you want to end up and how many hours you can give each week. We order the courses and estimate a finish date.'
+        />
+        <div data-reveal className='mt-12'>
           <PathPlanner courses={courses} />
         </div>
       </section>
 
-      {/* ============================ FEATURED COURSES ============================ */}
-      <section className='bg-white'>
-        <div className='mx-auto max-w-7xl px-4 py-20 sm:px-6'>
-          <div className='flex flex-wrap items-end justify-between gap-6'>
-            <SectionHead eyebrow='Courses' title='Start with the favourites' />
-            <Link href='/courses' className='bg-ink inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white'>
-              Browse all {courses.length} courses <ArrowRightIcon className='size-4' />
-            </Link>
-          </div>
-          <div className='mt-10 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-2 no-scrollbar'>
-            {featured.map(c => (
-              <div key={c.slug} className='max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start flex'>
-                <CourseCard course={c} />
-              </div>
-            ))}
-          </div>
+      {/* ================================ FEATURED COURSES ================================ */}
+      <section className={wrap}>
+        <div className='flex flex-wrap items-end justify-between gap-6'>
+          <SectionHead
+            eyebrow='Courses'
+            title={
+              <>
+                Start with <span className='accent'>the favourites</span>
+              </>
+            }
+          />
+          <Link href='/courses' data-reveal className='btn btn-ghost'>
+            All {courses.length} courses <ArrowRightIcon className='nudge size-4' />
+          </Link>
         </div>
-      </section>
-
-      {/* ============================ MENTORS ============================ */}
-      <section className='mx-auto max-w-7xl px-4 py-20 sm:px-6'>
-        <SectionHead
-          eyebrow='Mentors'
-          title='Taught by people who still do the job'
-          lead='Every mentor works on client projects at Monk Media One. You learn the way the work is really done, with the shortcuts and the standards.'
-        />
-        <div className='mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-2 no-scrollbar'>
-          {MENTORS.map(m => (
-            <div key={m.role} className='overflow-hidden rounded-3xl bg-white max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start'>
-              <div className='relative aspect-[4/3]'>
-                <Image src={m.img} alt='' fill sizes='(min-width: 1024px) 25vw, 50vw' className='object-cover' />
-              </div>
-              <div className='p-5'>
-                <h3 className='text-lg font-bold'>{m.role}</h3>
-                <p className='text-ink-soft mt-1 text-sm'>{m.note}</p>
-                <div className='mt-3 flex flex-wrap gap-1.5'>
-                  {m.courses.map(c => (
-                    <span key={c} className='bg-cream rounded-full px-2.5 py-1 text-xs font-medium'>
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </div>
+        <div className='no-scrollbar mt-12 grid gap-5 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
+          {featured.map((c, i) => (
+            <div key={c.slug} data-reveal style={d(i * 90)} className='flex max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start'>
+              <CourseCard course={c} />
             </div>
           ))}
         </div>
       </section>
 
-      {/* ============================ WHAT YOU CARRY OUT ============================ */}
-      <section className='bg-ink text-white'>
-        <div className='mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2'>
+      {/* ================================ MENTORS ================================ */}
+      <section className={wrap}>
+        <SectionHead
+          eyebrow='Mentors'
+          title={
+            <>
+              Taught by people who <span className='accent'>still do the job</span>
+            </>
+          }
+          lead='Every mentor works on client projects at Monk Media One. You learn the way the work is really done, with the shortcuts and the standards.'
+        />
+        <div className='no-scrollbar mt-12 grid gap-5 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-4 sm:grid-cols-2 lg:grid-cols-4'>
+          {MENTORS.map((m, i) => (
+            <div key={m.role} data-reveal style={d(i * 80)} className='group max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start'>
+              <div className='bg-shade relative aspect-[4/5] overflow-hidden rounded-[1.5rem]'>
+                <Image src={m.img} alt='' fill sizes='(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 80vw' className='object-cover transition-transform duration-700 ease-(--ease-quint) group-hover:scale-[1.04]' />
+                <div className='absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5'>
+                  {m.courses.map(c => (
+                    <span key={c} className='chip bg-white/90 backdrop-blur'>
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <h3 className='mt-4 text-base font-semibold'>{m.role}</h3>
+              <p className='text-ink-soft mt-1 text-sm'>{m.note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ================================ WHAT YOU CARRY OUT ================================ */}
+      <section className={wrap}>
+        <div className='bg-shade grid items-center gap-12 rounded-[2rem] px-6 py-12 sm:px-14 sm:py-16 lg:grid-cols-2'>
           <div>
-            <span className='inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.14em] uppercase'>
-              <span className='bg-gold size-1.5 rounded-full' /> What you walk out with
-            </span>
-            <h2 className='mt-4 text-[clamp(1.8rem,4vw,2.9rem)] leading-[1.1] font-bold'>Work you can show, and a record that proves it</h2>
-            <ul className='mt-8 grid gap-5'>
+            <SectionHead
+              eyebrow='What you walk out with'
+              title={
+                <>
+                  Work you can show, <span className='accent'>and the proof.</span>
+                </>
+              }
+            />
+            <ul className='mt-10 grid gap-6'>
               {[
                 ['Portfolio pieces', 'Finished edits, reels, renders or designs, reviewed like client work.'],
                 ['A mentor-signed certificate', 'Lists the course, the projects and who reviewed them.'],
                 ['A way into the studio', 'Standout learners are considered for internships and projects at Monk Media One.']
-              ].map(([t, d]) => (
-                <li key={t} className='flex gap-4'>
-                  <AwardIcon className='text-gold mt-0.5 size-6 shrink-0' />
+              ].map(([t, text], i) => (
+                <li key={t} data-reveal style={d(i * 90)} className='flex gap-4'>
+                  <span className='bg-ink grid size-6 shrink-0 place-items-center rounded-full text-white'>
+                    <CheckIcon className='size-3.5' />
+                  </span>
                   <div>
-                    <div className='font-semibold'>{t}</div>
-                    <p className='text-sm text-white/70'>{d}</p>
+                    <div className='text-[0.95rem] font-semibold'>{t}</div>
+                    <p className='text-ink-soft mt-0.5 text-sm'>{text}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className='text-ink relative mx-auto w-full max-w-md rotate-1 rounded-3xl bg-white p-7 shadow-2xl'>
+          <div data-reveal className='shadow-float relative mx-auto w-full max-w-md rotate-[1.5deg] rounded-[1.5rem] bg-white p-7 transition-transform duration-700 ease-(--ease-quint) hover:rotate-0'>
             <div className='flex items-center justify-between'>
-              <span className='text-ink-soft text-xs font-semibold tracking-[0.14em] uppercase'>Certificate</span>
-              <span className='bg-sapphire-soft text-sapphire rounded-full px-2.5 py-1 text-xs font-semibold'>Mentor verified</span>
+              <span className='label text-ink-faint'>Certificate</span>
+              <span className='chip bg-brand-tint text-brand-ink'>Mentor verified</span>
             </div>
-            <h3 className='mt-6 text-2xl font-bold'>Product Ad Reels</h3>
+            <h3 className='mt-8 text-[1.75rem] font-medium tracking-[-0.03em]'>Product Ad Reels</h3>
             <p className='text-ink-soft text-sm'>Monk Media One Academy · Course</p>
-            <dl className='mt-6 grid grid-cols-2 gap-4 text-sm'>
-              <div>
-                <dt className='text-ink-soft text-xs'>Projects</dt>
-                <dd className='font-semibold'>2 of 2 reviewed</dd>
-              </div>
-              <div>
-                <dt className='text-ink-soft text-xs'>Sessions</dt>
-                <dd className='font-semibold'>8 of 8 attended</dd>
-              </div>
-              <div>
-                <dt className='text-ink-soft text-xs'>Reviewed by</dt>
-                <dd className='font-semibold'>Studio mentor</dd>
-              </div>
-              <div>
-                <dt className='text-ink-soft text-xs'>Issued by</dt>
-                <dd className='font-semibold'>Monk Media One</dd>
-              </div>
+            <dl className='border-line mt-7 grid grid-cols-2 gap-x-4 gap-y-5 border-t pt-6 text-sm'>
+              {[
+                ['Projects', '2 of 2 reviewed'],
+                ['Sessions', '8 of 8 attended'],
+                ['Reviewed by', 'Studio mentor'],
+                ['Issued by', 'Monk Media One']
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className='text-ink-faint text-xs'>{k}</dt>
+                  <dd className='mt-0.5 font-medium'>{v}</dd>
+                </div>
+              ))}
             </dl>
-            <div className='mt-6 flex items-center justify-between border-t border-black/10 pt-4'>
-              <span className='font-mono text-xs'>MMO-ACAD-XXXX</span>
+            <div className='border-line mt-7 flex items-center justify-between border-t pt-4'>
+              <span className='label text-ink-faint'>MMO-ACAD-XXXX</span>
               <svg viewBox='0 0 40 40' className='size-8' aria-hidden='true' strokeLinecap='round' strokeWidth='4.5'>
                 <line x1='9' y1='30' x2='17' y2='10' stroke='#fdbd4b' />
-                <line x1='17' y1='30' x2='25' y2='10' stroke='#5170fd' />
+                <line x1='17' y1='30' x2='25' y2='10' stroke='#526fff' />
                 <line x1='25' y1='30' x2='33' y2='10' stroke='#ff5c5c' />
               </svg>
             </div>
-            <p className='text-ink-soft mt-2 text-[0.7rem]'>Sample certificate for illustration.</p>
+            <p className='text-ink-faint mt-2 text-[0.7rem]'>Sample certificate for illustration.</p>
           </div>
         </div>
       </section>
 
-      {/* ============================ FORMATS ============================ */}
-      <section className='mx-auto max-w-7xl px-4 py-20 sm:px-6'>
-        <SectionHead center eyebrow='Formats' title='Three ways to learn with us' lead='Fees depend on the format and batch. Ask us and we will share the current dates and fees.' />
-        <div className='mt-12 grid gap-5 lg:grid-cols-3'>
-          {FORMATS.map(f => (
-            <div key={f.name} className={`flex flex-col rounded-3xl p-7 ${f.highlight ? 'bg-gold' : 'bg-white'}`}>
+      {/* ================================ FORMATS ================================ */}
+      <section className={wrap}>
+        <SectionHead
+          center
+          eyebrow='Formats'
+          title={
+            <>
+              Three ways to <span className='accent'>learn with us</span>
+            </>
+          }
+          lead='Fees depend on the format and batch. Ask us and we will share the current dates and fees.'
+        />
+        <div className='mt-14 grid gap-4 lg:grid-cols-3'>
+          {FORMATS.map((f, i) => (
+            <div
+              key={f.name}
+              data-reveal
+              style={d(i * 90)}
+              className={`flex flex-col rounded-[1.75rem] p-7 sm:p-8 ${f.highlight ? 'bg-ink text-white' : 'shadow-soft bg-white'}`}
+            >
               <div className='flex items-center justify-between'>
-                <h3 className='text-2xl font-bold'>{f.name}</h3>
-                {f.highlight && <span className='bg-ink rounded-full px-3 py-1 text-xs font-semibold text-white'>Most chosen</span>}
+                <h3 className='text-xl font-semibold'>{f.name}</h3>
+                {f.highlight && <span className='chip bg-white/10 text-white'>Most chosen</span>}
               </div>
-              <p className='mt-1 text-sm font-semibold'>{f.length}</p>
-              <p className={`mt-4 text-sm leading-relaxed ${f.highlight ? 'text-ink' : 'text-ink-soft'}`}>{f.text}</p>
-              <ul className='mt-5 grid gap-2.5 text-sm'>
+              <p className={`label mt-2 ${f.highlight ? 'text-white/50' : 'text-ink-faint'}`}>{f.length}</p>
+              <p className={`mt-5 text-sm leading-relaxed ${f.highlight ? 'text-white/75' : 'text-ink-soft'}`}>{f.text}</p>
+              <ul className={`mt-6 grid gap-3 border-t pt-6 text-sm ${f.highlight ? 'border-white/10' : 'border-line'}`}>
                 {f.points.map(p => (
-                  <li key={p} className='flex gap-2'>
-                    <span aria-hidden='true'>✦</span>
+                  <li key={p} className='flex items-center gap-3'>
+                    <CheckIcon className={`size-4 shrink-0 ${f.highlight ? 'text-gold' : 'text-brand'}`} />
                     {p}
                   </li>
                 ))}
               </ul>
-              <div className='mt-auto pt-7'>
-                <Link
-                  href={`/enquire?interest=${f.interest}`}
-                  className={`inline-flex h-12 w-full items-center justify-center rounded-full text-sm font-semibold transition-colors ${
-                    f.highlight ? 'bg-ink hover:bg-ink/85 text-white' : 'border-ink hover:bg-ink border-2 hover:text-white'
-                  }`}
-                >
+              <div className='mt-auto pt-8'>
+                <Link href={`/enquire?interest=${f.interest}`} className={`btn w-full ${f.highlight ? 'bg-white text-ink hover:bg-white/90' : 'btn-ghost'}`}>
                   Ask about dates &amp; fees
                 </Link>
               </div>
@@ -392,39 +442,70 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ============================ TRUST ============================ */}
-      <section className='border-y border-black/5 bg-white'>
-        <div className='mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-6 px-4 py-10 sm:px-6'>
-          <p className='text-ink-soft w-full text-center text-xs font-semibold tracking-[0.14em] uppercase'>The studio has worked with</p>
-          {LOGOS.map(([file, alt]) => (
-            <Image key={file} src={`/img/logos/${file}`} alt={alt} width={120} height={48} className='h-10 w-auto object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0' />
-          ))}
+      {/* ================================ TRUST ================================ */}
+      <section className='flex flex-col items-center gap-8'>
+        <p data-reveal className='label text-ink-faint'>
+          The studio has worked with
+        </p>
+        <div className='marquee-wrap relative w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]'>
+          <div className='marquee flex w-max items-center'>
+            {[...LOGOS, ...LOGOS].map(([file, alt], i) => (
+              <Image
+                key={i}
+                src={`/img/logos/${file}`}
+                alt={i < LOGOS.length ? alt : ''}
+                aria-hidden={i >= LOGOS.length}
+                width={140}
+                height={56}
+                className='mx-10 h-10 w-auto object-contain opacity-60 grayscale transition-[opacity,filter] duration-300 hover:opacity-100 hover:grayscale-0 sm:mx-14 sm:h-12'
+              />
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ============================ FAQ ============================ */}
-      <section className='mx-auto max-w-7xl px-4 py-20 sm:px-6'>
-        <SectionHead center eyebrow='Questions' title='What people ask before they join' className='mb-10' />
-        <Faq />
+      {/* ================================ FAQ ================================ */}
+      <section className={wrap}>
+        <div className='grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20'>
+          <div>
+            <SectionHead
+              eyebrow='Questions'
+              title={
+                <>
+                  Before you <span className='accent'>join</span>
+                </>
+              }
+              lead='Anything else, ask us on WhatsApp. A real person from the studio answers.'
+            />
+          </div>
+          <div data-reveal>
+            <Faq />
+          </div>
+        </div>
       </section>
 
-      {/* ============================ CTA ============================ */}
-      <section className='px-4 pb-20 sm:px-6'>
-        <div className='bg-gold relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] px-6 py-14 text-center sm:px-12'>
-          <Sparkle className='text-ink absolute top-8 left-8 size-10 max-sm:hidden' />
-          <Burst className='text-coral absolute right-10 bottom-8 size-12 max-sm:hidden' />
-          <h2 className='mx-auto max-w-2xl text-[clamp(1.8rem,4.5vw,3.2rem)] leading-tight font-bold'>Your first finished piece is a few weeks away.</h2>
-          <p className='mx-auto mt-4 max-w-xl text-lg'>Tell us what you want to make. We will suggest a course, a batch and a mentor.</p>
-          <div className='mt-8 flex flex-col justify-center gap-3 sm:flex-row'>
-            <Link href='/enquire' className='bg-ink inline-flex h-13 items-center justify-center rounded-full px-8 font-semibold text-white'>
-              Enquire now
+      {/* ================================ CTA ================================ */}
+      <section className={wrap}>
+        <div data-reveal className='bg-ink relative overflow-hidden rounded-[2rem] px-6 py-16 text-center text-white sm:py-24'>
+          <svg viewBox='0 0 120 120' className='pointer-events-none absolute -top-6 -right-6 w-40 opacity-90 sm:w-56' aria-hidden='true' strokeLinecap='round' strokeWidth='12'>
+            <line x1='20' y1='100' x2='50' y2='20' stroke='#fdbd4b' />
+            <line x1='50' y1='100' x2='80' y2='20' stroke='#526fff' />
+            <line x1='80' y1='100' x2='110' y2='20' stroke='#ff5c5c' />
+          </svg>
+          <h2 className='mx-auto max-w-2xl text-[clamp(2rem,5vw,3.6rem)]'>
+            Your first finished piece is <span className='accent text-gold'>a few weeks away.</span>
+          </h2>
+          <p className='mx-auto mt-6 max-w-md text-white/65'>Tell us what you want to make. We will suggest a course, a batch and a mentor.</p>
+          <div className='mt-10 flex flex-col justify-center gap-3 sm:flex-row'>
+            <Link href='/enquire' className='btn btn-lg bg-white text-ink hover:bg-white/90'>
+              Enquire now <ArrowRightIcon className='nudge size-4' />
             </Link>
-            <Link href='/courses' className='border-ink inline-flex h-13 items-center justify-center rounded-full border-2 px-8 font-semibold'>
-              Browse courses
+            <Link href='/courses' className='btn btn-lg text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] hover:shadow-[inset_0_0_0_1px_#fff]'>
+              Browse courses <ArrowUpRightIcon className='size-4' />
             </Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }
