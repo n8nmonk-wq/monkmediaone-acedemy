@@ -31,12 +31,9 @@ The admin signs in with email + password from `ADMIN_EMAIL` and `ADMIN_PASSWORD`
 
 ## Data
 
-Content is stored as JSON in `data/`:
+With `DATABASE_URL` set (Neon or any Postgres), courses and enquiries are stored in the tables `academy_courses` and `academy_enquiries`. They are created automatically on first use, and the courses are filled in from `data/courses.json` while the table is empty. After that, edit courses in the admin.
 
-- `data/courses.json` – the course catalogue (committed; edit through the admin).
-- `data/enquiries.json` – form submissions. It holds personal details, so it is git-ignored.
-
-This needs a server with a writable disk (a VPS, Docker, Render, Railway...). Serverless hosts such as Vercel do not keep written files, so move `src/lib/store.ts` to a database before deploying there. `ACADEMY_DATA_DIR` points the store at another folder, such as a mounted volume.
+Without `DATABASE_URL`, the app falls back to JSON files in `data/`. That only works on a server with a writable disk, not on Vercel. `data/enquiries.json` holds personal details and is git-ignored.
 
 ## Editorial rules
 
