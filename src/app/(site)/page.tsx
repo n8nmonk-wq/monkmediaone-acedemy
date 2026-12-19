@@ -12,7 +12,7 @@ import SectionHead from '@/components/site/SectionHead'
 import { getCourses } from '@/lib/store'
 
 
-const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8'
+const wrap = 'wrap'
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties
 
 const TOPICS = [
@@ -171,16 +171,23 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className='border-line mt-20 grid border-y sm:grid-cols-3 sm:divide-x sm:divide-[var(--color-line)]'>
+        <div className='mt-20 grid gap-3 sm:grid-cols-3 sm:gap-4'>
           {[
-            { icon: BriefcaseIcon, title: 'Client-style briefs', text: 'Every project is modelled on work brands send our studio.' },
-            { icon: UsersIcon, title: 'Mentors who ship', text: 'Taught by the people who edit, shoot and design for clients.' },
-            { icon: FolderOpenIcon, title: 'Leave with a portfolio', text: 'Finished pieces you can show, not just a certificate.' }
+            { icon: BriefcaseIcon, title: 'Client-style briefs', text: 'Every project is modelled on work brands send our studio.', tone: 'bg-gold-tint', icon_: 'bg-gold text-ink' },
+            { icon: UsersIcon, title: 'Mentors who ship', text: 'Taught by the people who edit, shoot and design for clients.', tone: 'bg-brand-tint', icon_: 'bg-brand text-white' },
+            { icon: FolderOpenIcon, title: 'Leave with a portfolio', text: 'Finished pieces you can show, not just a certificate.', tone: 'bg-coral-tint', icon_: 'bg-coral text-white' }
           ].map((v, i) => (
-            <div key={v.title} data-reveal style={d(i * 90)} className='border-line flex gap-4 py-7 max-sm:border-b max-sm:last:border-0 sm:px-8 sm:first:pl-0 sm:last:pr-0'>
-              <v.icon className='text-brand mt-0.5 size-5 shrink-0' strokeWidth={1.75} />
+            <div
+              key={v.title}
+              data-reveal
+              style={d(i * 90)}
+              className={`${v.tone} flex items-start gap-4 rounded-[1.5rem] p-6 transition-transform duration-500 ease-(--ease-quint) hover:-translate-y-1 sm:p-7`}
+            >
+              <span className={`${v.icon_} grid size-11 shrink-0 place-items-center rounded-xl`}>
+                <v.icon className='size-5' strokeWidth={1.9} />
+              </span>
               <div>
-                <h3 className='text-[0.95rem] font-semibold'>{v.title}</h3>
+                <h3 className='text-base font-semibold'>{v.title}</h3>
                 <p className='text-ink-soft mt-1 text-sm leading-relaxed'>{v.text}</p>
               </div>
             </div>
@@ -200,16 +207,19 @@ export default async function HomePage() {
           }
         />
         <div data-reveal className='from-brand-tint via-shade to-gold-tint mt-14 rounded-[2rem] bg-gradient-to-br p-3 sm:p-10'>
-          <dl className='shadow-soft-lg mx-auto max-w-3xl overflow-hidden rounded-[1.5rem] bg-white'>
+          <dl className='grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4'>
             {NUMBERS.map((n, i) => (
-              <div key={n.label} className={`grid grid-cols-[6.5rem_1fr] items-center gap-5 px-5 py-6 sm:grid-cols-[12rem_1fr] sm:gap-8 sm:px-10 ${i ? 'border-line border-t' : 'bg-ink text-white'}`}>
-                <dd className='num text-[2rem] leading-none sm:text-[3.25rem]'>
+              <div
+                key={n.label}
+                className={`flex flex-col justify-between gap-10 rounded-[1.5rem] p-6 transition-transform duration-500 ease-(--ease-quint) hover:-translate-y-1 sm:p-7 ${i ? 'shadow-soft-lg bg-white' : 'bg-ink text-white'}`}
+              >
+                <dt>
+                  <span className='block text-base font-semibold'>{n.label}</span>
+                  <span className={`mt-1 block text-sm ${i ? 'text-ink-soft' : 'text-white/60'}`}>{n.note}</span>
+                </dt>
+                <dd className='num text-[2.75rem] leading-none sm:text-[3.5rem]'>
                   <CountUp to={n.to} suffix={n.suffix} decimals={n.decimals} />
                 </dd>
-                <dt>
-                  <span className='block text-sm font-semibold sm:text-base'>{n.label}</span>
-                  <span className={`mt-0.5 block text-xs sm:text-sm ${i ? 'text-ink-soft' : 'text-white/60'}`}>{n.note}</span>
-                </dt>
               </div>
             ))}
           </dl>

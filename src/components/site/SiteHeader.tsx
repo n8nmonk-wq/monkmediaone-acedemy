@@ -45,7 +45,7 @@ export default function SiteHeader() {
         solid ? 'bg-white/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl' : 'bg-white/0'
       }`}
     >
-      <div className='mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8'>
+      <div className='flex h-[4.5rem] wrap items-center justify-between gap-6'>
         <div className='flex items-center gap-10'>
           <Brand />
           <nav aria-label='Main' className='hidden items-center gap-0.5 xl:flex'>
@@ -103,7 +103,7 @@ export default function SiteHeader() {
       <div id='mobile-menu' data-open={open} className='xl:hidden'>
         <div className='acc-body'>
           <div>
-            <nav aria-label='Mobile' className='mx-auto flex max-w-7xl flex-col px-5 pt-1 pb-6'>
+            <nav aria-label='Mobile' className='flex wrap flex-col pt-1 pb-6'>
               {NAV.map((item, i) => {
                 const active = !item.external && pathname.startsWith(item.href)
 

@@ -34,7 +34,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const first = student.name.split(' ')[0]
 
   return (
-    <div className='mx-auto flex w-full max-w-7xl flex-col gap-24 px-5 pt-10 sm:px-8 sm:pt-16'>
+    <div className='flex wrap flex-col gap-24 pt-10 sm:pt-16'>
       <section>
         <div className='flex flex-wrap items-end justify-between gap-6'>
           <div className='fade-up'>

@@ -8,7 +8,7 @@ const PERKS = ['Apply to any course in one click', 'Track your applications and 
 
 export default function AuthShell({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead: string; children: ReactNode }) {
   return (
-    <section className='mx-auto grid w-full max-w-7xl items-start gap-12 px-5 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20'>
+    <section className='grid wrap items-start gap-12 pt-10 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20'>
       <div>
         <SectionHead as='h1' eyebrow={eyebrow} title={title} lead={lead} />
         <ul className='border-line mt-10 border-t max-lg:hidden'>

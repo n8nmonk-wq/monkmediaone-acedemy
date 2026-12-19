@@ -40,7 +40,7 @@ const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties
 export default function SchoolsPage() {
   return (
     <div className='flex flex-col gap-32 sm:gap-40'>
-      <section className='mx-auto grid w-full max-w-7xl items-center gap-14 px-5 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:gap-20'>
+      <section className='grid wrap items-center gap-14 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-20'>
         <div>
           <SectionHead
             as='h1'
@@ -61,7 +61,7 @@ export default function SchoolsPage() {
         </div>
       </section>
 
-      <section className='mx-auto w-full max-w-7xl px-5 sm:px-8'>
+      <section className='wrap'>
         <SectionHead
           center
           eyebrow='What we offer'

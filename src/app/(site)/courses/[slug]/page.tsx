@@ -63,7 +63,7 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <div className='flex flex-col gap-28 sm:gap-36'>
-      <section className='mx-auto w-full max-w-7xl px-5 pt-8 sm:px-8 sm:pt-12'>
+      <section className='wrap pt-8 sm:pt-12'>
         <Link href='/courses' className='fade-up text-ink-soft hover:text-ink group inline-flex items-center gap-1.5 text-sm transition-colors'>
           <ArrowLeftIcon className='size-4 transition-transform duration-200 group-hover:-translate-x-0.5' /> All courses
         </Link>
@@ -108,7 +108,7 @@ export default async function CoursePage({ params }: Props) {
         </div>
       </section>
 
-      <section className='mx-auto grid w-full max-w-7xl gap-4 px-5 sm:px-8 lg:grid-cols-2'>
+      <section className='grid wrap gap-4 lg:grid-cols-2'>
         <div data-reveal className='shadow-soft rounded-[1.75rem] bg-white p-7 sm:p-10'>
           <p className='label text-ink-faint'>Syllabus</p>
           <h2 className='mt-3 text-2xl sm:text-3xl'>What you&apos;ll cover</h2>
@@ -138,7 +138,7 @@ export default async function CoursePage({ params }: Props) {
       </section>
 
       {more.length > 0 && (
-        <section className='mx-auto w-full max-w-7xl px-5 sm:px-8'>
+        <section className='wrap'>
           <h2 data-reveal className='text-[clamp(1.8rem,3.6vw,2.6rem)]'>
             You might <span className='accent'>also like</span>
           </h2>

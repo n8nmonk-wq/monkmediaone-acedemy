@@ -42,7 +42,7 @@ export default async function EnquirePage() {
   )
 
   return (
-    <section className='mx-auto grid w-full max-w-7xl gap-12 px-5 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20'>
+    <section className='grid wrap gap-12 pt-10 sm:pt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20'>
       <div>
         <SectionHead
           as='h1'

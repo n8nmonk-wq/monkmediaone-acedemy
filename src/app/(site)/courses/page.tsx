@@ -13,7 +13,7 @@ export default async function CoursesPage() {
   const courses = await getCourses()
 
   return (
-    <div className='mx-auto w-full max-w-7xl px-5 pt-10 sm:px-8 sm:pt-16'>
+    <div className='wrap pt-10 sm:pt-16'>
       <SectionHead
         as='h1'
         eyebrow='Course catalog'

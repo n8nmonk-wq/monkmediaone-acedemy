@@ -31,7 +31,7 @@ export default async function PostPage({ params }: Props) {
   const more = all.filter(p => p.slug !== slug).slice(0, 3)
 
   return (
-    <article className='mx-auto w-full max-w-7xl px-5 pt-10 sm:px-8 sm:pt-16'>
+    <article className='wrap pt-10 sm:pt-16'>
       <div className='mx-auto max-w-3xl'>
         <Link href='/blog' className='fade-up text-ink-soft hover:text-ink inline-flex items-center gap-2 text-sm transition-colors'>
           <ArrowLeftIcon className='size-4' /> All posts

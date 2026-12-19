@@ -11,7 +11,7 @@ const link = 'text-ink-soft hover:text-ink text-sm transition-colors duration-20
 export default function SiteFooter() {
   return (
     <footer className='border-line mt-24 border-t sm:mt-28'>
-      <div className='mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr_1.3fr] md:gap-0'>
+      <div className='grid wrap gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr_1.3fr] md:gap-0'>
         <div className='md:pr-10'>
           <Brand />
           <p className='text-ink-soft mt-5 max-w-xs text-sm leading-relaxed'>
@@ -88,9 +88,11 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className='border-line border-t'>
-        <div className='text-ink-faint mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-5 py-6 pr-24 text-xs sm:px-8'>
-          <span>© {new Date().getFullYear()} Monk Media One. All rights reserved.</span>
-          <span>academy.monkmediaone.tech</span>
+        <div className='wrap'>
+          <div className='text-ink-faint flex flex-wrap justify-between gap-2 py-6 pr-20 text-xs'>
+            <span>© {new Date().getFullYear()} Monk Media One. All rights reserved.</span>
+            <span>academy.monkmediaone.tech</span>
+          </div>
         </div>
       </div>
     </footer>
