@@ -121,7 +121,7 @@ export default async function HomePage() {
           </div>
 
           {/* Visual */}
-          <div className='fade-up relative mx-auto aspect-square w-full max-w-[540px]' style={d(200)}>
+          <div className='fade-up relative mx-auto aspect-square w-full max-w-[33.75rem]' style={d(200)}>
             <div className='from-brand-tint to-gold-tint absolute inset-[7%] rounded-full bg-gradient-to-br' />
             <div className='absolute inset-[12%] overflow-hidden rounded-full'>
               <Image
@@ -136,7 +136,7 @@ export default async function HomePage() {
             <Sparkle className='text-ink absolute top-[5%] left-[8%] size-7' />
             <Sparkle className='text-brand absolute right-[6%] bottom-[24%] size-5' />
 
-            <div className='float-y shadow-float absolute top-[18%] -left-1 max-w-[150px] rounded-2xl bg-white p-3 sm:-left-8 sm:max-w-[220px] sm:p-4'>
+            <div className='float-y shadow-float absolute top-[18%] -left-1 max-w-[9.5rem] rounded-2xl bg-white p-3 sm:-left-8 sm:max-w-[13.75rem] sm:p-4'>
               <div className='flex items-center justify-between text-xs'>
                 <span className='flex items-center gap-1.5 font-semibold'>
                   <span className='bg-brand grid size-5 place-items-center rounded-full text-[0.6rem] text-white'>M</span>
@@ -304,7 +304,7 @@ export default async function HomePage() {
             All {courses.length} courses <ArrowRightIcon className='nudge size-4' />
           </Link>
         </div>
-        <div className='no-scrollbar mt-12 grid gap-5 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
+        <div className='no-scrollbar mt-12 grid gap-5 max-sm:bleed max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:pb-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
           {featured.map((c, i) => (
             <div key={c.slug} data-reveal style={d(i * 90)} className='flex max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-start'>
               <CourseCard course={c} />
@@ -324,7 +324,7 @@ export default async function HomePage() {
           }
           lead='Every mentor works on client projects at Monk Media One. You learn the way the work is really done, with the shortcuts and the standards.'
         />
-        <div className='no-scrollbar mt-12 grid gap-5 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-4 sm:grid-cols-2 lg:grid-cols-4'>
+        <div className='no-scrollbar mt-12 grid gap-5 max-sm:bleed max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:pb-4 sm:grid-cols-2 lg:grid-cols-4'>
           {MENTORS.map((m, i) => (
             <div key={m.role} data-reveal style={d(i * 80)} className='group max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start'>
               <div className='bg-shade relative aspect-[4/5] overflow-hidden rounded-[1.5rem]'>

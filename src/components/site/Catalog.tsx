@@ -38,7 +38,7 @@ export default function Catalog({ courses }: { courses: Course[] }) {
   return (
     <div>
       <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between'>
-        <div className='no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0' role='group' aria-label='Filter by field'>
+        <div className='no-scrollbar bleed flex gap-2 overflow-x-auto sm:mx-0 sm:flex-wrap sm:px-0' role='group' aria-label='Filter by field'>
           {['All', ...CATEGORIES].map(c => {
             const on = category === c
 

@@ -261,7 +261,7 @@ input[type='number']::-webkit-outer-spin-button {
   font-family: var(--font-sans);
   background: var(--color-canvas);
   color: var(--color-ink);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -460,12 +460,27 @@ input[type='number']::-webkit-outer-spin-button {
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Page container: wide on big screens, fluid side padding */
+/* Page container: fills the screen with fluid side padding (about 92% of the width) */
 @utility wrap {
   margin-inline: auto;
   width: 100%;
-  max-width: 96rem;
-  padding-inline: clamp(1.25rem, 4vw, 4rem);
+  max-width: 120rem;
+  padding-inline: var(--gutter);
+}
+
+/* Lets a swipe row run to the screen edge while its first card lines up with the page */
+@utility bleed {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+:root { --gutter: clamp(1rem, 4vw, 6rem); }
+
+/* Past 1920px (1440p, 4K, 5K, 8K) the whole public site scales up evenly, so it
+   keeps the 1080p layout instead of floating small in the middle. Rem-based
+   breakpoints are unaffected because media queries use the browser default size. */
+html:has(.site) { font-size: 16px; }
+@media (min-width: 1921px) {
+  html:has(.site) { font-size: calc(100vw / 120); }
 }
 
 /* Timeline: the dark line grows as you scroll through it (where the browser supports it) */

@@ -90,7 +90,7 @@ export default function AboutPage() {
           </div>
 
           {/* Photo stack with floating notes */}
-          <div className='fade-up relative mx-auto w-full max-w-[520px] lg:col-span-5' style={d(160)}>
+          <div className='fade-up relative mx-auto w-full max-w-[32.5rem] lg:col-span-5' style={d(160)}>
             <div className='bg-gold-tint absolute -inset-4 -z-10 rotate-[-4deg] rounded-[2.5rem] sm:-inset-6' />
             <div className='relative aspect-[4/5] overflow-hidden rounded-[2rem]'>
               <Image src='/img/work/20.jpg' alt='A Monk Media One mentor setting up a shot in the studio' fill priority sizes='(min-width: 1024px) 520px, 90vw' className='object-cover' />
