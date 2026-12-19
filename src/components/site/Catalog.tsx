@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import { SearchIcon } from 'lucide-react'
 
@@ -11,8 +11,16 @@ import { CATEGORIES, LEVELS, type Course } from '@/lib/types'
 const field =
   'bg-shade h-11 rounded-full px-4 text-sm outline-none transition-[box-shadow,background-color] duration-200 focus:bg-white focus:ring-4 focus:ring-brand/20'
 
-export default function Catalog({ courses, initialQuery = '' }: { courses: Course[]; initialQuery?: string }) {
-  const [q, setQ] = useState(initialQuery)
+export default function Catalog({ courses }: { courses: Course[] }) {
+  const [q, setQ] = useState('')
+
+  // Read ?q= in the browser, so this page is served as a static file.
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get('q')
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (fromUrl) setQ(fromUrl)
+  }, [])
   const [category, setCategory] = useState('All')
   const [level, setLevel] = useState('Any level')
 

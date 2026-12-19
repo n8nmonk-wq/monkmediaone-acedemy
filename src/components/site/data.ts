@@ -15,11 +15,13 @@ export const SOCIALS = [
   { label: 'Facebook', href: 'https://www.facebook.com/monkmediaone' }
 ]
 
-export const NAV = [
+export const NAV: { label: string; href: string; external?: boolean }[] = [
   { label: 'Courses', href: '/courses' },
-  { label: 'Paths', href: '/paths' },
-  { label: 'Our story', href: '/about' },
-  { label: 'For schools', href: '/for-schools' }
+  { label: 'About us', href: '/about' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Our work', href: 'https://www.monkmediaone.in', external: true },
+  { label: 'Tech services', href: 'https://www.monkmediaone.tech', external: true },
+  { label: 'Contact', href: '/enquire' }
 ]
 
 export const CATEGORY_STYLE: Record<string, { dot: string; chip: string }> = {

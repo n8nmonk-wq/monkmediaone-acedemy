@@ -1,22 +1,27 @@
 import Link from 'next/link'
 
-import { CheckCircle2Icon, GraduationCapIcon, InboxIcon, MailWarningIcon } from 'lucide-react'
+import { ClipboardListIcon, InboxIcon, MailWarningIcon, UsersIcon } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { getCourses, getEnquiries } from '@/lib/store'
+import { enrolments as enrolmentStore, getCourses, getEnquiries, students as studentStore } from '@/lib/store'
 import EnquiriesChart from '@/views/admin/enquiries-chart'
 import { formatDate, statusStyles } from '@/views/admin/format'
 
 export default async function AdminDashboard() {
-  const [enquiries, courses] = await Promise.all([getEnquiries(), getCourses({ includeDrafts: true })])
+  const [enquiries, courses, students, enrolments] = await Promise.all([
+    getEnquiries(),
+    getCourses({ includeDrafts: true }),
+    studentStore.list(),
+    enrolmentStore.list()
+  ])
 
   const stats = [
-    { icon: InboxIcon, label: 'Total enquiries', value: enquiries.length },
-    { icon: MailWarningIcon, label: 'Waiting for a reply', value: enquiries.filter(e => e.status === 'new').length },
-    { icon: CheckCircle2Icon, label: 'Enrolled', value: enquiries.filter(e => e.status === 'enrolled').length },
-    { icon: GraduationCapIcon, label: 'Published courses', value: courses.filter(c => c.published).length }
+    { icon: UsersIcon, label: 'Student accounts', value: students.length, href: '/admin/students' },
+    { icon: ClipboardListIcon, label: 'New applications', value: enrolments.filter(e => e.status === 'requested').length, href: '/admin/applications' },
+    { icon: InboxIcon, label: 'Total enquiries', value: enquiries.length, href: '/admin/enquiries' },
+    { icon: MailWarningIcon, label: 'Enquiries waiting', value: enquiries.filter(e => e.status === 'new').length, href: '/admin/enquiries' }
   ]
 
   // Enquiries per day, last 14 days
@@ -50,8 +55,9 @@ export default async function AdminDashboard() {
       </div>
 
       <div className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-        {stats.map(({ icon: Icon, label, value }) => (
-          <Card key={label}>
+        {stats.map(({ icon: Icon, label, value, href }) => (
+          <Card key={label} className='hover:ring-primary/30 relative transition-shadow'>
+            <Link href={href} className='absolute inset-0' aria-label={label} />
             <CardHeader className='flex items-center gap-3'>
               <div className='bg-primary/10 text-primary flex size-9 items-center justify-center rounded-md'>
                 <Icon className='size-4.5' />

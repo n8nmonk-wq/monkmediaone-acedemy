@@ -51,8 +51,11 @@ export const navItems: NavItem[] = [
   {
     groupLabel: 'Academy',
     items: [
+      { icon: 'ClipboardList', label: 'Applications', href: '/admin/applications' },
+      { icon: 'Users', label: 'Students', href: '/admin/students' },
       { icon: 'Inbox', label: 'Enquiries', href: '/admin/enquiries' },
-      { icon: 'GraduationCap', label: 'Courses', href: '/admin/courses' }
+      { icon: 'GraduationCap', label: 'Courses', href: '/admin/courses' },
+      { icon: 'Newspaper', label: 'Blog', href: '/admin/blog' }
     ]
   },
   {

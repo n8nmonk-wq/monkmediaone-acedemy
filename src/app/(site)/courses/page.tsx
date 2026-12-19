@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description: 'AI video editing, product ad reels, Blender + AI, design and content creation courses at Monk Media One Academy.'
 }
 
-export default async function CoursesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const [{ q }, courses] = await Promise.all([searchParams, getCourses()])
+export default async function CoursesPage() {
+  const courses = await getCourses()
 
   return (
     <div className='mx-auto w-full max-w-7xl px-5 pt-10 sm:px-8 sm:pt-16'>
@@ -25,7 +25,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
         lead='Starter needs no experience. Builder assumes the basics. Pro is for people already doing paid work.'
       />
       <div className='mt-14'>
-        <Catalog courses={courses} initialQuery={q ?? ''} />
+        <Catalog courses={courses} />
       </div>
     </div>
   )

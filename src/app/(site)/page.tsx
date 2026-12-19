@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { ArrowRightIcon, ArrowUpRightIcon, BriefcaseIcon, CheckIcon, FolderOpenIcon, PlayIcon, SearchIcon, StarIcon, UsersIcon } from 'lucide-react'
+import { ArrowRightIcon, ArrowUpRightIcon, BriefcaseIcon, CheckIcon, FolderOpenIcon, PlayIcon, StarIcon, UsersIcon } from 'lucide-react'
 
 import CourseCard from '@/components/site/CourseCard'
 import { Sparkle } from '@/components/site/Doodles'
@@ -11,7 +11,6 @@ import PathPlanner from '@/components/site/PathPlanner'
 import SectionHead from '@/components/site/SectionHead'
 import { getCourses } from '@/lib/store'
 
-export const revalidate = 60
 
 const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8'
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties
@@ -28,7 +27,7 @@ const NUMBERS = [
   { to: 900, suffix: '+', label: 'Projects shipped', note: 'by the studio that teaches here, since 2017.' },
   { to: 450, suffix: '+', label: 'Clients served', note: 'from local brands to government and global organisations.' },
   { to: 4.9, suffix: '★', decimals: 1, label: 'Google rating', note: 'for Monk Media One, from real clients.' },
-  { to: 7, suffix: ' days', label: 'To a finished ad reel', note: 'for the youngest intern we have had so far.' }
+  { to: 10, suffix: '+', label: 'Years making media', note: 'films, ads, brands and software, from one Ahmedabad studio.' }
 ]
 
 const MENTORS = [
@@ -56,8 +55,8 @@ const FORMATS = [
   },
   {
     name: 'Studio internship',
-    length: '7 days, full time',
-    text: 'Join the team for a week, the way our first intern did. School approval supported.',
+    length: 'Full time, length set with you',
+    text: 'Join the team and work beside our editors and designers, the way our first intern did. School approval supported.',
     points: ['A desk and a named mentor', 'Hour logs for your school', 'Showcase at the end'],
     interest: 'studio-internship'
   }
@@ -97,13 +96,14 @@ export default async function HomePage() {
               client-style briefs and leave with work you can show.
             </p>
 
-            <form action='/courses' role='search' className='fade-up shadow-soft mt-9 flex max-w-md items-center gap-2 rounded-full bg-white p-1.5 pl-5' style={d(560)}>
-              <SearchIcon className='text-ink-faint size-4 shrink-0' />
-              <input name='q' aria-label='Search courses' placeholder='Try “reels” or “blender”' className='h-10 min-w-0 flex-1 bg-transparent text-[0.95rem] outline-none placeholder:text-ink-faint' />
-              <button type='submit' aria-label='Search courses' className='btn btn-ink size-10 p-0'>
-                <ArrowRightIcon className='nudge size-4' />
-              </button>
-            </form>
+            <div className='fade-up mt-9 flex flex-col gap-3 sm:flex-row' style={d(560)}>
+              <Link href='/register' className='btn btn-ink btn-lg'>
+                Create your free account <ArrowRightIcon className='nudge size-4' />
+              </Link>
+              <Link href='/courses' className='btn btn-ghost btn-lg'>
+                Browse courses
+              </Link>
+            </div>
 
             <ul className='fade-up mt-5 flex flex-wrap gap-2' aria-label='Popular topics' style={d(660)}>
               {TOPICS.map(t => (
@@ -203,7 +203,7 @@ export default async function HomePage() {
           <dl className='shadow-soft-lg mx-auto max-w-3xl overflow-hidden rounded-[1.5rem] bg-white'>
             {NUMBERS.map((n, i) => (
               <div key={n.label} className={`grid grid-cols-[6.5rem_1fr] items-center gap-5 px-5 py-6 sm:grid-cols-[12rem_1fr] sm:gap-8 sm:px-10 ${i ? 'border-line border-t' : 'bg-ink text-white'}`}>
-                <dd className='text-[2rem] leading-none font-medium tracking-[-0.05em] sm:text-[3.25rem]'>
+                <dd className='num text-[2rem] leading-none sm:text-[3.25rem]'>
                   <CountUp to={n.to} suffix={n.suffix} decimals={n.decimals} />
                 </dd>
                 <dt>
@@ -230,7 +230,7 @@ export default async function HomePage() {
               lead='A school in Ahmedabad asked its students to find real industry exposure in a field they loved. One student chose video editing, researched studios, and applied to us. He was in Grade 7.'
             />
             <p data-reveal className='text-ink-soft mt-4 max-w-xl leading-relaxed' style={d(100)}>
-              With his school&apos;s approval and his parents&apos; consent, he spent seven days in our studio learning AI-assisted editing,
+              With his school&apos;s approval and his parents&apos; consent, he joined our studio for a short internship, learning AI-assisted editing,
               product ad reels and Blender + AI. Then he presented his work, and our studio, at the school&apos;s public Founders&apos; Flea.
             </p>
             <Link href='/about' data-reveal style={d(160)} className='group mt-8 inline-flex items-center gap-2 text-sm font-semibold'>
@@ -243,7 +243,7 @@ export default async function HomePage() {
               ['founders-flea-gate.webp', "GGIS Founders' Flea entrance"],
               ['big-ideas.webp', 'Big ideas. Young minds.'],
               ['partner-wall.webp', 'Partner wall with the Monk Media One logo'],
-              ['reflection.webp', "The intern's handwritten reflection"]
+              ['../work/20.jpg', 'A shoot in progress at the studio']
             ].map(([file, alt], i) => (
               <div key={file} data-reveal style={d(i * 90)} className={`shadow-soft overflow-hidden rounded-2xl bg-white p-1.5 ${i % 2 ? 'sm:translate-y-10' : ''}`}>
                 <Image src={`/img/event/${file}`} alt={alt} width={640} height={640} className='aspect-square rounded-xl object-cover' />
@@ -253,7 +253,7 @@ export default async function HomePage() {
         </div>
 
         <figure data-reveal className='mx-auto mt-28 max-w-4xl text-center'>
-          <blockquote className='accent text-[clamp(1.5rem,3.2vw,2.4rem)] leading-[1.3]'>
+          <blockquote className='text-[clamp(1.5rem,3.2vw,2.4rem)] leading-[1.3] font-light tracking-[-0.03em]'>
             &ldquo;The company used modern technology &amp; creativity to deliver the work to the clients while keeping the same human touch
             with some icing of originality.&rdquo;
           </blockquote>
@@ -495,13 +495,13 @@ export default async function HomePage() {
           <h2 className='mx-auto max-w-2xl text-[clamp(2rem,5vw,3.6rem)]'>
             Your first finished piece is <span className='accent text-gold'>a few weeks away.</span>
           </h2>
-          <p className='mx-auto mt-6 max-w-md text-white/65'>Tell us what you want to make. We will suggest a course, a batch and a mentor.</p>
+          <p className='mx-auto mt-6 max-w-md text-white/65'>Register free, apply for a course, and we will get back to you with a batch and a mentor.</p>
           <div className='mt-10 flex flex-col justify-center gap-3 sm:flex-row'>
-            <Link href='/enquire' className='btn btn-lg bg-white text-ink hover:bg-white/90'>
-              Enquire now <ArrowRightIcon className='nudge size-4' />
+            <Link href='/register' className='btn btn-lg bg-white text-ink hover:bg-white/90'>
+              Create your account <ArrowRightIcon className='nudge size-4' />
             </Link>
-            <Link href='/courses' className='btn btn-lg text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] hover:shadow-[inset_0_0_0_1px_#fff]'>
-              Browse courses <ArrowUpRightIcon className='size-4' />
+            <Link href='/enquire' className='btn btn-lg text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.2)] hover:shadow-[inset_0_0_0_1px_#fff]'>
+              Ask a question <ArrowUpRightIcon className='size-4' />
             </Link>
           </div>
         </div>

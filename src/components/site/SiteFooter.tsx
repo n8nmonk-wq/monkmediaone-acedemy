@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowUpRightIcon } from 'lucide-react'
 
 import Brand from '@/components/site/Brand'
-import { CONTACT, NAV, SOCIALS } from '@/components/site/data'
+import { CONTACT, SOCIALS } from '@/components/site/data'
 
 const head = 'label text-ink-faint mb-5'
 const link = 'text-ink-soft hover:text-ink text-sm transition-colors duration-200'
@@ -29,7 +29,15 @@ export default function SiteFooter() {
           <div className='md:border-line md:border-l md:px-10'>
             <h2 className={head}>Academy</h2>
             <ul className='space-y-3'>
-              {[...NAV, { label: 'Enquire', href: '/enquire' }].map(n => (
+              {[
+                { label: 'Courses', href: '/courses' },
+                { label: 'Learning paths', href: '/paths' },
+                { label: 'For schools', href: '/for-schools' },
+                { label: 'About us', href: '/about' },
+                { label: 'Blog', href: '/blog' },
+                { label: 'Register', href: '/register' },
+                { label: 'Log in', href: '/login' }
+              ].map(n => (
                 <li key={n.href}>
                   <Link href={n.href} className={link}>
                     {n.label}
@@ -42,8 +50,10 @@ export default function SiteFooter() {
             <h2 className={head}>Monk Media One</h2>
             <ul className='space-y-3'>
               {[
-                ['Agency website', 'https://www.monkmediaone.com/'],
-                ['Monk Media One Tech', 'https://monkmediaone.tech/']
+                ['Agency website', 'https://www.monkmediaone.com'],
+                ['Our work', 'https://www.monkmediaone.in'],
+                ['Tech services', 'https://www.monkmediaone.tech'],
+                ['Careers', 'https://www.monkmediaone.com/careers']
               ].map(([label, href]) => (
                 <li key={href}>
                   <a href={href} target='_blank' rel='noopener' className={`${link} inline-flex items-center gap-1`}>

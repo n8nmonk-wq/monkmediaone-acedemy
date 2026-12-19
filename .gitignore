@@ -51,3 +51,5 @@ next-env.d.ts
 # Academy data: enquiries hold personal details, keep them out of git
 /data/enquiries.json
 /data/*.tmp
+/data/students.json
+/data/enrolments.json

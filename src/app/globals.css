@@ -7,8 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -248,8 +248,6 @@ input[type='number']::-webkit-outer-spin-button {
   --color-leaf-ink: #2f7a4b;
   --color-leaf-tint: #ecf7f0;
 
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
   --font-label: var(--font-kanit), var(--font-jakarta), sans-serif;
 
   --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -272,25 +270,27 @@ input[type='number']::-webkit-outer-spin-button {
 .site h1,
 .site h2,
 .site h3 {
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
-.site h3 { letter-spacing: -0.02em; line-height: 1.25; }
+.site h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 .site p { text-wrap: pretty; }
 .site ::selection { background: var(--color-gold); color: var(--color-ink); }
 
 }
 
-/* Accent words inside headings: Playfair italic */
+/* Accent words inside headings: heavy weight against the light heading, as on monkmediaone.com */
 .site .accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.045em;
 }
+
+/* Kanit for navigation and numbers, as on monkmediaone.com */
+.site .nav-link { font-family: var(--font-label); font-size: 0.95rem; font-weight: 400; }
+.site .num { font-family: var(--font-label); font-weight: 500; letter-spacing: -0.02em; }
 
 /* Layered soft shadows */
 @utility shadow-soft {
@@ -322,8 +322,9 @@ input[type='number']::-webkit-outer-spin-button {
   height: 2.75rem;
   padding: 0 1.25rem;
   border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-family: var(--font-label);
+  font-size: 0.92rem;
+  font-weight: 500;
   white-space: nowrap;
   transition:
     scale 0.45s var(--spring),
@@ -338,7 +339,7 @@ input[type='number']::-webkit-outer-spin-button {
 .btn-brand:hover { background: var(--color-brand-ink); }
 .btn-ghost { background: #fff; color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-line); }
 .btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--color-ink); }
-.btn-lg { height: 3.25rem; padding: 0 1.75rem; font-size: 0.95rem; }
+.btn-lg { height: 3.25rem; padding: 0 1.75rem; font-size: 1rem; }
 .btn svg { transition: translate 0.2s var(--ease-quint); }
 .btn:hover svg.nudge { translate: 3px 0; }
 

@@ -9,8 +9,8 @@ import { z } from 'zod'
 
 import { requireAdmin } from '@/lib/auth'
 import * as store from '@/lib/store'
-import { CATEGORIES, ENQUIRY_STATUSES, FORMATS, LEARNER_STAGES, LEVELS } from '@/lib/types'
-import type { Course } from '@/lib/types'
+import { CATEGORIES, ENQUIRY_STATUSES, ENROLMENT_STATUSES, FORMATS, LEARNER_STAGES, LEVELS } from '@/lib/types'
+import type { Course, Post } from '@/lib/types'
 
 export type FormState = {
   ok?: boolean
@@ -172,5 +172,86 @@ export async function toggleCoursePublished(slug: string) {
 export async function removeCourse(slug: string) {
   await requireAdmin()
   await store.deleteCourse(slug)
+  revalidatePath('/', 'layout')
+}
+
+/* ------------------------------------------------------------------ */
+/* Admin: course applications and students                            */
+/* ------------------------------------------------------------------ */
+export async function setEnrolmentStatus(id: string, status: string) {
+  await requireAdmin()
+  await store.enrolments.update(id, { status: z.enum(ENROLMENT_STATUSES).parse(status) })
+  revalidatePath('/admin', 'layout')
+}
+
+export async function saveEnrolmentNote(id: string, note: string) {
+  await requireAdmin()
+  await store.enrolments.update(id, { note: note.slice(0, 2000) })
+  revalidatePath('/admin', 'layout')
+}
+
+export async function removeStudent(id: string) {
+  await requireAdmin()
+
+  for (const e of await store.enrolmentsFor(id)) await store.enrolments.remove(e.id)
+  await store.students.remove(id)
+  revalidatePath('/admin', 'layout')
+}
+
+/* ------------------------------------------------------------------ */
+/* Admin: blog                                                        */
+/* ------------------------------------------------------------------ */
+const postSchema = z.object({
+  title: z.string().trim().min(3, 'Add a title').max(140),
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and dashes'),
+  excerpt: z.string().trim().min(10, 'Add a short summary').max(300),
+  tag: z.string().trim().min(1, 'Add a tag').max(30),
+  cover: z.string().trim().min(1, 'Add an image path or URL'),
+  body: z.string().trim().min(20, 'Write the post').max(40000),
+  published: z.literal('on').optional()
+})
+
+export async function savePostAction(id: string | null, _prev: FormState | undefined, formData: FormData): Promise<FormState> {
+  await requireAdmin()
+  const parsed = postSchema.safeParse(Object.fromEntries(formData))
+
+  if (!parsed.success) return { error: 'Please check the highlighted fields.', fieldErrors: fieldErrors(parsed.error) }
+
+  const d = parsed.data
+  const all = await store.getPosts({ includeDrafts: true })
+
+  if (all.some(p => p.slug === d.slug && p.id !== id)) return { error: 'Another post uses this address.', fieldErrors: { slug: 'Already in use' } }
+
+  const now = new Date().toISOString()
+  const existing = id ? all.find(p => p.id === id) : undefined
+  const published = d.published === 'on'
+
+  const post: Post = {
+    id: existing?.id ?? randomUUID(),
+    createdAt: existing?.createdAt ?? now,
+    publishedAt: existing?.published ? existing.publishedAt : published ? now : (existing?.publishedAt ?? now),
+    title: d.title,
+    slug: d.slug,
+    excerpt: d.excerpt,
+    tag: d.tag,
+    cover: d.cover,
+    body: d.body,
+    published
+  }
+
+  if (existing) await store.posts.update(post.id, post)
+  else await store.posts.insert(post)
+
+  revalidatePath('/', 'layout')
+  redirect('/admin/blog')
+}
+
+export async function removePost(id: string) {
+  await requireAdmin()
+  await store.posts.remove(id)
   revalidatePath('/', 'layout')
 }

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-import { ArrowRightIcon, SearchIcon } from 'lucide-react'
+import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
 
 import Brand from '@/components/site/Brand'
 import { NAV } from '@/components/site/data'
@@ -14,10 +14,19 @@ export default function SiteHeader() {
   const pathname = usePathname()
   const [openOn, setOpenOn] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
+  const [who, setWho] = useState<string | null>(null)
 
   // The menu is only open for the path it was opened on, so navigating closes it.
   const open = openOn === pathname
   const toggle = () => setOpenOn(open ? null : pathname)
+
+  // First name of a signed-in learner, from a small readable cookie: no request, pages stay static.
+  useEffect(() => {
+    const m = document.cookie.match(/(?:^|; )mmo_who=([^;]*)/)
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setWho(m ? decodeURIComponent(m[1]) : null)
+  }, [pathname])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -37,22 +46,24 @@ export default function SiteHeader() {
       }`}
     >
       <div className='mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8'>
-        <div className='flex items-center gap-12'>
+        <div className='flex items-center gap-10'>
           <Brand />
-          <nav aria-label='Main' className='hidden items-center gap-1 lg:flex'>
+          <nav aria-label='Main' className='hidden items-center gap-0.5 xl:flex'>
             {NAV.map(item => {
-              const active = pathname.startsWith(item.href)
+              const active = !item.external && pathname.startsWith(item.href)
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}
                   aria-current={active ? 'page' : undefined}
-                  className={`rounded-full px-3.5 py-2 text-sm transition-colors duration-200 ${
-                    active ? 'bg-shade text-ink font-medium' : 'text-ink-soft hover:text-ink'
+                  className={`nav-link inline-flex items-center gap-1 rounded-full px-3 py-2 transition-colors duration-200 ${
+                    active ? 'bg-shade text-ink' : 'text-ink-soft hover:text-ink'
                   }`}
                 >
                   {item.label}
+                  {item.external && <ArrowUpRightIcon className='size-3.5 opacity-60' />}
                 </Link>
               )
             })}
@@ -60,21 +71,24 @@ export default function SiteHeader() {
         </div>
 
         <div className='flex items-center gap-2'>
-          <form action='/courses' className='relative hidden md:block' role='search'>
-            <SearchIcon className='text-ink-faint pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2' />
-            <input
-              name='q'
-              placeholder='Search courses'
-              aria-label='Search courses'
-              className='bg-shade focus:ring-brand/25 h-10 w-56 rounded-full pr-4 pl-10 text-sm transition-[box-shadow,background-color] duration-200 outline-none placeholder:text-ink-faint focus:bg-white focus:ring-4'
-            />
-          </form>
-          <Link href='/enquire' className='btn btn-ink hidden h-10 sm:inline-flex'>
-            Enquire now
-          </Link>
+          {who ? (
+            <Link href='/account' className='btn btn-ink hidden h-10 sm:inline-flex'>
+              <span className='bg-brand grid size-6 place-items-center rounded-full text-[0.7rem] font-semibold'>{who[0]?.toUpperCase()}</span>
+              My account
+            </Link>
+          ) : (
+            <>
+              <Link href='/login' className='btn btn-ghost hidden h-10 sm:inline-flex'>
+                Log in
+              </Link>
+              <Link href='/register' className='btn btn-ink hidden h-10 sm:inline-flex'>
+                Register
+              </Link>
+            </>
+          )}
           <button
             type='button'
-            className='bg-shade relative inline-flex size-10 items-center justify-center rounded-full lg:hidden'
+            className='bg-shade relative inline-flex size-10 items-center justify-center rounded-full xl:hidden'
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls='mobile-menu'
@@ -86,21 +100,18 @@ export default function SiteHeader() {
         </div>
       </div>
 
-      <div id='mobile-menu' data-open={open} className='lg:hidden'>
+      <div id='mobile-menu' data-open={open} className='xl:hidden'>
         <div className='acc-body'>
           <div>
             <nav aria-label='Mobile' className='mx-auto flex max-w-7xl flex-col px-5 pt-1 pb-6'>
-              <form action='/courses' role='search' className='relative pb-3 md:hidden'>
-                <SearchIcon className='text-ink-faint pointer-events-none absolute top-[1.4rem] left-4 size-4 -translate-y-1/2' />
-                <input name='q' placeholder='Search courses' aria-label='Search courses' className='bg-shade h-11 w-full rounded-full pr-4 pl-11 text-base outline-none' />
-              </form>
               {NAV.map((item, i) => {
-                const active = pathname.startsWith(item.href)
+                const active = !item.external && pathname.startsWith(item.href)
 
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
+                    {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}
                     aria-current={active ? 'page' : undefined}
                     style={{ transitionDelay: open ? `${60 + i * 40}ms` : '0ms' }}
                     className={`border-line flex items-center justify-between border-b py-4 text-lg transition-[opacity,translate] duration-500 ease-(--ease-quint) ${
@@ -108,13 +119,24 @@ export default function SiteHeader() {
                     } ${active ? 'font-semibold' : ''}`}
                   >
                     {item.label}
-                    {active ? <span className='bg-brand size-1.5 rounded-full' /> : <ArrowRightIcon className='text-ink-faint size-4' />}
+                    {active ? <span className='bg-brand size-1.5 rounded-full' /> : item.external ? <ArrowUpRightIcon className='text-ink-faint size-4' /> : <ArrowRightIcon className='text-ink-faint size-4' />}
                   </Link>
                 )
               })}
-              <Link href='/enquire' className='btn btn-ink btn-lg mt-5'>
-                Enquire now
-              </Link>
+              {who ? (
+                <Link href='/account' className='btn btn-ink btn-lg mt-5'>
+                  My account
+                </Link>
+              ) : (
+                <div className='mt-5 grid grid-cols-2 gap-3'>
+                  <Link href='/login' className='btn btn-ghost btn-lg'>
+                    Log in
+                  </Link>
+                  <Link href='/register' className='btn btn-ink btn-lg'>
+                    Register
+                  </Link>
+                </div>
+              )}
             </nav>
           </div>
         </div>

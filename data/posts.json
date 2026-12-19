@@ -1,0 +1,38 @@
+[
+  {
+    "id": "p-first-edit",
+    "slug": "your-first-edit-checklist",
+    "title": "Your first edit: a checklist editors actually use",
+    "excerpt": "Before you add effects, get the basics right. The checks our editors run on every cut, written for someone opening an editor for the first time.",
+    "cover": "/img/work/1.webp",
+    "tag": "Video",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "publishedAt": "2026-12-01T10:00:00.000Z",
+    "published": true,
+    "body": "Most first edits go wrong in the same few places. None of them need expensive software to fix.\n\n## Start from the story, not the footage\n\nWrite one sentence about what the viewer should feel or know at the end. Every clip you keep should move towards that sentence. If it does not, cut it, however good it looks.\n\n## The checks\n\n- Cut on movement or on a beat, not in the middle of a still moment.\n- Keep sound levels steady. Viewers forgive soft visuals before they forgive bad audio.\n- Watch the first three seconds on a phone with the sound off. Would you keep scrolling?\n- Read every caption out loud once. Typos look bigger on a big screen.\n- Export, then watch the export. What you see in the editor is not always what ships.\n\n## Where AI helps\n\nAI tools are good at the slow parts: rough cuts from a transcript, cleaning up audio, first-pass captions. They are not good at taste. Use them to get to a draft faster, then make the decisions yourself."
+  },
+  {
+    "id": "p-portfolio",
+    "slug": "build-a-portfolio-that-gets-replies",
+    "title": "Build a portfolio that gets replies",
+    "excerpt": "Clients and studios look at a portfolio for under a minute. How to choose and present your work so that minute counts.",
+    "cover": "/img/work/BrandPositioningMessaging.webp",
+    "tag": "Careers",
+    "createdAt": "2026-12-08T10:00:00.000Z",
+    "publishedAt": "2026-12-08T10:00:00.000Z",
+    "published": true,
+    "body": "A portfolio is not an archive. It is an argument that you can do the next job.\n\n## Show fewer, better pieces\n\nThree to six strong pieces beat twenty average ones. Lead with the piece closest to the work you want to get.\n\n## Explain each piece in three lines\n\n- What the brief was.\n- What you did, and with which tools.\n- What happened: views, a client sign-off, a result.\n\n## Make it easy to reach you\n\nPut your contact details at the top and the bottom. Use one link that always works, whether that is a simple site, a Behance page or a shared folder.\n\n## Keep it current\n\nEvery time you finish something better than your weakest piece, swap it in."
+  },
+  {
+    "id": "p-blender-ai",
+    "slug": "blender-and-ai-where-to-start",
+    "title": "Blender + AI: where to start",
+    "excerpt": "3D looks hard from the outside. A practical order to learn it in, and where AI tools save you hours.",
+    "cover": "/img/work/VideoStrategy.webp",
+    "tag": "3D",
+    "createdAt": "2026-12-15T10:00:00.000Z",
+    "publishedAt": "2026-12-15T10:00:00.000Z",
+    "published": true,
+    "body": "You do not need to master every Blender panel to make a good product shot. You need a short list of skills, in the right order.\n\n## A sensible order\n\n- Moving around the viewport and basic modelling with simple shapes.\n- Materials: making something look like glass, metal or plastic.\n- Lighting: a three-light setup covers most product work.\n- Camera and render settings.\n\n## Where AI fits\n\nAI tools can generate textures, background plates and reference images, and help you blend a render into live footage. They speed up the parts around the 3D work. The modelling, lighting and judgement are still yours.\n\n## Practice with real objects\n\nPick something on your desk, a bottle or a phone, and recreate it. Comparing your render to the real thing teaches you more than any tutorial."
+  }
+]

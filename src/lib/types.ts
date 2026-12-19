@@ -48,3 +48,41 @@ export type Enquiry = {
   status: EnquiryStatus
   notes?: string
 }
+
+export const ENROLMENT_STATUSES = ['requested', 'confirmed', 'completed', 'cancelled'] as const
+export type EnrolmentStatus = (typeof ENROLMENT_STATUSES)[number]
+
+/** A learner account. passwordHash never leaves the server. */
+export type Student = {
+  id: string
+  createdAt: string
+  name: string
+  email: string
+  phone: string
+  stage: LearnerStage
+  passwordHash: string
+}
+
+export type PublicStudent = Omit<Student, 'passwordHash'>
+
+export type Enrolment = {
+  id: string
+  createdAt: string
+  studentId: string
+  courseSlug: string
+  status: EnrolmentStatus
+  note?: string
+}
+
+export type Post = {
+  id: string
+  createdAt: string
+  slug: string
+  title: string
+  excerpt: string
+  body: string
+  cover: string
+  tag: string
+  published: boolean
+  publishedAt: string
+}

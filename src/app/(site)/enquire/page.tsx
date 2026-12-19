@@ -13,10 +13,8 @@ export const metadata: Metadata = {
   description: 'Ask Monk Media One Academy about batch dates, fees and which course fits you.'
 }
 
-type Props = { searchParams: Promise<{ course?: string; interest?: string; path?: string }> }
-
-export default async function EnquirePage({ searchParams }: Props) {
-  const [sp, courses] = await Promise.all([searchParams, getCourses()])
+export default async function EnquirePage() {
+  const courses = await getCourses()
 
   const options = [
     ...courses.map(c => ({ value: c.slug, label: c.title })),
@@ -24,9 +22,6 @@ export default async function EnquirePage({ searchParams }: Props) {
     { value: 'school-partnership', label: 'School / college partnership' },
     { value: 'not-sure', label: 'Not sure yet' }
   ]
-
-  const requested = sp.course ?? sp.interest ?? (sp.path ? `path-${sp.path}` : undefined)
-  const defaultInterest = options.some(o => o.value === requested) ? requested : 'not-sure'
 
   const contacts = (
     <ul className='border-line divide-line mt-12 divide-y border-y max-lg:mt-0'>
@@ -62,7 +57,7 @@ export default async function EnquirePage({ searchParams }: Props) {
         <div className='max-lg:hidden'>{contacts}</div>
       </div>
       <div className='fade-up shadow-soft-lg rounded-[1.75rem] bg-white p-6 sm:p-10' style={{ '--d': '150ms' } as React.CSSProperties}>
-        <EnquiryForm options={options} defaultInterest={defaultInterest} />
+        <EnquiryForm options={options} />
       </div>
       <div className='lg:hidden'>{contacts}</div>
     </section>

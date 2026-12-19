@@ -34,11 +34,14 @@ export default function CourseCard({ course: c }: { course: Course }) {
             {c.level} · {c.format}
           </span>
         </div>
-        <h3 className='mt-3.5 text-lg font-semibold'>{c.title}</h3>
-        <p className='text-ink-soft mt-1.5 line-clamp-2 text-sm leading-relaxed'>{c.summary}</p>
-        <div className='border-line text-ink-soft mt-auto flex items-center justify-between border-t pt-3.5 text-xs'>
-          <span>{c.weeks === 1 ? '1 week' : `${c.weeks} weeks`}</span>
-          <span>{c.hoursPerWeek} hrs / week</span>
+        <h3 className='mt-4 text-lg font-semibold'>{c.title}</h3>
+        <p className='text-ink-soft mt-2 line-clamp-2 text-sm leading-relaxed'>{c.summary}</p>
+        {/* mt-auto pins the footer down; the padding keeps it clear of the summary on the tallest card */}
+        <div className='mt-auto pt-5'>
+          <div className='border-line text-ink-soft flex items-center justify-between border-t pt-3.5 text-xs'>
+            <span>{c.format === 'Studio internship' ? 'Length set with you' : c.weeks === 1 ? '1 week' : `${c.weeks} weeks`}</span>
+            <span>{c.hoursPerWeek} hrs / week</span>
+          </div>
         </div>
       </div>
     </Link>

@@ -8,8 +8,14 @@ import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from 'lucide-react'
 import CourseCard from '@/components/site/CourseCard'
 import { CATEGORY_STYLE } from '@/components/site/data'
 import { getCourse, getCourses } from '@/lib/store'
+import { enrol } from '@/lib/student-actions'
 
 type Props = { params: Promise<{ slug: string }> }
+
+// Every course page is built ahead of time and rebuilt when a course is saved in the admin.
+export async function generateStaticParams() {
+  return (await getCourses()).map(c => ({ slug: c.slug }))
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = await getCourse((await params).slug)
@@ -32,7 +38,7 @@ export default async function CoursePage({ params }: Props) {
   const more = related.length ? related : all.filter(c => c.slug !== course.slug).slice(0, 3)
 
   const facts = [
-    ['Length', course.weeks === 1 ? '1 week' : `${course.weeks} weeks`],
+    ['Length', course.format === 'Studio internship' ? 'Set with you' : course.weeks === 1 ? '1 week' : `${course.weeks} weeks`],
     ['Time', `${course.hoursPerWeek} hrs / week`],
     ['Level', course.level],
     ['Where', 'Ahmedabad studio']
@@ -42,9 +48,16 @@ export default async function CoursePage({ params }: Props) {
     <div className='shadow-soft rounded-[1.5rem] bg-white p-6'>
       <p className='font-semibold'>Next batch: dates on request</p>
       <p className='text-ink-soft mt-1 text-sm'>Fees and timings depend on the batch. We reply within one working day.</p>
-      <Link href={`/enquire?course=${course.slug}`} className='btn btn-ink btn-lg mt-5 w-full'>
-        Enquire about this course <ArrowRightIcon className='nudge size-4' />
+      <form action={enrol} className='mt-5'>
+        <input type='hidden' name='course' value={course.slug} />
+        <button type='submit' className='btn btn-ink btn-lg w-full'>
+          Apply for this course <ArrowRightIcon className='nudge size-4' />
+        </button>
+      </form>
+      <Link href={`/enquire?course=${course.slug}`} className='btn btn-ghost btn-lg mt-2.5 w-full'>
+        Ask a question first
       </Link>
+      <p className='text-ink-faint mt-3 text-center text-xs'>Applying needs a free account. No payment now.</p>
     </div>
   )
 
