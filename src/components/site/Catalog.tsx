@@ -5,11 +5,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { SearchIcon } from 'lucide-react'
 
 import CourseCard from '@/components/site/CourseCard'
-import { CATEGORY_STYLE } from '@/components/site/data'
 import { CATEGORIES, LEVELS, type Course } from '@/lib/types'
 
 const field =
-  'bg-shade h-11 rounded-full px-4 text-sm outline-none transition-[box-shadow,background-color] duration-200 focus:bg-white focus:ring-4 focus:ring-brand/20'
+  'bg-shade h-11 rounded-xl px-4 text-sm outline-none transition-[box-shadow,background-color] duration-200 focus:bg-white focus:ring-4 focus:ring-brand/20'
 
 export default function Catalog({ courses }: { courses: Course[] }) {
   const [q, setQ] = useState('')
@@ -37,7 +36,8 @@ export default function Catalog({ courses }: { courses: Course[] }) {
 
   return (
     <div>
-      <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between'>
+      <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-3'>
+        <h1 className='text-[clamp(2.2rem,4vw,3.25rem)] lg:mr-auto'>Courses</h1>
         <div className='no-scrollbar bleed flex gap-2 overflow-x-auto sm:mx-0 sm:flex-wrap sm:px-0' role='group' aria-label='Filter by field'>
           {['All', ...CATEGORIES].map(c => {
             const on = category === c
@@ -48,11 +48,10 @@ export default function Catalog({ courses }: { courses: Course[] }) {
                 type='button'
                 aria-pressed={on}
                 onClick={() => setCategory(c)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm transition-[background-color,color,box-shadow] duration-200 ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm transition-[background-color,color,box-shadow] duration-200 ${
                   on ? 'bg-ink text-white' : 'text-ink-soft hover:text-ink bg-white shadow-[inset_0_0_0_1px_var(--color-line)]'
                 }`}
               >
-                {c !== 'All' && <span className={`size-1.5 rounded-full ${CATEGORY_STYLE[c]?.dot}`} />}
                 {c}
               </button>
             )
@@ -71,22 +70,30 @@ export default function Catalog({ courses }: { courses: Course[] }) {
         </div>
       </div>
 
-      <p className='text-ink-faint mt-8 text-sm' aria-live='polite'>
+      <p className='sr-only' aria-live='polite'>
         Showing {shown.length} of {courses.length} courses
       </p>
 
       {shown.length > 0 ? (
-        <div className='mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
-          {shown.map((c, i) => (
-            <div key={c.slug} className='fade-up flex' style={{ '--d': `${Math.min(i, 8) * 50}ms` } as React.CSSProperties}>
-              <CourseCard course={c} />
-            </div>
+        <div className='mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4'>
+          {shown.map(c => (
+            <CourseCard key={c.slug} course={c} />
           ))}
         </div>
       ) : (
-        <div className='bg-shade mt-4 rounded-3xl p-14 text-center'>
-          <p className='font-medium'>Nothing matches yet.</p>
-          <p className='text-ink-soft mt-1 text-sm'>Try another word, or ask us. New batches are added often.</p>
+        <div className='bg-shade mt-6 rounded-2xl p-10'>
+          <p className='font-medium'>No course matches that.</p>
+          <button
+            type='button'
+            className='link mt-2 text-sm'
+            onClick={() => {
+              setQ('')
+              setCategory('All')
+              setLevel('Any level')
+            }}
+          >
+            Show all courses
+          </button>
         </div>
       )}
     </div>

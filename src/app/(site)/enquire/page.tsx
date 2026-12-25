@@ -46,7 +46,6 @@ export default async function EnquirePage() {
       <div>
         <SectionHead
           as='h1'
-          eyebrow='Enquire'
           title={
             <>
               Tell us what you <span className='accent'>want to make.</span>
@@ -56,7 +55,7 @@ export default async function EnquirePage() {
         />
         <div className='max-lg:hidden'>{contacts}</div>
       </div>
-      <div className='fade-up shadow-soft-lg rounded-[1.75rem] bg-white p-6 sm:p-10' style={{ '--d': '150ms' } as React.CSSProperties}>
+      <div className='border-line border rounded-2xl bg-white p-6 sm:p-10'>
         <EnquiryForm options={options} />
       </div>
       <div className='lg:hidden'>{contacts}</div>

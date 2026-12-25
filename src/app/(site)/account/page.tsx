@@ -30,21 +30,14 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const bySlug = new Map(courses.map(c => [c.slug, c]))
   const joinedCourse = joined ? bySlug.get(joined) : undefined
   const taken = new Set(mine.filter(e => e.status !== 'cancelled').map(e => e.courseSlug))
-  const suggestions = courses.filter(c => !taken.has(c.slug)).slice(0, 3)
+  const suggestions = courses.filter(c => !taken.has(c.slug)).slice(0, 4)
   const first = student.name.split(' ')[0]
 
   return (
-    <div className='flex wrap flex-col gap-24 pt-10 sm:pt-16'>
+    <div className='flex wrap flex-col gap-16 pt-10 sm:pt-16'>
       <section>
         <div className='flex flex-wrap items-end justify-between gap-6'>
-          <div className='fade-up'>
-            <p className='label text-ink-soft flex items-center gap-2'>
-              <span className='bg-brand size-1.5 rounded-full' /> My account
-            </p>
-            <h1 className='mt-5 text-[clamp(2.4rem,6vw,4rem)]'>
-              Hi, <span className='accent'>{first}</span>
-            </h1>
-          </div>
+          <h1 className='text-[clamp(2.2rem,5vw,3.75rem)]'>Hi, {first}</h1>
           <form action={logoutStudent}>
             <button type='submit' className='btn btn-ghost'>
               <LogOutIcon className='size-4' /> Log out
@@ -53,7 +46,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
         </div>
 
         {joinedCourse && (
-          <div className='fade-up bg-leaf-tint mt-10 flex items-start gap-4 rounded-[1.5rem] p-5 sm:p-6'>
+          <div className='bg-leaf-tint mt-10 flex items-start gap-4 rounded-2xl p-5 sm:p-6'>
             <CheckCircle2Icon className='text-leaf-ink mt-0.5 size-5 shrink-0' />
             <p className='text-sm'>
               <span className='font-semibold'>You have applied for {joinedCourse.title}.</span>{' '}
@@ -64,14 +57,12 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       </section>
 
       <section>
-        <h2 className='text-2xl sm:text-3xl'>
-          My <span className='accent'>courses</span>
-        </h2>
+        <h2 className='text-2xl sm:text-3xl'>My courses</h2>
         {mine.length === 0 ? (
-          <div className='bg-shade mt-8 flex flex-col items-start gap-5 rounded-[1.75rem] p-8 sm:p-10'>
+          <div className='bg-shade mt-8 flex flex-col items-start gap-5 rounded-2xl p-8 sm:p-10'>
             <p className='text-ink-soft max-w-md'>You have not applied for a course yet. Pick one and press “Apply”, and we will get in touch with dates and fees.</p>
             <Link href='/courses' className='btn btn-ink'>
-              Browse courses <ArrowRightIcon className='nudge size-4' />
+              Browse courses <ArrowRightIcon className='size-4' />
             </Link>
           </div>
         ) : (
@@ -81,8 +72,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               const s = STATUS[e.status]
 
               return (
-                <li key={e.id} className='shadow-soft flex gap-4 rounded-[1.5rem] bg-white p-3'>
-                  {c && <Image src={c.image} alt='' width={160} height={160} className='size-24 shrink-0 rounded-2xl object-cover sm:size-28' />}
+                <li key={e.id} className='border-line border flex gap-4 rounded-2xl bg-white p-3'>
+                  {c && <Image src={c.image} alt='' width={160} height={160} className='size-24 shrink-0 rounded-xl object-cover sm:size-28' />}
                   <div className='flex min-w-0 flex-col justify-center gap-2 py-1 pr-2'>
                     <span className={`chip w-fit ${s.className}`}>{s.label}</span>
                     <h3 className='truncate text-base'>
@@ -106,14 +97,12 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       {suggestions.length > 0 && (
         <section>
           <div className='flex items-end justify-between gap-4'>
-            <h2 className='text-2xl sm:text-3xl'>
-              You might <span className='accent'>like next</span>
-            </h2>
+            <h2 className='text-2xl sm:text-3xl'>Other courses</h2>
             <Link href='/courses' className='btn btn-ghost max-sm:hidden'>
-              All courses <ArrowRightIcon className='nudge size-4' />
+              All courses <ArrowRightIcon className='size-4' />
             </Link>
           </div>
-          <div className='mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
+          <div className='mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4'>
             {suggestions.map(c => (
               <CourseCard key={c.slug} course={c} />
             ))}
@@ -122,13 +111,13 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       )}
 
       <section className='grid gap-6 lg:grid-cols-2'>
-        <div className='shadow-soft rounded-[1.75rem] bg-white p-6 sm:p-8'>
+        <div className='border-line border rounded-2xl bg-white p-6 sm:p-8'>
           <h2 className='text-xl'>Profile</h2>
           <div className='mt-6'>
             <ProfileForm student={student} />
           </div>
         </div>
-        <div className='shadow-soft h-fit rounded-[1.75rem] bg-white p-6 sm:p-8'>
+        <div className='border-line border h-fit rounded-2xl bg-white p-6 sm:p-8'>
           <h2 className='text-xl'>Password</h2>
           <div className='mt-6'>
             <PasswordForm />

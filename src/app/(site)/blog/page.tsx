@@ -16,7 +16,6 @@ export default async function BlogPage() {
     <div className='wrap pt-10 sm:pt-16'>
       <SectionHead
         as='h1'
-        eyebrow='Blog'
         title={
           <>
             Notes from <span className='accent'>the studio floor</span>
@@ -28,8 +27,8 @@ export default async function BlogPage() {
         <p className='text-ink-soft mt-14'>The first posts are on their way.</p>
       ) : (
         <div className='mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
-          {posts.map((p, i) => (
-            <div key={p.id} data-reveal className='flex' style={{ '--d': `${(i % 3) * 80}ms` } as React.CSSProperties}>
+          {posts.map(p => (
+            <div key={p.id} className='flex'>
               <PostCard post={p} />
             </div>
           ))}

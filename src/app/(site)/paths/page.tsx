@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import PathPlanner from '@/components/site/PathPlanner'
+import PathList from '@/components/site/PathList'
 import SectionHead from '@/components/site/SectionHead'
 import { getCourses } from '@/lib/store'
 
@@ -16,16 +16,11 @@ export default async function PathsPage() {
     <div className='wrap pt-10 sm:pt-16'>
       <SectionHead
         as='h1'
-        eyebrow='Learning paths'
-        title={
-          <>
-            Name a goal. <span className='accent'>The courses line up.</span>
-          </>
-        }
-        lead='Each path puts courses in the order they build on each other, with the length of every course and the total.'
+        title='Learning paths'
+        lead='Choose the job you want. Each path lists the courses to take, in order, with the length of each one and the total.'
       />
-      <div data-reveal className='mt-14'>
-        <PathPlanner courses={courses} />
+      <div className='mt-14'>
+        <PathList courses={courses} as='h2' />
       </div>
     </div>
   )

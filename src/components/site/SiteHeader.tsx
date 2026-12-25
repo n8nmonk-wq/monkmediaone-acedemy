@@ -119,7 +119,7 @@ export default function SiteHeader() {
                     } ${active ? 'font-semibold' : ''}`}
                   >
                     {item.label}
-                    {active ? <span className='bg-brand size-1.5 rounded-full' /> : item.external ? <ArrowUpRightIcon className='text-ink-faint size-4' /> : <ArrowRightIcon className='text-ink-faint size-4' />}
+                    {item.external ? <ArrowUpRightIcon className='text-ink-faint size-4' /> : <ArrowRightIcon className='text-ink-faint size-4' />}
                   </Link>
                 )
               })}

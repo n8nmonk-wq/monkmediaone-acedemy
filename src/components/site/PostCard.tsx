@@ -9,18 +9,17 @@ export default function PostCard({ post }: { post: Post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className='group shadow-soft hover:shadow-soft-lg flex rounded-[1.75rem] bg-white p-2 transition-shadow duration-300 w-full flex-col'
+      className='group flex w-full flex-col'
     >
-      <div className='bg-shade relative overflow-hidden rounded-[1.35rem] aspect-[16/10]'>
-        <Image src={post.cover} alt='' fill sizes='(min-width: 1024px) 50vw, 100vw' className='object-cover transition-transform duration-700 ease-(--ease-quint) group-hover:scale-[1.04]' />
+      <div className='bg-shade relative aspect-[16/10] overflow-hidden rounded-2xl'>
+        <Image src={post.cover} alt='' fill sizes='(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw' className='object-cover' />
       </div>
-      <div className='p-5'>
-        <div className='text-ink-faint flex items-center gap-3 text-xs'>
-          <span className='chip bg-shade text-ink-soft'>{post.tag}</span>
-          {postDate(post.publishedAt)}
-        </div>
-        <h3 className='mt-4 text-lg'>{post.title}</h3>
-        <p className='text-ink-soft mt-3 line-clamp-3 text-sm leading-relaxed'>{post.excerpt}</p>
+      <div className='pt-4'>
+        <p className='text-ink-soft text-sm'>
+          {post.tag} · {postDate(post.publishedAt)}
+        </p>
+        <h3 className='group-hover:text-brand-ink mt-1.5 text-xl transition-colors duration-200'>{post.title}</h3>
+        <p className='text-ink-soft mt-2 line-clamp-3 text-sm leading-relaxed'>{post.excerpt}</p>
       </div>
     </Link>
   )

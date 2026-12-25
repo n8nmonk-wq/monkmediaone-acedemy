@@ -28,7 +28,7 @@ export default function EnquiryForm({ options }: { options: Option[] }) {
 
   if (state?.ok) {
     return (
-      <div className='fade-up flex flex-col items-center gap-3 p-10 text-center'>
+      <div className='flex flex-col items-center gap-3 p-10 text-center'>
         <span className='bg-leaf-tint grid size-16 place-items-center rounded-full'>
           <CheckCircle2Icon className='text-leaf-ink size-8' />
         </span>

@@ -21,12 +21,9 @@ export default function Prose({ body }: { body: string }) {
 
         if (lines.every(l => l.startsWith('- '))) {
           return (
-            <ul key={i} className='flex flex-col gap-2'>
+            <ul key={i} className='grid list-disc gap-2 pl-5'>
               {lines.map((l, j) => (
-                <li key={j} className='flex gap-3'>
-                  <span className='bg-brand mt-[0.75em] size-1.5 shrink-0 rounded-full' />
-                  <span>{inline(l.slice(2))}</span>
-                </li>
+                <li key={j}>{inline(l.slice(2))}</li>
               ))}
             </ul>
           )

@@ -35,7 +35,7 @@ export const CATEGORY_STYLE: Record<string, { dot: string; chip: string }> = {
 export const FAQS = [
   {
     q: 'Who are the courses for?',
-    a: 'Anyone who wants to make things people watch: school and college students, people starting a creative career, and professionals adding video, 3D or AI to their skills. Our first intern was in Grade 7; most learners are older. Levels go by skill, not age.'
+    a: 'Anyone who wants to make things people watch: school and college students, people starting a creative career, and professionals adding video, 3D or AI to their skills. Levels go by skill, not age.'
   },
   {
     q: 'Do I need experience or my own equipment?',

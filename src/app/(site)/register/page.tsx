@@ -8,7 +8,6 @@ export const metadata: Metadata = { title: 'Register', description: 'Create your
 export default function RegisterPage() {
   return (
     <AuthShell
-      eyebrow='Register'
       title={
         <>
           Create your <span className='accent'>Academy account</span>

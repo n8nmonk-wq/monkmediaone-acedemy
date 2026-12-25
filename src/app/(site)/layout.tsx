@@ -3,7 +3,6 @@ import type { ReactNode } from 'react'
 import { MessageCircleIcon } from 'lucide-react'
 
 import { CONTACT } from '@/components/site/data'
-import { RevealRoot } from '@/components/site/motion'
 import SiteFooter from '@/components/site/SiteFooter'
 import SiteHeader from '@/components/site/SiteHeader'
 
@@ -13,7 +12,6 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <a href='#main' className='btn btn-ink sr-only z-[60] focus:not-sr-only focus:fixed focus:top-3 focus:left-3'>
         Skip to content
       </a>
-      <RevealRoot />
       <SiteHeader />
       <main id='main' className='flex-1'>
         {children}
