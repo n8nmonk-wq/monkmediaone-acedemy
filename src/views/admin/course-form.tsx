@@ -27,7 +27,7 @@ export default function CourseForm({ course }: { course?: Course }) {
   const [title, setTitle] = useState(course?.title ?? '')
   const [slug, setSlug] = useState(course?.slug ?? '')
   const [slugTouched, setSlugTouched] = useState(Boolean(course))
-  const [image, setImage] = useState(course?.image ?? '/img/work/1.webp')
+  const [image, setImage] = useState(course?.image ?? '/img/student.webp')
   const err = (k: string) => state?.fieldErrors?.[k]
 
   return (
@@ -148,9 +148,9 @@ export default function CourseForm({ course }: { course?: Course }) {
               <Input id='badge' name='badge' placeholder='New, Most popular…' defaultValue={course?.badge} />
             </Field>
             <Field className='gap-2'>
-              <FieldLabel htmlFor='image'>Image</FieldLabel>
+              <FieldLabel htmlFor='image'>Share image</FieldLabel>
               <Input id='image' name='image' value={image} onChange={e => setImage(e.target.value)} aria-invalid={!!err('image')} />
-              <FieldDescription>A path in /public (like /img/work/1.webp) or a full URL.</FieldDescription>
+              <FieldDescription>Shown when the course link is shared, not on the site. A path in /public or a full URL.</FieldDescription>
               { }
               {image && <img src={image} alt='' className='aspect-video w-full rounded-md border object-cover' />}
             </Field>

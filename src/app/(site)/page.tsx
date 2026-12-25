@@ -4,11 +4,9 @@ import Link from 'next/link'
 import ContactBand from '@/components/site/ContactBand'
 import CourseCard from '@/components/site/CourseCard'
 import Faq from '@/components/site/Faq'
-import HeroWork from '@/components/site/HeroWork'
 import { MENTORS } from '@/components/site/mentors'
 import PathList from '@/components/site/PathList'
 import SectionHead from '@/components/site/SectionHead'
-import SkillStory from '@/components/site/SkillStory'
 import StudioFilm from '@/components/site/StudioFilm'
 import StudioProof from '@/components/site/StudioProof'
 import TeamRow from '@/components/site/TeamRow'
@@ -26,7 +24,7 @@ export default async function HomePage() {
 
   return (
     <div className='flex flex-col gap-24 sm:gap-32 lg:gap-44'>
-      <section className='wrap grid gap-10 pt-6 sm:pt-10 xl:grid-cols-[1fr_1.55fr] xl:items-center xl:gap-14'>
+      <section className='wrap grid gap-10 pt-6 sm:pt-10 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16'>
         <div>
           <h1 className='text-[clamp(2.4rem,4.4vw,4.5rem)]'>
             Learn it beside people <span className='accent'>who do it for a living</span>
@@ -43,41 +41,28 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <div className='grid grid-cols-[1.5fr_1fr] gap-x-2.5 gap-y-3 sm:gap-x-4'>
-          <Image
-            src='/img/mentor-session.webp'
-            alt='A Monk Media One mentor explaining an idea to students sitting around a table'
-            width={1080}
-            height={900}
-            priority
-            sizes='(min-width: 1280px) 36vw, 55vw'
-            className='h-[clamp(15rem,52vw,38rem)] w-full rounded-2xl object-cover xl:h-[min(66vh,38rem)]'
-          />
-          <HeroWork />
-          <p className='text-ink-soft text-sm'>Learn from our team</p>
-          <p className='text-ink-soft text-sm'>to make work like this</p>
-        </div>
+        <Image
+          src='/img/student.webp'
+          alt='A student studying at a desk, seen on the screen of a film camera'
+          width={1330}
+          height={1000}
+          priority
+          sizes='(min-width: 1024px) 54vw, 92vw'
+          className='aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-auto lg:h-[min(74vh,42rem)]'
+        />
       </section>
 
       <section className='wrap'>
         <div className='flex flex-wrap items-end justify-between gap-x-10 gap-y-4'>
-          <SectionHead title='Pick what you want to make' />
+          <SectionHead title='Pick what you want to learn' />
           <Link href='/courses' className='link text-sm'>
             Filter by field and level
           </Link>
         </div>
-        <div className='mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4'>
+        <div className='mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4'>
           {courses.map(c => (
-            <CourseCard key={c.slug} course={c} poster />
+            <CourseCard key={c.slug} course={c} />
           ))}
-        </div>
-        <p className='text-ink-soft mt-8 text-sm'>Pictures are from Monk Media One client projects.</p>
-      </section>
-
-      <section className='wrap'>
-        <SectionHead title='One mouse, four skills' lead='We made all of this for Verity, a gaming brand. Follow one product and see where each course fits.' />
-        <div className='mt-10 lg:mt-0'>
-          <SkillStory />
         </div>
       </section>
 

@@ -36,8 +36,6 @@ export default function CoursesTable({ courses }: { courses: Course[] }) {
             <TableRow key={c.slug}>
               <TableCell>
                 <div className='flex items-center gap-3'>
-                  { }
-                  <img src={c.image} alt='' className='size-10 rounded-md object-cover' />
                   <div>
                     <div className='font-medium'>{c.title}</div>
                     <div className='text-muted-foreground text-xs'>

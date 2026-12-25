@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
@@ -72,8 +71,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               const s = STATUS[e.status]
 
               return (
-                <li key={e.id} className='border-line border flex gap-4 rounded-2xl bg-white p-3'>
-                  {c && <Image src={c.image} alt='' width={160} height={160} className='size-24 shrink-0 rounded-xl object-cover sm:size-28' />}
+                <li key={e.id} className='border-line border flex gap-4 rounded-2xl bg-white p-5'>
                   <div className='flex min-w-0 flex-col justify-center gap-2 py-1 pr-2'>
                     <span className={`chip w-fit ${s.className}`}>{s.label}</span>
                     <h3 className='truncate text-base'>

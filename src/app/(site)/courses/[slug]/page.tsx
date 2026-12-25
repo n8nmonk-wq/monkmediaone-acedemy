@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
@@ -52,26 +51,19 @@ export default async function CoursePage({ params }: Props) {
   ).flatMap(([title, items]) => (items?.length ? [[title, items] as const] : []))
 
   return (
-    <div className='flex flex-col gap-14 sm:gap-20'>
-      <header className='wrap pt-6 sm:pt-8'>
-        <Link href='/courses' className='text-ink-soft hover:text-ink inline-flex items-center gap-1.5 text-sm transition-colors duration-200'>
-          <ArrowLeftIcon className='size-4' /> All courses
-        </Link>
-        <div className='mt-6 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16'>
-          <div className='lg:pb-4'>
-            <h1 className='text-[clamp(2.6rem,6.4vw,6.5rem)] !leading-[0.98]'>{course.title}</h1>
-            <p className='mt-6 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl'>{course.summary}</p>
-            {course.description && <p className='text-ink-soft mt-4 max-w-2xl leading-relaxed'>{course.description}</p>}
-          </div>
-          <div className='bg-shade relative h-[clamp(20rem,92vw,34rem)] overflow-hidden rounded-2xl lg:h-[min(72vh,42rem)]'>
-            <Image src={course.image} alt='' fill priority sizes='(min-width: 1024px) 40vw, 92vw' className='object-cover' />
-          </div>
-        </div>
-      </header>
+    <div className='flex flex-col gap-20 sm:gap-28'>
+      <div className='wrap grid gap-x-16 gap-y-10 pt-6 sm:pt-8 lg:grid-cols-[1fr_24rem] lg:grid-rows-[auto_1fr] xl:grid-cols-[1fr_27rem]'>
+        <header className='lg:pb-10'>
+          <Link href='/courses' className='text-ink-soft hover:text-ink inline-flex items-center gap-1.5 text-sm transition-colors duration-200'>
+            <ArrowLeftIcon className='size-4' /> All courses
+          </Link>
+          <h1 className='mt-8 text-[clamp(2.6rem,6.4vw,6.5rem)] !leading-[0.98] lg:mt-16'>{course.title}</h1>
+          <p className='mt-6 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl'>{course.summary}</p>
+          {course.description && <p className='text-ink-soft mt-4 max-w-2xl leading-relaxed'>{course.description}</p>}
+        </header>
 
-      <div className='wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_24rem] xl:grid-cols-[1fr_27rem]'>
         {/* Price-box position: how long it is and how to apply. Follows the reader on desktop. */}
-        <aside className='lg:order-last'>
+        <aside className='lg:row-span-2'>
           <div className='border-line overflow-hidden rounded-2xl border p-5 sm:p-6 lg:sticky lg:top-24'>
             <dl className='text-sm'>
               {facts.map(([k, v]) => (
@@ -153,9 +145,9 @@ export default async function CoursePage({ params }: Props) {
       {more.length > 0 && (
         <section className='wrap'>
           <h2 className='text-2xl sm:text-3xl'>Other courses</h2>
-          <div className='mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4'>
+          <div className='mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4'>
             {more.map(c => (
-              <CourseCard key={c.slug} course={c} poster />
+              <CourseCard key={c.slug} course={c} />
             ))}
           </div>
         </section>
