@@ -25,7 +25,7 @@ export default function PostForm({ post }: { post?: Post }) {
   const [title, setTitle] = useState(post?.title ?? '')
   const [slug, setSlug] = useState(post?.slug ?? '')
   const [slugTouched, setSlugTouched] = useState(Boolean(post))
-  const [cover, setCover] = useState(post?.cover ?? '/img/work/8.webp')
+  const [cover, setCover] = useState(post?.cover ?? '/img/work/1.webp')
   const err = (k: string) => state?.fieldErrors?.[k]
 
   return (
@@ -92,7 +92,7 @@ export default function PostForm({ post }: { post?: Post }) {
             <Field className='gap-2'>
               <FieldLabel htmlFor='cover'>Cover image</FieldLabel>
               <Input id='cover' name='cover' value={cover} onChange={e => setCover(e.target.value)} aria-invalid={!!err('cover')} />
-              <FieldDescription>A path in /public (like /img/work/8.webp) or a full URL.</FieldDescription>
+              <FieldDescription>A path in /public (like /img/work/1.webp) or a full URL.</FieldDescription>
               {cover && <img src={cover} alt='' className='aspect-video w-full rounded-md border object-cover' />}
             </Field>
             <Field orientation='horizontal' className='gap-2'>

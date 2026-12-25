@@ -407,11 +407,3 @@ html:has(.site) { font-size: 16px; }
   html:has(.site) { font-size: calc(100vw / 120); }
 }
 
-
-@media (prefers-reduced-motion: no-preference) {
-  /* A wide photo eases into place as it is scrolled in. Browsers without support show it still. */
-  @supports (animation-timeline: view()) {
-    .settle img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
-    @keyframes settle { from { scale: 1.14; } to { scale: 1; } }
-  }
-}

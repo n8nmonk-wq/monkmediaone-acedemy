@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 
-import ContactBand from '@/components/site/ContactBand'
+import { CONTACT } from '@/components/site/data'
 import SectionHead from '@/components/site/SectionHead'
-import StudioFilm from '@/components/site/StudioFilm'
 import StudioProof from '@/components/site/StudioProof'
 import TeamRow from '@/components/site/TeamRow'
 
@@ -12,12 +10,6 @@ export const metadata: Metadata = {
   description:
     'Monk Media One Academy is the learning side of Monk Media One, a creative and technology studio in Ahmedabad making films, ads, brands and software since 2017.'
 }
-
-const STEPS = [
-  ['You get a brief', 'Projects are modelled on what brands send us, with a format, a deadline and a clear goal.'],
-  ['A mentor reviews your work', 'The people who teach here do this work for clients. They review yours to the same standard.'],
-  ['You finish something real', 'Every course ends in work you can show, plus a mentor-signed certificate.']
-]
 
 const FAMILY = [
   ['Monk Media One', 'The agency: video, marketing, design and brand strategy.', 'https://www.monkmediaone.com'],
@@ -28,8 +20,8 @@ const FAMILY = [
 export default function AboutPage() {
   return (
     <div className='flex flex-col gap-24 sm:gap-32 lg:gap-40'>
-      <section>
-        <div className='wrap grid gap-8 pt-8 sm:pt-14 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16'>
+      <section className='wrap pt-8 sm:pt-14'>
+        <div className='grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16'>
           <h1 className='text-[clamp(2.6rem,6.4vw,6.5rem)] !leading-[0.98]'>
             A working studio <span className='accent'>that also teaches</span>
           </h1>
@@ -38,47 +30,17 @@ export default function AboutPage() {
             students, career starters and professionals.
           </p>
         </div>
-        <div className='settle mt-10 h-[clamp(16rem,46vw,46rem)] overflow-hidden sm:mt-14'>
-          <Image
-            src='/img/studio-set.webp'
-            alt='The Monk Media One crew setting up lights and a camera on a film set'
-            width={1600}
-            height={760}
-            priority
-            sizes='100vw'
-            className='h-full w-full object-cover'
-          />
-        </div>
-      </section>
-
-      <section className='wrap'>
-        <StudioProof />
-      </section>
-
-      <section className='wrap'>
-        <SectionHead title='How we teach' />
-        <ol className='mt-8 grid gap-10 lg:grid-cols-3'>
-          {STEPS.map(([title, text], i) => (
-            <li key={title} className='border-ink border-t-2 pt-5'>
-              <h3 className='text-xl'>
-                {i + 1}. {title}
-              </h3>
-              <p className='text-ink-soft mt-2 leading-relaxed'>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className='wrap'>
-        <SectionHead title='The people here' />
-        <div className='mt-8'>
+        <h2 className='sr-only'>The team</h2>
+        <div className='mt-12 sm:mt-16'>
           <TeamRow />
         </div>
       </section>
 
-      <section className='wrap grid gap-8 lg:grid-cols-[1fr_2.3fr] lg:items-end lg:gap-16'>
-        <SectionHead title='A film from this studio' lead='An ad we made for Paytm.' />
-        <StudioFilm />
+      <section className='wrap'>
+        <SectionHead title='Who we work for' />
+        <div className='mt-8'>
+          <StudioProof />
+        </div>
       </section>
 
       <section className='wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16'>
@@ -96,7 +58,24 @@ export default function AboutPage() {
         </ul>
       </section>
 
-      <ContactBand />
+      <section className='wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16'>
+        <SectionHead title='Come and see it' />
+        <div>
+          <p className='max-w-3xl text-[clamp(1.5rem,2.9vw,2.75rem)] leading-[1.2] font-light tracking-[-0.035em]'>{CONTACT.address}</p>
+          <p className='text-ink-soft mt-5'>{CONTACT.hours}</p>
+          <p className='mt-6 flex flex-wrap gap-x-8 gap-y-3'>
+            <a href={CONTACT.maps} target='_blank' rel='noopener' className='link'>
+              Open in Maps
+            </a>
+            <a href={CONTACT.phoneHref} className='link'>
+              {CONTACT.phone}
+            </a>
+            <a href={`mailto:${CONTACT.email}`} className='link'>
+              {CONTACT.email}
+            </a>
+          </p>
+        </div>
+      </section>
     </div>
   )
 }

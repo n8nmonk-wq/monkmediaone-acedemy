@@ -7,9 +7,6 @@ import Faq from '@/components/site/Faq'
 import { MENTORS } from '@/components/site/mentors'
 import PathList from '@/components/site/PathList'
 import SectionHead from '@/components/site/SectionHead'
-import StudioFilm from '@/components/site/StudioFilm'
-import StudioProof from '@/components/site/StudioProof'
-import TeamRow from '@/components/site/TeamRow'
 import { getCourses } from '@/lib/store'
 
 const INCLUDED = [
@@ -66,28 +63,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section>
-        <div className='settle h-[clamp(16rem,46vw,46rem)] overflow-hidden'>
-          <Image
-            src='/img/studio-set.webp'
-            alt='The Monk Media One crew setting up lights and a camera on a film set'
-            width={1600}
-            height={760}
-            sizes='100vw'
-            className='h-full w-full object-cover'
-          />
-        </div>
-        <div className='wrap mt-10 grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16'>
-          <SectionHead title='Every course comes with' />
-          <dl className='grid gap-x-12 gap-y-8 sm:grid-cols-2'>
-            {INCLUDED.map(([title, text]) => (
-              <div key={title}>
-                <dt className='text-xl font-semibold tracking-[-0.02em]'>{title}</dt>
-                <dd className='text-ink-soft mt-1.5 leading-relaxed'>{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <section className='wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16'>
+        <SectionHead title='Every course comes with' />
+        <dl className='grid gap-x-12 gap-y-8 sm:grid-cols-2'>
+          {INCLUDED.map(([title, text]) => (
+            <div key={title}>
+              <dt className='text-xl font-semibold tracking-[-0.02em]'>{title}</dt>
+              <dd className='text-ink-soft mt-1.5 leading-relaxed'>{text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className='wrap'>
@@ -98,30 +83,25 @@ export default async function HomePage() {
       </section>
 
       <section className='wrap'>
-        <SectionHead title='The studio you walk into' lead='Designers, editors, marketers and engineers, working on client projects every day.' />
-        <div className='mt-10'>
-          <TeamRow />
-        </div>
-        <div className='mt-16 grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16'>
-          <h3 className='text-xl sm:text-2xl'>Who teaches what</h3>
-          <ul className='grid gap-x-12 gap-y-7 sm:grid-cols-2 xl:grid-cols-3'>
-            {MENTORS.map(m => (
-              <li key={m.role}>
-                <p className='font-semibold tracking-[-0.02em]'>
-                  {m.name && `${m.name}, `}
-                  {m.role}
-                </p>
-                <p className='mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm'>
-                  {m.teaches.map(t => (
-                    <Link key={t.slug} href={`/courses/${t.slug}`} className='link'>
-                      {t.label}
-                    </Link>
-                  ))}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <SectionHead title='Who teaches what' lead='Every course is taught by someone who does that work for clients.' />
+        <ul className='mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'>
+          {MENTORS.map(m => (
+            <li key={m.role}>
+              <h3 className='text-xl'>
+                {m.name && `${m.name}, `}
+                {m.role}
+              </h3>
+              <p className='text-ink-soft mt-2 max-w-md leading-relaxed'>{m.focus}</p>
+              <p className='mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm'>
+                {m.teaches.map(t => (
+                  <Link key={t.slug} href={`/courses/${t.slug}`} className='link'>
+                    {t.label}
+                  </Link>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className='wrap grid items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16'>
@@ -142,16 +122,6 @@ export default async function HomePage() {
             Our first intern, a GGIS student, who learned video, ad reels and Blender here and presented the work at the Founders&apos; Flea.
           </figcaption>
         </figure>
-      </section>
-
-      <section className='wrap'>
-        <div className='grid gap-8 lg:grid-cols-[1fr_2.3fr] lg:items-end lg:gap-16'>
-          <SectionHead title='This is what we do all day' lead='Press play to watch an ad film we made for Paytm.' />
-          <StudioFilm />
-        </div>
-        <div className='mt-12'>
-          <StudioProof />
-        </div>
       </section>
 
       <section className='wrap grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16'>
