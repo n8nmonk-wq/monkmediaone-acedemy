@@ -75,7 +75,7 @@ export default function Catalog({ courses }: { courses: Course[] }) {
       </p>
 
       {shown.length > 0 ? (
-        <div className='mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4'>
+        <div className='mt-6 grid gap-4 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-8 xl:grid-cols-4'>
           {shown.map(c => (
             <CourseCard key={c.slug} course={c} />
           ))}

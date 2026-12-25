@@ -9,7 +9,7 @@
     "format": "Studio internship",
     "weeks": 2,
     "hoursPerWeek": 30,
-    "image": "/img/courses/studio-internship.webp",
+    "image": "/img/stills/studio-internship.webp",
     "modules": [
       "The studio, the tools and your brief | Studio tour and how a client project moves; Setting up your workstation and project folders; Reading your brief and agreeing the goal with your mentor",
       "AI-assisted editing on real footage | Sorting and labelling footage; First rough cut with AI transcripts; Pacing, captions and music",
@@ -50,7 +50,7 @@
     "format": "Course",
     "weeks": 4,
     "hoursPerWeek": 6,
-    "image": "/img/courses/ai-video-editing.webp",
+    "image": "/img/stills/ai-video-editing.webp",
     "modules": [
       "Story first: cutting for attention | Organising footage and building a selects reel; Structure: hook, middle, payoff; When to cut and when to hold",
       "AI rough cuts and transcripts | Editing from a transcript; Removing silences and filler words; Checking and correcting what AI gets wrong",
@@ -91,7 +91,7 @@
     "format": "Course",
     "weeks": 4,
     "hoursPerWeek": 6,
-    "image": "/img/courses/product-ad-reels.webp",
+    "image": "/img/stills/product-ad-reels.webp",
     "modules": [
       "Reading a brand brief | Finding the one message that matters; Who the ad is for and where it will run; Turning the brief into a one-page plan",
       "Hooks and scripts | The first two seconds: visual and spoken hooks; Problem, product, proof and call to action; Writing a script and shot list for 30 seconds",
@@ -131,7 +131,7 @@
     "format": "Course",
     "weeks": 6,
     "hoursPerWeek": 6,
-    "image": "/img/courses/blender-ai.webp",
+    "image": "/img/stills/blender-ai.webp",
     "badge": "New",
     "modules": [
       "Blender basics | The interface, navigation and shortcuts; Objects, edit mode and modifiers; Keeping a scene organised",
@@ -174,7 +174,7 @@
     "format": "Workshop",
     "weeks": 3,
     "hoursPerWeek": 4,
-    "image": "/img/courses/mobile-storytelling.webp",
+    "image": "/img/stills/mobile-storytelling.webp",
     "modules": [
       "Story structure | Finding a small story worth telling; Beginning, change and ending; A one-page script and storyboard",
       "Framing and light | Composition and shot sizes; Using window light and avoiding harsh sun; Steady shots without expensive gear",
@@ -212,7 +212,7 @@
     "format": "Course",
     "weeks": 3,
     "hoursPerWeek": 5,
-    "image": "/img/courses/design-brand-basics.webp",
+    "image": "/img/stills/design-brand-basics.webp",
     "modules": [
       "Colour and contrast | How colour sets a mood; Building a small, usable palette; Contrast and readability",
       "Type that reads | Choosing and pairing typefaces; Size, weight and spacing; Type on small screens",
@@ -249,7 +249,7 @@
     "format": "Course",
     "weeks": 6,
     "hoursPerWeek": 6,
-    "image": "/img/courses/digital-marketing.webp",
+    "image": "/img/stills/digital-marketing.webp",
     "modules": [
       "Marketing foundations | Understanding the customer and the market; Positioning and a clear message; Setting goals you can measure",
       "Social media marketing | Choosing the right platforms; Building a monthly content calendar; Community management and working with creators",
@@ -292,7 +292,7 @@
     "format": "Course",
     "weeks": 3,
     "hoursPerWeek": 5,
-    "image": "/img/courses/ai-tools-for-creators.webp",
+    "image": "/img/stills/ai-tools-for-creators.webp",
     "modules": [
       "Image and video generation | Choosing the right tool for the job; Turning a storyboard into generated shots; Judging quality and fixing common faults",
       "Voice and audio | Voiceovers and clean-up; Consent and disclosure when using AI voices; Music and sound effects",

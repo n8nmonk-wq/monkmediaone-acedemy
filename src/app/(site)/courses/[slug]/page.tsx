@@ -52,43 +52,45 @@ export default async function CoursePage({ params }: Props) {
   ).flatMap(([title, items]) => (items?.length ? [[title, items] as const] : []))
 
   return (
-    <div className='flex flex-col gap-20 sm:gap-28'>
-      <div className='wrap grid gap-x-16 gap-y-10 pt-6 sm:pt-8 lg:grid-cols-[1fr_24rem] lg:grid-rows-[auto_1fr] xl:grid-cols-[1fr_27rem]'>
-        <header>
-          <Link href='/courses' className='text-ink-soft hover:text-ink inline-flex items-center gap-1.5 text-sm transition-colors duration-200'>
-            <ArrowLeftIcon className='size-4' /> All courses
-          </Link>
-          <h1 className='mt-6 text-[clamp(2.2rem,5vw,3.75rem)]'>{course.title}</h1>
-          <p className='mt-4 max-w-3xl text-lg leading-relaxed font-medium'>{course.summary}</p>
-          {course.description && <p className='text-ink-soft mt-4 max-w-3xl leading-relaxed'>{course.description}</p>}
-        </header>
+    <div className='flex flex-col gap-14 sm:gap-20'>
+      <header className='wrap pt-6 sm:pt-8'>
+        <Link href='/courses' className='text-ink-soft hover:text-ink inline-flex items-center gap-1.5 text-sm transition-colors duration-200'>
+          <ArrowLeftIcon className='size-4' /> All courses
+        </Link>
+        <div className='mt-6 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16'>
+          <div className='lg:pb-4'>
+            <h1 className='text-[clamp(2.6rem,6.4vw,6.5rem)] !leading-[0.98]'>{course.title}</h1>
+            <p className='mt-6 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl'>{course.summary}</p>
+            {course.description && <p className='text-ink-soft mt-4 max-w-2xl leading-relaxed'>{course.description}</p>}
+          </div>
+          <div className='bg-shade relative h-[clamp(20rem,92vw,34rem)] overflow-hidden rounded-2xl lg:h-[min(72vh,42rem)]'>
+            <Image src={course.image} alt='' fill priority sizes='(min-width: 1024px) 40vw, 92vw' className='object-cover' />
+          </div>
+        </div>
+      </header>
 
-        {/* Price-box position: what it is, how long, and how to apply. Follows the reader on desktop. */}
-        <aside className='lg:row-span-2'>
-          <div className='border-line overflow-hidden rounded-2xl border lg:sticky lg:top-24'>
-            <div className='bg-shade relative aspect-[16/9]'>
-              <Image src={course.image} alt='' fill priority sizes='(min-width: 1024px) 27rem, 92vw' className='object-cover' />
-            </div>
-            <div className='p-5 sm:p-6'>
-              <dl className='text-sm'>
-                {facts.map(([k, v]) => (
-                  <div key={k} className='border-line flex justify-between gap-4 border-b py-2.5 first:pt-0'>
-                    <dt className='text-ink-soft'>{k}</dt>
-                    <dd className='text-right font-medium'>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <form action={enrol} className='mt-5'>
-                <input type='hidden' name='course' value={course.slug} />
-                <button type='submit' className='btn btn-ink btn-lg w-full'>
-                  Apply for this course
-                </button>
-              </form>
-              <Link href={`/enquire?course=${course.slug}`} className='btn btn-ghost btn-lg mt-2.5 w-full'>
-                Get dates and fees
-              </Link>
-              <p className='text-ink-soft mt-4 text-sm leading-relaxed'>Applying needs a free account and no payment. We reply within one working day.</p>
-            </div>
+      <div className='wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_24rem] xl:grid-cols-[1fr_27rem]'>
+        {/* Price-box position: how long it is and how to apply. Follows the reader on desktop. */}
+        <aside className='lg:order-last'>
+          <div className='border-line overflow-hidden rounded-2xl border p-5 sm:p-6 lg:sticky lg:top-24'>
+            <dl className='text-sm'>
+              {facts.map(([k, v]) => (
+                <div key={k} className='border-line flex justify-between gap-4 border-b py-2.5 first:pt-0'>
+                  <dt className='text-ink-soft'>{k}</dt>
+                  <dd className='text-right font-medium'>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <form action={enrol} className='mt-5'>
+              <input type='hidden' name='course' value={course.slug} />
+              <button type='submit' className='btn btn-ink btn-lg w-full'>
+                Apply for this course
+              </button>
+            </form>
+            <Link href={`/enquire?course=${course.slug}`} className='btn btn-ghost btn-lg mt-2.5 w-full'>
+              Get dates and fees
+            </Link>
+            <p className='text-ink-soft mt-4 text-sm leading-relaxed'>Applying needs a free account and no payment. We reply within one working day.</p>
           </div>
         </aside>
 
@@ -151,9 +153,9 @@ export default async function CoursePage({ params }: Props) {
       {more.length > 0 && (
         <section className='wrap'>
           <h2 className='text-2xl sm:text-3xl'>Other courses</h2>
-          <div className='mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4'>
+          <div className='mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4'>
             {more.map(c => (
-              <CourseCard key={c.slug} course={c} />
+              <CourseCard key={c.slug} course={c} poster />
             ))}
           </div>
         </section>
