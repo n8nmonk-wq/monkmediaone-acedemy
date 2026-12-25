@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default async function BlogPage() {
-  const [lead, ...rest] = await getPosts()
+  const posts = await getPosts()
 
   return (
     <div className='wrap pt-10 sm:pt-16'>
@@ -24,22 +24,15 @@ export default async function BlogPage() {
         }
         lead='Practical guides on editing, 3D, design, AI tools and creative careers, written by the people who teach here.'
       />
-      {!lead ? (
+      {posts.length === 0 ? (
         <p className='text-ink-soft mt-14'>The first posts are on their way.</p>
       ) : (
-        <div className='mt-14 flex flex-col gap-5'>
-          <div data-reveal>
-            <PostCard post={lead} large />
-          </div>
-          {rest.length > 0 && (
-            <div className='grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
-              {rest.map((p, i) => (
-                <div key={p.id} data-reveal style={{ '--d': `${i * 80}ms` } as React.CSSProperties}>
-                  <PostCard post={p} />
-                </div>
-              ))}
+        <div className='mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
+          {posts.map((p, i) => (
+            <div key={p.id} data-reveal className='flex' style={{ '--d': `${(i % 3) * 80}ms` } as React.CSSProperties}>
+              <PostCard post={p} />
             </div>
-          )}
+          ))}
         </div>
       )}
     </div>

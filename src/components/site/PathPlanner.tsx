@@ -1,164 +1,98 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 
 import Link from 'next/link'
 
-import { ArrowRightIcon, CalendarCheckIcon } from 'lucide-react'
+import { ArrowRightIcon } from 'lucide-react'
 
 import { GOALS } from '@/components/site/goals'
 import type { Course } from '@/lib/types'
 
-const DOTS = ['bg-gold', 'bg-brand', 'bg-coral', 'bg-ink']
-const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+const TONES = ['bg-gold text-ink', 'bg-brand text-white', 'bg-coral text-white', 'bg-ink text-white']
+const weeksText = (n: number) => `${n} ${n === 1 ? 'week' : 'weeks'}`
 
-/** Spread weekly hours across the week, weekends first, at most 4 per day. */
-function spread(hours: number) {
-  const order = [5, 6, 2, 0, 4, 1, 3]
-  const days = Array(7).fill(0)
-  let left = hours
-
-  while (left > 0) {
-    for (const d of order) {
-      if (left <= 0) break
-
-      if (days[d] < 4) {
-        days[d]++
-        left--
-      }
-    }
-  }
-
-  return days
-}
-
+/** Pick a goal, see the courses in order. Durations are the real course lengths, taken one after another. */
 export default function PathPlanner({ courses }: { courses: Course[] }) {
   const [goalId, setGoalId] = useState<string>(GOALS[0].id)
-  const [hours, setHours] = useState(8)
   const goal = GOALS.find(g => g.id === goalId) ?? GOALS[0]
 
-  const plan = useMemo(() => {
-    const legs = goal.slugs.map(s => courses.find(c => c.slug === s)).filter((c): c is Course => Boolean(c))
-    const durations = legs.map(c => Math.max(1, Math.ceil((c.weeks * c.hoursPerWeek) / hours)))
-    const starts = durations.map((_, i) => durations.slice(0, i).reduce((a, b) => a + b, 0))
-    const totalWeeks = durations.reduce((a, b) => a + b, 0)
-    const stages = legs.map((c, i) => ({ course: c, from: starts[i] + 1, to: starts[i] + durations[i], hours: c.weeks * c.hoursPerWeek }))
-    const finish = new Date()
+  const legs = goal.slugs.map(s => courses.find(c => c.slug === s)).filter((c): c is Course => Boolean(c))
 
-    finish.setDate(finish.getDate() + totalWeeks * 7)
+  const stages = legs.map((course, i) => {
+    const before = legs.slice(0, i).reduce((n, c) => n + c.weeks, 0)
 
-    return { stages, weeks: totalWeeks, hours: stages.reduce((n, s) => n + s.hours, 0), finish }
-  }, [goal, hours, courses])
+    return { course, from: before + 1, to: before + course.weeks, hours: course.weeks * course.hoursPerWeek }
+  })
 
-  const week = spread(hours)
+  const weeks = legs.reduce((n, c) => n + c.weeks, 0)
+  const hours = stages.reduce((n, s) => n + s.hours, 0)
 
   return (
-    <div className='grid gap-4 lg:grid-cols-2'>
-      {/* Inputs */}
-      <div className='bg-shade flex flex-col gap-8 rounded-[1.75rem] p-6 sm:p-9'>
-        <div>
-          <p className='label text-ink-soft'>Your goal</p>
-          <div className='mt-4 flex flex-wrap gap-2' role='radiogroup' aria-label='Pick a goal'>
-            {GOALS.map(g => {
-              const on = g.id === goalId
+    <div className='grid gap-4 lg:grid-cols-[0.8fr_1.2fr]'>
+      {/* Goal */}
+      <div className='bg-shade flex flex-col rounded-[1.75rem] p-6 sm:p-9'>
+        <p className='label text-ink-soft'>Your goal</p>
+        <div className='mt-4 grid gap-2' role='radiogroup' aria-label='Pick a goal'>
+          {GOALS.map(g => {
+            const on = g.id === goalId
 
-              return (
-                <button
-                  key={g.id}
-                  type='button'
-                  role='radio'
-                  aria-checked={on}
-                  onClick={() => setGoalId(g.id)}
-                  className={`rounded-full px-4 py-2 text-sm transition-[background-color,color,box-shadow] duration-200 ${
-                    on ? 'bg-ink text-white' : 'text-ink-soft hover:text-ink bg-white shadow-soft'
-                  }`}
-                >
-                  {g.label}
-                </button>
-              )
-            })}
+            return (
+              <button
+                key={g.id}
+                type='button'
+                role='radio'
+                aria-checked={on}
+                onClick={() => setGoalId(g.id)}
+                className={`flex items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-base font-medium transition-[background-color,color,box-shadow] duration-200 ${
+                  on ? 'bg-ink text-white' : 'text-ink-soft hover:text-ink shadow-soft bg-white'
+                }`}
+              >
+                {g.label}
+                <ArrowRightIcon className={`size-4 shrink-0 transition-opacity duration-200 ${on ? 'opacity-100' : 'opacity-30'}`} />
+              </button>
+            )
+          })}
+        </div>
+        <p key={goal.id} className='fade-up text-ink-soft mt-6 leading-relaxed'>
+          {goal.blurb}
+        </p>
+      </div>
+
+      {/* Course timeline */}
+      <div className='shadow-soft flex flex-col rounded-[1.75rem] bg-white p-6 sm:p-9' aria-live='polite'>
+        <div className='flex flex-wrap items-end justify-between gap-x-8 gap-y-3'>
+          <div>
+            <p className='label text-ink-soft'>Total duration</p>
+            <p className='num mt-2 text-4xl leading-none sm:text-5xl'>{weeksText(weeks)}</p>
           </div>
-          <p key={goal.id} className='fade-up text-ink-soft mt-4 text-sm'>
-            {goal.blurb}
+          <p className='text-ink-soft text-sm'>
+            {stages.length} courses · {hours} hours of learning
           </p>
         </div>
 
-        <div>
-          <div className='flex items-baseline justify-between'>
-            <label htmlFor='hours' className='label text-ink-soft'>
-              Hours free each week
-            </label>
-            <span className='text-3xl font-medium tracking-[-0.04em] tabular-nums'>
-              {hours}
-              <span className='text-ink-faint ml-1 text-base'>hrs</span>
-            </span>
-          </div>
-
-          <div className='mt-5 grid grid-cols-7 gap-2' aria-hidden='true'>
-            {week.map((h, i) => (
-              <div key={i} className='flex flex-col items-center gap-2'>
-                <div className='flex h-20 w-full flex-col-reverse gap-1 rounded-xl bg-white p-1 shadow-soft'>
-                  {Array.from({ length: 4 }).map((_, j) => (
-                    <span
-                      key={j}
-                      className={`h-full rounded-md transition-[background-color,scale] duration-300 ease-(--ease-quint) ${j < h ? 'bg-brand scale-100' : 'bg-shade scale-95'}`}
-                    />
-                  ))}
-                </div>
-                <span className='text-ink-faint text-[0.7rem]'>{DAYS[i]}</span>
-              </div>
-            ))}
-          </div>
-
-          <input id='hours' type='range' min={3} max={20} value={hours} onChange={e => setHours(Number(e.target.value))} className='range mt-6 w-full' />
-          <div className='text-ink-faint mt-2 flex justify-between text-xs'>
-            <span>3 hrs</span>
-            <span>Drag to change your week</span>
-            <span>20 hrs</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Result */}
-      <div className='shadow-soft flex flex-col rounded-[1.75rem] bg-white p-6 sm:p-9'>
-        <div className='flex flex-wrap items-end justify-between gap-4'>
-          <div>
-            <p className='label text-ink-soft'>Finish around</p>
-            <p className='mt-2 text-3xl font-medium tracking-[-0.04em] sm:text-4xl' suppressHydrationWarning>
-              {plan.finish.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
-            </p>
-          </div>
-          <CalendarCheckIcon className='text-brand size-7' />
-        </div>
-
-        <dl className='border-line mt-6 grid grid-cols-3 divide-x divide-[var(--color-line)] rounded-2xl border text-center'>
-          {[
-            [plan.stages.length, 'courses'],
-            [plan.hours, 'hours'],
-            [plan.weeks, 'weeks']
-          ].map(([n, l]) => (
-            <div key={l} className='py-4'>
-              <dd className='text-2xl font-medium tracking-[-0.03em] tabular-nums'>{n}</dd>
-              <dt className='text-ink-faint text-xs'>{l}</dt>
-            </div>
+        {/* One bar, each course as wide as it is long */}
+        <div className='mt-7 flex h-3 gap-1' aria-hidden='true'>
+          {stages.map((s, i) => (
+            <span key={s.course.slug} className={`${TONES[i % TONES.length]} rounded-full transition-[flex-grow] duration-500 ease-(--ease-quint)`} style={{ flexGrow: s.course.weeks, flexBasis: 0 }} />
           ))}
-        </dl>
+        </div>
 
-        <p className='label text-ink-soft mt-8'>The path, in order</p>
-        <ol className='mt-3 flex flex-col'>
-          {plan.stages.map((s, i) => (
+        <ol className='mt-5 mb-7 flex flex-col'>
+          {stages.map((s, i) => (
             <li key={`${goal.id}-${s.course.slug}`} className='fade-up' style={{ '--d': `${i * 60}ms` } as React.CSSProperties}>
-              <Link href={`/courses/${s.course.slug}`} className='group border-line flex items-center gap-4 border-b py-3.5 last:border-0'>
-                <span className={`${DOTS[i % DOTS.length]} grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${i === 0 ? 'text-ink' : 'text-white'}`}>
-                  {i + 1}
-                </span>
+              <Link href={`/courses/${s.course.slug}`} className='group border-line flex items-center gap-4 border-b py-4'>
+                <span className={`${TONES[i % TONES.length]} num grid size-8 shrink-0 place-items-center rounded-full text-sm`}>{i + 1}</span>
                 <span className='min-w-0 flex-1'>
-                  <span className='group-hover:text-brand-ink block text-sm font-medium transition-colors duration-200'>{s.course.title}</span>
-                  <span className='text-ink-faint text-xs'>
-                    {s.hours} hrs · {s.course.level}
+                  <span className='group-hover:text-brand-ink block font-medium transition-colors duration-200'>{s.course.title}</span>
+                  <span className='text-ink-soft text-xs'>
+                    {s.course.level} · {s.course.hoursPerWeek} hrs / week
                   </span>
                 </span>
-                <span className='text-ink-soft shrink-0 text-xs tabular-nums'>{s.from === s.to ? `Week ${s.from}` : `Weeks ${s.from}–${s.to}`}</span>
+                <span className='shrink-0 text-right'>
+                  <span className='block text-sm font-semibold'>{weeksText(s.course.weeks)}</span>
+                  <span className='text-ink-soft text-xs'>{s.from === s.to ? `Week ${s.from}` : `Weeks ${s.from}–${s.to}`}</span>
+                </span>
               </Link>
             </li>
           ))}

@@ -9,7 +9,7 @@ import { z } from 'zod'
 
 import { requireAdmin } from '@/lib/auth'
 import * as store from '@/lib/store'
-import { CATEGORIES, ENQUIRY_STATUSES, ENROLMENT_STATUSES, FORMATS, LEARNER_STAGES, LEVELS } from '@/lib/types'
+import { CATEGORIES, ENQUIRY_STATUSES, ENROLMENT_STATUSES, FORMATS, LEVELS } from '@/lib/types'
 import type { Course, Post } from '@/lib/types'
 
 export type FormState = {
@@ -37,7 +37,6 @@ const enquirySchema = z.object({
     .trim()
     .regex(/^[+\d][\d\s-]{7,16}$/, 'Please add a valid phone or WhatsApp number'),
   email: z.string().trim().email('That email does not look right').max(120).optional().or(z.literal('')),
-  stage: z.enum(LEARNER_STAGES, { errorMap: () => ({ message: 'Pick the option closest to you' }) }),
   interest: z.string().trim().min(1, 'Pick what you are interested in').max(80),
   message: z.string().trim().max(1000).optional(),
   website: z.string().max(0).optional() // honeypot: must stay empty
@@ -56,8 +55,8 @@ export async function submitEnquiry(_prev: FormState | undefined, formData: Form
   // Bots fill the hidden field; pretend success and drop it.
   if (parsed.data.website) return { ok: true }
 
-  const { email, message, name, phone, stage, interest } = parsed.data
-  const rest = { name, phone, stage, interest }
+  const { email, message, name, phone, interest } = parsed.data
+  const rest = { name, phone, interest }
 
   await store.addEnquiry({
     id: randomUUID(),
@@ -126,6 +125,9 @@ const courseSchema = z.object({
   badge: z.string().trim().max(24).optional(),
   modules: lines,
   outcomes: lines,
+  audience: lines,
+  tools: lines,
+  requirements: lines,
   featured: z.literal('on').optional(),
   published: z.literal('on').optional()
 })

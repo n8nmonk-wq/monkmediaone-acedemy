@@ -21,16 +21,6 @@ const STATS = [
   { to: 10, suffix: '+', label: 'Years of client work', tone: 'bg-coral-tint text-ink', sub: 'text-coral-ink' }
 ]
 
-const TIMELINE = [
-  ['The assignment', 'GGIS, a school in Ahmedabad, asked its students to find real industry exposure in a field they cared about.'],
-  ['He found us himself', 'One Grade 7 student loved video editing, researched who was doing it well, and applied to Monk Media One.'],
-  ['Consent first', 'We took approval from his school and consent from his parents before he joined.'],
-  ['Inside the studio', 'With a mentor beside him he learned AI-assisted editing, made a brand product ad reel and tried Blender + AI.'],
-  ['On stage at Founders’ Flea', 'At the school’s public fair he presented his work and represented the studio.']
-]
-
-const DOTS = ['bg-gold', 'bg-brand', 'bg-coral', 'bg-gold', 'bg-brand']
-
 const FAMILY = [
   {
     name: 'Monk Media One',
@@ -83,9 +73,9 @@ export default function AboutPage() {
               <Link href='/courses' className='btn btn-ink btn-lg'>
                 See the courses <ArrowRightIcon className='nudge size-4' />
               </Link>
-              <a href='#story' className='btn btn-ghost btn-lg'>
-                How it started
-              </a>
+              <Link href='/enquire' className='btn btn-ghost btn-lg'>
+                Visit the studio
+              </Link>
             </div>
           </div>
 
@@ -277,72 +267,6 @@ export default function AboutPage() {
             </div>
           </Link>
         </div>
-      </section>
-
-      {/* ================================ HOW IT STARTED ================================ */}
-      <section id='story' className='wrap scroll-mt-28'>
-        <div className='grid gap-14 lg:grid-cols-12 lg:gap-16'>
-          <div className='lg:col-span-5'>
-            <div className='lg:sticky lg:top-28'>
-              <SectionHead
-                eyebrow='How the Academy started'
-                title={
-                  <>
-                    It started with <span className='accent'>one curious student</span>
-                  </>
-                }
-              />
-              <div className='mt-10 grid grid-cols-2 gap-3 pb-8'>
-                {['founders-flea-gate', 'big-ideas'].map((f, i) => (
-                  <div key={f} data-reveal style={d(i * 90)} className={`shadow-soft overflow-hidden rounded-2xl bg-white p-1.5 ${i ? 'translate-y-8 rotate-2' : '-rotate-2'}`}>
-                    <Image src={`/img/event/${f}.webp`} alt='' width={480} height={480} className='aspect-square w-full rounded-xl object-cover' />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <ol className='timeline relative lg:col-span-7 lg:pt-4'>
-            <span className='bg-line absolute top-6 bottom-12 left-[1.2rem] w-0.5' aria-hidden='true' />
-            <span className='timeline-fill bg-ink absolute top-6 bottom-12 left-[1.2rem] w-0.5' aria-hidden='true' />
-            {TIMELINE.map(([t, text], i) => (
-              <li key={t} data-reveal style={d(i * 60)} className='relative grid grid-cols-[2.75rem_1fr] gap-3 pb-5 sm:gap-5'>
-                <span className={`${DOTS[i]} relative z-10 mt-6 ml-2.5 size-4 rounded-full ring-[6px] ring-white`} />
-                <div className='shadow-soft hover:shadow-soft-lg rounded-[1.5rem] bg-white p-6 transition-[box-shadow,translate] duration-300 hover:-translate-y-0.5 sm:p-7'>
-                  <span className='num text-ink-faint text-sm'>{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className='mt-1.5 text-lg'>{t}</h3>
-                  <p className='text-ink-soft mt-1.5 text-sm leading-relaxed'>{text}</p>
-                </div>
-              </li>
-            ))}
-            <li data-reveal className='relative grid grid-cols-[2.75rem_1fr] gap-3 sm:gap-5'>
-              <span className='bg-ink relative z-10 mt-7 ml-1 grid size-7 place-items-center rounded-full text-white ring-[6px] ring-white'>
-                <Sparkle className='size-3.5' />
-              </span>
-              <div className='bg-ink relative overflow-hidden rounded-[1.5rem] p-7 text-white sm:p-9'>
-                <Stripes className='absolute -right-8 -bottom-6 w-40 opacity-80' />
-                <span className='label text-gold'>Then</span>
-                <h3 className='mt-2 text-2xl'>The Academy opened</h3>
-                <p className='relative mt-2 max-w-md text-sm leading-relaxed text-white/70'>
-                  If a short internship could do that, structured courses could do more. So we opened the studio to learners of every level.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <figure data-reveal className='bg-shade relative mt-24 overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-16 sm:py-20'>
-          <span className='num text-gold pointer-events-none absolute top-0 left-6 text-[8rem] leading-none select-none sm:text-[12rem]' aria-hidden='true'>
-            &ldquo;
-          </span>
-          <blockquote className='relative mx-auto max-w-4xl text-[clamp(1.4rem,3vw,2.3rem)] leading-[1.3] font-light tracking-[-0.03em]'>
-            The company used modern technology &amp; creativity to deliver the work to the clients while keeping the same human touch with
-            some icing of originality.
-          </blockquote>
-          <figcaption className='text-ink-soft mt-6 text-sm'>
-            <span className='text-ink font-semibold'>Studio intern, GGIS</span> · from his handwritten reflection
-          </figcaption>
-        </figure>
       </section>
 
       {/* ================================ THE FAMILY ================================ */}

@@ -23,7 +23,7 @@ const jakarta = Plus_Jakarta_Sans({ variable: '--font-jakarta', subsets: ['latin
 const kanit = Kanit({ variable: '--font-kanit', subsets: ['latin'], weight: ['400', '500', '600'] })
 
 const description =
-  'Learn AI video editing, product ad reels, Blender + AI, design and content creation inside a working creative studio. Courses, workshops and studio internships by Monk Media One, Ahmedabad.'
+  'Learn AI video editing, product ad reels, Blender + AI, design and digital marketing inside a working creative studio. Courses, workshops and studio internships by Monk Media One, Ahmedabad.'
 
 export const metadata: Metadata = {
   title: { default: 'Monk Media One Academy · Learn inside a working studio', template: '%s · Monk Media One Academy' },

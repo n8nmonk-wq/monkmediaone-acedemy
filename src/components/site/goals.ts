@@ -2,26 +2,26 @@
 export const GOALS = [
   {
     id: 'editor',
-    label: 'Video editor',
-    blurb: 'From your first cut to edits a brand would pay for.',
-    slugs: ['mobile-storytelling', 'ai-video-editing', 'product-ad-reels', 'ai-tools-for-creators']
+    label: 'Professional video editor',
+    blurb: 'Learn the full editing workflow, make ads to a brand brief, then add AI tools to deliver faster.',
+    slugs: ['ai-video-editing', 'product-ad-reels', 'ai-tools-for-creators']
   },
   {
-    id: 'creator',
-    label: 'Content creator',
-    blurb: 'Plan, shoot, edit and grow a page with a real strategy.',
-    slugs: ['mobile-storytelling', 'design-brand-basics', 'content-creation-social', 'ai-video-editing']
+    id: 'marketer',
+    label: 'Digital marketer',
+    blurb: 'Plan campaigns, design the creative and use AI to run them well.',
+    slugs: ['design-brand-basics', 'digital-marketing', 'ai-tools-for-creators']
   },
   {
     id: '3d',
-    label: '3D & motion artist',
+    label: '3D animator',
     blurb: 'Build product shots in 3D and blend them into video.',
     slugs: ['design-brand-basics', 'ai-video-editing', 'blender-ai', 'ai-tools-for-creators']
   },
   {
     id: 'designer',
     label: 'Brand designer',
-    blurb: 'Identity, social design and the AI tools that speed it up.',
-    slugs: ['design-brand-basics', 'content-creation-social', 'ai-tools-for-creators']
+    blurb: 'Brand identity, AI tools that speed it up, and 3D product visuals.',
+    slugs: ['design-brand-basics', 'ai-tools-for-creators', 'blender-ai']
   }
 ] as const

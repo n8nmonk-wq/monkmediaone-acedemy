@@ -111,7 +111,7 @@ export default function EnquiriesTable({ enquiries, titles }: Props) {
                       <div className='text-muted-foreground text-xs'>{e.phone}</div>
                     </TableCell>
                     <TableCell>{titles[e.interest] ?? e.interest}</TableCell>
-                    <TableCell className='max-lg:hidden'>{e.stage}</TableCell>
+                    <TableCell className='max-lg:hidden'>{e.stage ?? '—'}</TableCell>
                     <TableCell className='text-muted-foreground max-md:hidden'>{formatDate(e.createdAt)}</TableCell>
                     <TableCell onClick={ev => ev.stopPropagation()}>
                       <select

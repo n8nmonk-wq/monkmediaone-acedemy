@@ -1,13 +1,14 @@
-export const CATEGORIES = ['Video', '3D', 'Design', 'Social', 'AI'] as const
+export const CATEGORIES = ['Video', '3D', 'Design', 'Marketing', 'AI'] as const
 export const LEVELS = ['Starter', 'Builder', 'Pro'] as const
 export const FORMATS = ['Studio internship', 'Course', 'Workshop'] as const
 export const ENQUIRY_STATUSES = ['new', 'contacted', 'enrolled', 'closed'] as const
 export const LEARNER_STAGES = [
   'School student',
-  'College student',
+  'College or university student',
   'Working professional',
-  'Career switcher',
-  'School / institution',
+  'Career transition',
+  'Skill development',
+  'Educational institution',
   'Other'
 ] as const
 
@@ -28,13 +29,35 @@ export type Course = {
   weeks: number
   hoursPerWeek: number
   image: string
+
+  /** One per module: "Title | topic; topic; topic". The part after the bar is optional. */
   modules: string[]
   outcomes: string[]
+  audience?: string[]
+  tools?: string[]
+  requirements?: string[]
   badge?: string
   featured: boolean
   published: boolean
   updatedAt: string
 }
+
+/** Splits a module line into its title and the topics it covers. */
+export function parseModule(line: string) {
+  const [title, ...rest] = line.split('|')
+
+  return {
+    title: title.trim(),
+    topics: rest
+      .join('|')
+      .split(';')
+      .map(t => t.trim())
+      .filter(Boolean)
+  }
+}
+
+export const courseLength = (c: Pick<Course, 'format' | 'weeks'>) =>
+  c.format === 'Studio internship' ? 'Length set with you' : `${c.weeks} ${c.weeks === 1 ? 'week' : 'weeks'}`
 
 export type Enquiry = {
   id: string
@@ -42,7 +65,9 @@ export type Enquiry = {
   name: string
   phone: string
   email?: string
-  stage: LearnerStage
+
+  /** Only on older enquiries; the contact form no longer asks. */
+  stage?: LearnerStage
   interest: string
   message?: string
   status: EnquiryStatus

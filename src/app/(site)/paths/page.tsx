@@ -6,7 +6,7 @@ import { getCourses } from '@/lib/store'
 
 export const metadata: Metadata = {
   title: 'Learning paths',
-  description: 'Pick a creative career goal and the hours you can spare. We order the courses and estimate a finish date.'
+  description: 'Pick a creative career goal and see which courses to take, in what order, and exactly how long each one runs.'
 }
 
 export default async function PathsPage() {
@@ -22,7 +22,7 @@ export default async function PathsPage() {
             Name a goal. <span className='accent'>The courses line up.</span>
           </>
         }
-        lead='Each path puts courses in the order they build on each other. Move the slider to see how your week changes the finish date.'
+        lead='Each path puts courses in the order they build on each other, with the length of every course and the total.'
       />
       <div data-reveal className='mt-14'>
         <PathPlanner courses={courses} />

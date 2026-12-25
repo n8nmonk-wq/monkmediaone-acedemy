@@ -86,14 +86,27 @@ export default function CourseForm({ course }: { course?: Course }) {
           <CardContent className='grid gap-4 sm:grid-cols-2'>
             <Field className='gap-2'>
               <FieldLabel htmlFor='modules'>Modules</FieldLabel>
-              <Textarea id='modules' name='modules' rows={7} defaultValue={course?.modules.join('\n')} />
-              <FieldDescription>One per line, in order.</FieldDescription>
+              <Textarea id='modules' name='modules' rows={12} defaultValue={course?.modules.join('\n')} />
+              <FieldDescription>One per line, in order. Add details after a bar: Module title | topic; topic; topic</FieldDescription>
             </Field>
             <Field className='gap-2'>
               <FieldLabel htmlFor='outcomes'>What learners leave with</FieldLabel>
-              <Textarea id='outcomes' name='outcomes' rows={7} defaultValue={course?.outcomes.join('\n')} />
+              <Textarea id='outcomes' name='outcomes' rows={12} defaultValue={course?.outcomes.join('\n')} />
               <FieldDescription>One per line.</FieldDescription>
             </Field>
+            {(
+              [
+                ['audience', 'Who it is for', course?.audience],
+                ['tools', 'Tools used', course?.tools],
+                ['requirements', 'What learners need', course?.requirements]
+              ] as const
+            ).map(([name, label, value]) => (
+              <Field key={name} className='gap-2'>
+                <FieldLabel htmlFor={name}>{label}</FieldLabel>
+                <Textarea id={name} name={name} rows={4} defaultValue={value?.join('\n')} />
+                <FieldDescription>One per line.</FieldDescription>
+              </Field>
+            ))}
           </CardContent>
         </Card>
       </div>

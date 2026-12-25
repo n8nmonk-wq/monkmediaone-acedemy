@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ArrowUpRightIcon } from 'lucide-react'
 
 import { CATEGORY_STYLE } from '@/components/site/data'
-import type { Course } from '@/lib/types'
+import { courseLength, type Course } from '@/lib/types'
 
 export default function CourseCard({ course: c }: { course: Course }) {
   const style = CATEGORY_STYLE[c.category] ?? CATEGORY_STYLE.Video
@@ -39,7 +39,7 @@ export default function CourseCard({ course: c }: { course: Course }) {
         {/* mt-auto pins the footer down; the padding keeps it clear of the summary on the tallest card */}
         <div className='mt-auto pt-5'>
           <div className='border-line text-ink-soft flex items-center justify-between border-t pt-3.5 text-xs'>
-            <span>{c.format === 'Studio internship' ? 'Length set with you' : c.weeks === 1 ? '1 week' : `${c.weeks} weeks`}</span>
+            <span>{courseLength(c)}</span>
             <span>{c.hoursPerWeek} hrs / week</span>
           </div>
         </div>

@@ -5,7 +5,6 @@ import { useActionState, useEffect, useRef } from 'react'
 import { CheckCircle2Icon } from 'lucide-react'
 
 import { submitEnquiry } from '@/lib/actions'
-import { LEARNER_STAGES } from '@/lib/types'
 
 type Option = { value: string; label: string }
 
@@ -64,31 +63,17 @@ export default function EnquiryForm({ options }: { options: Option[] }) {
         'Email (optional)',
         <input id='f-email' name='email' defaultValue={v('email')} type='email' autoComplete='email' className={input} aria-invalid={!!err('email')} />
       )}
-      <div className='grid gap-4 sm:grid-cols-2'>
-        {field(
-          'stage',
-          'Which fits you best?',
-          <select id='f-stage' name='stage' required defaultValue={v('stage') ?? ''} className={input} aria-invalid={!!err('stage')}>
-            <option value='' disabled>
-              Select
+      {field(
+        'interest',
+        'Interested in',
+        <select ref={interestRef} id='f-interest' name='interest' defaultValue={v('interest') ?? 'not-sure'} className={input} aria-invalid={!!err('interest')}>
+          {options.map(o => (
+            <option key={o.value} value={o.value}>
+              {o.label}
             </option>
-            {LEARNER_STAGES.map(s => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        )}
-        {field(
-          'interest',
-          'Interested in',
-          <select ref={interestRef} id='f-interest' name='interest' defaultValue={v('interest') ?? 'not-sure'} className={input} aria-invalid={!!err('interest')}>
-            {options.map(o => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        )}
-      </div>
+          ))}
+        </select>
+      )}
       {field(
         'message',
         'Anything we should know? (optional)',

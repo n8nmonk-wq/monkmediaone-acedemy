@@ -483,19 +483,3 @@ html:has(.site) { font-size: 16px; }
   html:has(.site) { font-size: calc(100vw / 120); }
 }
 
-/* Timeline: the dark line grows as you scroll through it (where the browser supports it) */
-.timeline-fill { transform-origin: top; scale: 1 0; }
-@supports (animation-timeline: view()) {
-  .timeline-fill {
-    animation: timeline-grow linear both;
-    animation-timeline: view();
-    animation-range: entry 40% cover 75%;
-  }
-}
-@supports not (animation-timeline: view()) {
-  .timeline-fill { scale: 1 1; opacity: 0.15; }
-}
-@keyframes timeline-grow { from { scale: 1 0; } to { scale: 1 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .timeline-fill { animation: none; scale: 1 1; opacity: 0.15; }
-}

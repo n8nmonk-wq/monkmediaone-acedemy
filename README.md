@@ -1,6 +1,6 @@
 # Monk Media One Academy
 
-Website and admin panel for Monk Media One Academy: studio-taught courses in AI video editing, ad reels, Blender + AI, design and content creation.
+Website and admin panel for Monk Media One Academy: studio-taught courses in AI video editing, ad reels, Blender + AI, design and digital marketing.
 
 One Next.js app:
 

@@ -9,6 +9,7 @@ import CourseCard from '@/components/site/CourseCard'
 import { CATEGORY_STYLE } from '@/components/site/data'
 import { getCourse, getCourses } from '@/lib/store'
 import { enrol } from '@/lib/student-actions'
+import { parseModule } from '@/lib/types'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -43,6 +44,14 @@ export default async function CoursePage({ params }: Props) {
     ['Level', course.level],
     ['Where', 'Ahmedabad studio']
   ]
+
+  const details = (
+    [
+      ['Who it is for', course.audience],
+      ['What you need', course.requirements],
+      ['Tools you will use', course.tools]
+    ] as const
+  ).flatMap(([title, items]) => (items?.length ? [[title, items] as const] : []))
 
   const cta = (
     <div className='shadow-soft rounded-[1.5rem] bg-white p-6'>
@@ -108,22 +117,43 @@ export default async function CoursePage({ params }: Props) {
         </div>
       </section>
 
-      <section className='grid wrap gap-4 lg:grid-cols-2'>
-        <div data-reveal className='shadow-soft rounded-[1.75rem] bg-white p-7 sm:p-10'>
-          <p className='label text-ink-faint'>Syllabus</p>
-          <h2 className='mt-3 text-2xl sm:text-3xl'>What you&apos;ll cover</h2>
-          <ol className='mt-8'>
-            {course.modules.map((m, i) => (
-              <li key={m} className='border-line flex items-baseline gap-5 border-t py-4'>
-                <span className='label text-ink-faint w-6'>{String(i + 1).padStart(2, '0')}</span>
-                <span className='text-[0.95rem]'>{m}</span>
-              </li>
-            ))}
-          </ol>
+      {/* Syllabus */}
+      <section className='wrap grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16'>
+        <div data-reveal className='self-start lg:sticky lg:top-28'>
+          <p className='label text-ink-soft'>Syllabus</p>
+          <h2 className='mt-4 text-[clamp(2rem,4.4vw,3.25rem)]'>
+            What you <span className='accent'>will cover</span>
+          </h2>
+          <p className='text-ink-soft mt-5 max-w-sm leading-relaxed'>
+            {course.modules.length} modules
+            {course.format === 'Studio internship'
+              ? ', paced with your mentor over your placement.'
+              : ` over ${course.weeks} ${course.weeks === 1 ? 'week' : 'weeks'}, about ${course.weeks * course.hoursPerWeek} hours in total.`}
+          </p>
         </div>
-        <div data-reveal style={d(90)} className='bg-ink rounded-[1.75rem] p-7 text-white sm:p-10'>
-          <p className='label text-white/40'>Outcomes</p>
-          <h2 className='mt-3 text-2xl sm:text-3xl'>
+        <ol className='border-line border-t'>
+          {course.modules.map(parseModule).map((m, i) => (
+            <li key={m.title} data-reveal className='border-line grid grid-cols-[2.25rem_1fr] gap-3 border-b py-7 sm:grid-cols-[4rem_1fr]'>
+              <span className='num text-ink-soft pt-0.5 text-base'>{i + 1}</span>
+              <div>
+                <h3 className='text-lg sm:text-xl'>{m.title}</h3>
+                {m.topics.length > 0 && (
+                  <ul className='text-ink-soft mt-3 grid list-disc gap-1.5 pl-4 leading-relaxed'>
+                    {m.topics.map(t => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Outcomes and practical details */}
+      <section className='wrap grid gap-4 lg:grid-cols-2'>
+        <div data-reveal className='bg-ink rounded-[1.75rem] p-7 text-white sm:p-10'>
+          <h2 className='text-2xl sm:text-3xl'>
             You <span className='accent text-gold'>leave with</span>
           </h2>
           <ul className='mt-8'>
@@ -135,6 +165,20 @@ export default async function CoursePage({ params }: Props) {
             ))}
           </ul>
         </div>
+        {details.length > 0 && (
+          <div data-reveal style={d(90)} className='bg-shade grid content-start gap-8 rounded-[1.75rem] p-7 sm:p-10'>
+            {details.map(([title, items]) => (
+              <div key={title}>
+                <h3 className='text-lg'>{title}</h3>
+                <ul className='text-ink-soft mt-2.5 grid list-disc gap-1.5 pl-4 leading-relaxed'>
+                  {items.map(t => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {more.length > 0 && (

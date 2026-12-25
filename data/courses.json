@@ -3,7 +3,7 @@
     "slug": "studio-internship",
     "title": "Studio Internship",
     "summary": "Work inside the Monk Media One studio: a mentor, a desk, live-style briefs and a showcase at the end.",
-    "description": "The programme that started the Academy. You join the team full time, work on real tools beside our editors and designers, and finish with a piece you present. Length is set with you, from one to four weeks. School-approved placements are supported, with hour logs and a named mentor.",
+    "description": "The programme that started the Academy. You join the team full time, work on real tools beside our editors and designers, and finish with a piece you present. The length is agreed with you before you start. School- and college-approved placements are supported, with hour logs and a named mentor.",
     "category": "Video",
     "level": "Starter",
     "format": "Studio internship",
@@ -11,11 +11,11 @@
     "hoursPerWeek": 30,
     "image": "/img/work/20.jpg",
     "modules": [
-      "The studio, the tools and your brief",
-      "AI-assisted editing on real footage",
-      "A brand product ad reel, start to finish",
-      "Blender + AI shots inside video",
-      "Polish, review and showcase"
+      "The studio, the tools and your brief | Studio tour and how a client project moves; Setting up your workstation and project folders; Reading your brief and agreeing the goal with your mentor",
+      "AI-assisted editing on real footage | Sorting and labelling footage; First rough cut with AI transcripts; Pacing, captions and music",
+      "A brand product ad reel, start to finish | Writing the hook and shot list; Filming the product with studio lights; Editing a vertical reel to the brief",
+      "Blender + AI shots inside video | Finding your way around Blender; A simple product render; Placing the render inside live footage",
+      "Polish, review and showcase | Two rounds of mentor feedback; Final export and file handover; Presenting the work and what you learned"
     ],
     "outcomes": [
       "A finished product reel",
@@ -25,13 +25,27 @@
     "badge": "Where it began",
     "featured": true,
     "published": true,
-    "updatedAt": "2026-12-19T00:00:00.000Z"
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "audience": [
+      "School and college students looking for real industry exposure",
+      "Beginners who want to try studio work before choosing a career",
+      "Institutions that need a structured, logged placement"
+    ],
+    "tools": [
+      "Studio workstation and camera",
+      "AI editing tools",
+      "Blender"
+    ],
+    "requirements": [
+      "No experience needed",
+      "School approval and parent or guardian consent if you are under 18"
+    ]
   },
   {
     "slug": "ai-video-editing",
     "title": "AI Video Editing",
     "summary": "Cut, colour, caption and sound-design faster with AI tools, then learn the taste tools can't give you.",
-    "description": "From rough footage to a finished edit. You learn the editing workflow our studio uses on client work, where AI saves time, and where your judgement still makes the cut.",
+    "description": "From rough footage to a finished edit. You learn the editing workflow our studio uses on client work, where AI saves time, and where your judgement still makes the cut. Every session ends with something on the timeline, and your mentor reviews each edit before you move on.",
     "category": "Video",
     "level": "Starter",
     "format": "Course",
@@ -39,26 +53,41 @@
     "hoursPerWeek": 6,
     "image": "/img/work/14.webp",
     "modules": [
-      "Story first: cutting for attention",
-      "AI rough cuts and transcripts",
-      "Colour and captions",
-      "Sound design and music",
-      "Final edit review"
+      "Story first: cutting for attention | Organising footage and building a selects reel; Structure: hook, middle, payoff; When to cut and when to hold",
+      "AI rough cuts and transcripts | Editing from a transcript; Removing silences and filler words; Checking and correcting what AI gets wrong",
+      "Colour and captions | Exposure, white balance and matching shots; A simple, repeatable colour look; Captions that are readable on a phone",
+      "Sound design and music | Cleaning up dialogue; Layering ambience and effects; Choosing music and cutting to the beat",
+      "Final edit review | A full edit from a client-style brief; Taking notes and making revisions; Export settings for YouTube, Instagram and presentations"
     ],
     "outcomes": [
       "Three finished edits",
-      "A repeatable editing workflow"
+      "A repeatable editing workflow",
+      "Export presets for every major platform"
     ],
     "badge": "Most popular",
     "featured": true,
     "published": true,
-    "updatedAt": "2026-12-18T00:00:00.000Z"
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "audience": [
+      "Complete beginners who want to edit properly",
+      "Creators who edit on a phone and want to move up",
+      "Professionals adding video to their skills"
+    ],
+    "tools": [
+      "Professional editing software",
+      "AI transcript and rough-cut tools",
+      "Studio workstation during sessions"
+    ],
+    "requirements": [
+      "No editing experience needed",
+      "Basic computer skills: files, folders and downloads"
+    ]
   },
   {
     "slug": "product-ad-reels",
     "title": "Product Ad Reels",
     "summary": "Write a hook, shoot a product and edit a 30-second reel that sells, on briefs like the ones brands send us.",
-    "description": "A brief-driven course. Each week you receive a product brief, plan the hook, shoot on whatever camera you have, and cut a reel that gets reviewed the way a client would review it.",
+    "description": "A brief-driven course. You receive product briefs, plan the hook, shoot on whatever camera you have, and cut reels that are reviewed the way a client would review them.",
     "category": "Video",
     "level": "Builder",
     "format": "Course",
@@ -66,25 +95,39 @@
     "hoursPerWeek": 6,
     "image": "/img/work/1.webp",
     "modules": [
-      "Reading a brand brief",
-      "Hooks and scripts",
-      "Shooting products",
-      "Editing for retention",
-      "Client-style review"
+      "Reading a brand brief | Finding the one message that matters; Who the ad is for and where it will run; Turning the brief into a one-page plan",
+      "Hooks and scripts | The first two seconds: visual and spoken hooks; Problem, product, proof and call to action; Writing a script and shot list for 30 seconds",
+      "Shooting products | Lighting a product with one or two lights; Angles, movement and close-up detail; Shooting enough options for the edit",
+      "Editing for retention | Pacing and pattern changes; On-screen text, captions and sound effects; Making several hook versions of one ad",
+      "Client-style review | Presenting your reel; Responding to feedback in revision rounds; Final delivery in the right formats"
     ],
     "outcomes": [
       "Two portfolio-ready ad reels",
+      "A reusable script and shot-list template",
       "Experience taking client feedback"
     ],
     "featured": true,
     "published": true,
-    "updatedAt": "2026-12-18T00:00:00.000Z"
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "audience": [
+      "Editors who want commercial work in their portfolio",
+      "Freelancers offering reels to brands",
+      "Small business owners making their own ads"
+    ],
+    "tools": [
+      "Any camera or recent smartphone",
+      "Studio lights and product set",
+      "Professional editing software"
+    ],
+    "requirements": [
+      "Comfortable making a basic edit, or AI Video Editing completed"
+    ]
   },
   {
     "title": "Blender + AI",
     "slug": "blender-ai",
     "summary": "Model, light and render simple 3D product shots, then use AI to blend them into live footage.",
-    "description": "3D without the fear. You build simple product models in Blender, light and render them, and composite them into video with AI-assisted tools.",
+    "description": "3D without the fear. You build simple product models in Blender, light and render them, and composite them into video with AI-assisted tools. Each stage builds on the same project, so you finish with one polished piece.",
     "category": "3D",
     "level": "Builder",
     "format": "Course",
@@ -93,19 +136,35 @@
     "image": "/img/work/VideoStrategy.webp",
     "badge": "New",
     "modules": [
-      "Blender basics",
-      "Modelling a product",
-      "Lighting and materials",
-      "Rendering",
-      "AI compositing into live footage"
+      "Blender basics | The interface, navigation and shortcuts; Objects, edit mode and modifiers; Keeping a scene organised",
+      "Modelling a product | Working from reference images; Building clean shapes with real proportions; Bevels and small details that sell realism",
+      "Lighting and materials | Glass, metal, plastic and labels; Three-point and studio lighting; Using environment lighting",
+      "Rendering and camera moves | Choosing a render engine; Animating a simple turntable and camera move; Render settings that balance quality and time",
+      "AI compositing into live footage | Matching light, angle and scale; AI-assisted masking and clean-up; Final colour, shadow and grain"
     ],
     "outcomes": [
       "A 3D product shot",
-      "A short mixed 3D + live-action clip"
+      "A short mixed 3D + live-action clip",
+      "A Blender project file you can reuse"
     ],
     "featured": false,
     "published": true,
-    "updatedAt": "2026-12-18T14:10:54.765Z"
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "audience": [
+      "Video editors adding 3D to their work",
+      "Designers who want to visualise products",
+      "Beginners curious about 3D animation"
+    ],
+    "tools": [
+      "Blender (free)",
+      "AI masking and compositing tools",
+      "Studio workstation during sessions"
+    ],
+    "requirements": [
+      "Basic computer confidence",
+      "No 3D experience needed",
+      "A laptop with a mouse if you want to practise at home"
+    ]
   },
   {
     "slug": "mobile-storytelling",
@@ -119,23 +178,37 @@
     "hoursPerWeek": 4,
     "image": "/img/work/11.webp",
     "modules": [
-      "Story structure",
-      "Framing and light",
-      "Clean sound on a phone",
-      "Editing on mobile"
+      "Story structure | Finding a small story worth telling; Beginning, change and ending; A one-page script and storyboard",
+      "Framing and light | Composition and shot sizes; Using window light and avoiding harsh sun; Steady shots without expensive gear",
+      "Clean sound on a phone | Where to place the phone or mic; Recording dialogue and ambience; Fixing common sound problems",
+      "Editing on mobile | Assembling the story; Music, titles and captions; Exporting and screening your film"
     ],
     "outcomes": [
-      "A finished short film"
+      "A finished short film",
+      "A storyboard and shot-list template"
     ],
     "featured": false,
     "published": true,
-    "updatedAt": "2026-12-18T00:00:00.000Z"
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "audience": [
+      "First-time filmmakers",
+      "Students and school or college groups",
+      "Anyone who wants better videos from their phone"
+    ],
+    "tools": [
+      "Any recent smartphone",
+      "A free mobile editing app"
+    ],
+    "requirements": [
+      "No experience needed",
+      "Bring your own phone with some free storage"
+    ]
   },
   {
     "slug": "design-brand-basics",
     "title": "Design & Brand Basics",
     "summary": "Colour, type, layout and logos. Learn why some posters stop the scroll and others don't.",
-    "description": "The foundations every creator needs. You study real brand work, then design a mini identity and a set of social posts.",
+    "description": "The foundations every creator needs. You study real brand work, then design a mini identity and a set of social posts, with a critique at every stage.",
     "category": "Design",
     "level": "Starter",
     "format": "Course",
@@ -143,10 +216,10 @@
     "hoursPerWeek": 5,
     "image": "/img/work/BrandPositioningMessaging.webp",
     "modules": [
-      "Colour and contrast",
-      "Type that reads",
-      "Layout and grids",
-      "A mini brand identity"
+      "Colour and contrast | How colour sets a mood; Building a small, usable palette; Contrast and readability",
+      "Type that reads | Choosing and pairing typefaces; Size, weight and spacing; Type on small screens",
+      "Layout and grids | Alignment, white space and visual order; Building a simple grid; Redesigning a cluttered poster",
+      "A mini brand identity | From a short brief to a direction; Logo, colour and type working together; Applying the identity to five social posts"
     ],
     "outcomes": [
       "A mini brand kit",
@@ -154,38 +227,68 @@
     ],
     "featured": false,
     "published": true,
-    "updatedAt": "2026-12-18T00:00:00.000Z"
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "audience": [
+      "Beginners interested in graphic or brand design",
+      "Editors and marketers who design their own posts",
+      "Business owners shaping their own brand"
+    ],
+    "tools": [
+      "Professional or browser-based design software",
+      "Studio workstation during sessions"
+    ],
+    "requirements": [
+      "No design experience needed"
+    ]
   },
   {
-    "slug": "content-creation-social",
-    "title": "Content Creation for Social",
-    "summary": "Plan a calendar, script reels, read analytics and grow a page the way agencies do it for brands.",
-    "description": "Run a page like an agency runs it for a client: strategy, calendar, production, and the numbers that tell you what to change.",
-    "category": "Social",
-    "level": "Builder",
+    "slug": "digital-marketing",
+    "title": "Digital Marketing",
+    "summary": "Plan campaigns, run social media, search and paid ads, and read the numbers that show what is working.",
+    "description": "A practical introduction to how an agency markets a brand online. You choose one business and build its marketing step by step: strategy, content, search, ads and reporting. By the end you have a complete campaign plan you can present to an employer or client.",
+    "category": "Marketing",
+    "level": "Starter",
     "format": "Course",
-    "weeks": 4,
-    "hoursPerWeek": 5,
+    "weeks": 6,
+    "hoursPerWeek": 6,
     "image": "/img/work/social-media-marketing.webp",
     "modules": [
-      "Positioning a page",
-      "Content calendars",
-      "Scripting and batching",
-      "Analytics that matter"
+      "Marketing foundations | Understanding the customer and the market; Positioning and a clear message; Setting goals you can measure",
+      "Social media marketing | Choosing the right platforms; Building a monthly content calendar; Community management and working with creators",
+      "Search engine optimisation (SEO) | How search works and keyword research; On-page SEO and helpful content; Local SEO and Google Business Profile",
+      "Paid advertising | How Meta and Google ad campaigns are structured; Audiences, budgets and ad creative; Testing, measuring and improving",
+      "Landing pages, email and WhatsApp | What makes a page convert; Writing emails and messages people open; Following up on enquiries responsibly",
+      "Analytics and campaign presentation | Reading reports in Google Analytics and Meta; Cost per lead, conversion rate and return; Presenting your campaign plan"
+    ],
+    "audience": [
+      "Students and graduates starting a marketing career",
+      "Business owners who want to market themselves",
+      "Professionals moving into digital roles"
+    ],
+    "tools": [
+      "Meta Business Suite and Ads Manager",
+      "Google Ads, Analytics and Search Console",
+      "Design and scheduling tools"
+    ],
+    "requirements": [
+      "No marketing experience needed",
+      "A laptop for practice between sessions"
     ],
     "outcomes": [
-      "A 30-day content plan",
-      "Four published reels"
+      "A complete campaign plan for one brand",
+      "A 30-day content calendar",
+      "A sample performance report"
     ],
+    "badge": "New",
     "featured": false,
     "published": true,
-    "updatedAt": "2026-12-18T00:00:00.000Z"
+    "updatedAt": "2026-12-25T00:00:00.000Z"
   },
   {
     "slug": "ai-tools-for-creators",
     "title": "AI Tools for Creators",
     "summary": "Image, voice and video generation, plus automations that remove the boring parts of creative work.",
-    "description": "A practical tour of the AI tools our studio uses on paid projects, and how to chain them into workflows that save hours each week.",
+    "description": "A practical tour of the AI tools our studio uses, and how to chain them into workflows that save hours each week. You also learn where AI should not be used, and how to check its output.",
     "category": "AI",
     "level": "Pro",
     "format": "Course",
@@ -193,17 +296,31 @@
     "hoursPerWeek": 5,
     "image": "/img/work/AiAutomation.webp",
     "modules": [
-      "Image and video generation",
-      "Voice and audio",
-      "Prompting for consistency",
-      "Automating a workflow"
+      "Image and video generation | Choosing the right tool for the job; Turning a storyboard into generated shots; Judging quality and fixing common faults",
+      "Voice and audio | Voiceovers and clean-up; Consent and disclosure when using AI voices; Music and sound effects",
+      "Prompting for consistency | Writing prompts you can reuse; Keeping characters, products and style consistent; Using reference images",
+      "Automating a workflow | Mapping a repetitive task; Connecting tools without code; Testing the workflow and keeping a human check"
     ],
     "outcomes": [
       "A personal AI toolkit",
-      "One automated workflow"
+      "One automated workflow",
+      "A reusable prompt library"
     ],
     "featured": false,
     "published": true,
-    "updatedAt": "2026-12-18T00:00:00.000Z"
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "audience": [
+      "Working editors, designers and marketers",
+      "Freelancers who want to deliver faster",
+      "Teams bringing AI into their process"
+    ],
+    "tools": [
+      "AI image, video and voice tools",
+      "A no-code automation tool"
+    ],
+    "requirements": [
+      "Some experience in video, design or marketing",
+      "A laptop for practice between sessions"
+    ]
   }
 ]

@@ -21,7 +21,7 @@ const OFFERS = [
   },
   {
     title: 'On-campus workshops',
-    text: 'Half-day to multi-day sessions on AI video, storytelling, design and content creation for a class or club.',
+    text: 'Hands-on sessions on AI video, storytelling, design and digital marketing for a class or club. We confirm the exact duration in writing before you book.',
     points: ['Groups of 15–40', 'Phones are enough for most', 'Fits a timetable slot'],
     tint: 'bg-brand-tint',
     dot: 'bg-brand'

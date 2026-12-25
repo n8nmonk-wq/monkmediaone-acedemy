@@ -79,10 +79,10 @@ export function RegisterForm() {
         <FormField id='r-phone' label='Phone / WhatsApp' error={err('phone')}>
           <input id='r-phone' name='phone' key={v('phone')} defaultValue={v('phone')} type='tel' autoComplete='tel' placeholder='+91' required className={inputClass} aria-invalid={!!err('phone')} />
         </FormField>
-        <FormField id='r-stage' label='Which fits you best?' error={err('stage')}>
+        <FormField id='r-stage' label='Your background or goal' error={err('stage')}>
           <select id='r-stage' name='stage' key={v('stage')} defaultValue={v('stage') ?? ''} required className={inputClass} aria-invalid={!!err('stage')}>
             <option value='' disabled>
-              Select
+              Select an option
             </option>
             {LEARNER_STAGES.map(s => (
               <option key={s}>{s}</option>

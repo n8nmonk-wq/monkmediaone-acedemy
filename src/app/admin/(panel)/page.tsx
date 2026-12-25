@@ -133,7 +133,7 @@ export default async function AdminDashboard() {
                   <TableRow key={e.id}>
                     <TableCell className='font-medium'>{e.name}</TableCell>
                     <TableCell>{titleOf(e.interest)}</TableCell>
-                    <TableCell className='max-md:hidden'>{e.stage}</TableCell>
+                    <TableCell className='max-md:hidden'>{e.stage ?? '—'}</TableCell>
                     <TableCell>
                       <Badge className={statusStyles[e.status]}>{e.status}</Badge>
                     </TableCell>

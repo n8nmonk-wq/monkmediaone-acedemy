@@ -8,8 +8,10 @@ import { Sparkle } from '@/components/site/Doodles'
 import Faq from '@/components/site/Faq'
 import { CountUp, RiseWords, Scribble } from '@/components/site/motion'
 import PathPlanner from '@/components/site/PathPlanner'
+import { MENTORS } from '@/components/site/mentors'
 import SectionHead from '@/components/site/SectionHead'
 import { getCourses } from '@/lib/store'
+import { courseLength } from '@/lib/types'
 
 
 const wrap = 'wrap'
@@ -20,7 +22,7 @@ const TOPICS = [
   { label: 'Ad reels', q: 'reel', dot: 'bg-coral' },
   { label: 'Blender + AI', q: 'blender', dot: 'bg-brand' },
   { label: 'Design', q: 'design', dot: 'bg-coral' },
-  { label: 'Content creation', q: 'content', dot: 'bg-gold' }
+  { label: 'Digital marketing', q: 'marketing', dot: 'bg-gold' }
 ]
 
 const NUMBERS = [
@@ -30,17 +32,10 @@ const NUMBERS = [
   { to: 10, suffix: '+', label: 'Years making media', note: 'films, ads, brands and software, from one Ahmedabad studio.' }
 ]
 
-const MENTORS = [
-  { role: 'Video editors', note: 'Cut brand films, ads and reels every week.', img: '/img/work/14.webp', courses: ['AI Video Editing', 'Product Ad Reels'] },
-  { role: 'Cinematographers', note: 'Run shoots for industrial and commercial films.', img: '/img/work/1.webp', courses: ['Mobile Storytelling'] },
-  { role: '3D & motion artists', note: 'Build product renders and motion for campaigns.', img: '/img/work/VideoStrategy.webp', courses: ['Blender + AI'] },
-  { role: 'Designers & strategists', note: 'Shape brands and run their social channels.', img: '/img/work/22.webp', courses: ['Design & Brand Basics', 'Content Creation'] }
-]
-
 const FORMATS = [
   {
     name: 'Workshop',
-    length: '1 day – 3 weeks',
+    length: '',
     text: 'A focused, hands-on taster. Try a field before committing, or book one for a school or college group.',
     points: ['Small groups', 'One finished piece', 'On campus or in the studio'],
     interest: 'not-sure'
@@ -73,6 +68,7 @@ const LOGOS = [
 
 export default async function HomePage() {
   const courses = await getCourses()
+  const workshops = courses.filter(c => c.format === 'Workshop')
   const featured = courses.filter(c => c.featured).slice(0, 3)
 
   return (
@@ -92,7 +88,7 @@ export default async function HomePage() {
               </span>
             </h1>
             <p className='fade-up text-ink-soft mt-7 max-w-lg text-base leading-relaxed sm:text-[1.075rem]' style={d(450)}>
-              AI video editing, ad reels, Blender + AI and design, taught by the editors and artists of Monk Media One. You work on
+              AI video editing, ad reels, Blender + AI, design and digital marketing, taught by the editors and artists of Monk Media One. You work on
               client-style briefs and leave with work you can show.
             </p>
 
@@ -125,8 +121,8 @@ export default async function HomePage() {
             <div className='from-brand-tint to-gold-tint absolute inset-[7%] rounded-full bg-gradient-to-br' />
             <div className='absolute inset-[12%] overflow-hidden rounded-full'>
               <Image
-                src='/img/work/20.jpg'
-                alt='A Monk Media One mentor setting up a camera shot with learners'
+                src='/img/work/8.webp'
+                alt='The Monk Media One crew lighting a film set'
                 fill
                 priority
                 sizes='(min-width: 1024px) 470px, 80vw'
@@ -243,10 +239,6 @@ export default async function HomePage() {
               With his school&apos;s approval and his parents&apos; consent, he joined our studio for a short internship, learning AI-assisted editing,
               product ad reels and Blender + AI. Then he presented his work, and our studio, at the school&apos;s public Founders&apos; Flea.
             </p>
-            <Link href='/about' data-reveal style={d(160)} className='group mt-8 inline-flex items-center gap-2 text-sm font-semibold'>
-              Read the full story
-              <ArrowRightIcon className='size-4 transition-transform duration-200 group-hover:translate-x-1' />
-            </Link>
           </div>
           <div className='grid grid-cols-2 gap-3 sm:gap-4'>
             {[
@@ -282,7 +274,7 @@ export default async function HomePage() {
               Name a goal. <span className='accent'>The courses line up.</span>
             </>
           }
-          lead='Pick where you want to end up and how many hours you can give each week. We order the courses and estimate a finish date.'
+          lead='Pick where you want to end up. You see which courses to take, in what order, and exactly how long each one runs.'
         />
         <div data-reveal className='mt-12'>
           <PathPlanner courses={courses} />
@@ -324,22 +316,41 @@ export default async function HomePage() {
           }
           lead='Every mentor works on client projects at Monk Media One. You learn the way the work is really done, with the shortcuts and the standards.'
         />
-        <div className='no-scrollbar mt-12 grid gap-5 max-sm:bleed max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:pb-4 sm:grid-cols-2 lg:grid-cols-4'>
+        <div className='no-scrollbar mt-12 grid gap-5 max-sm:bleed max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:pb-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
           {MENTORS.map((m, i) => (
-            <div key={m.role} data-reveal style={d(i * 80)} className='group max-sm:w-[78%] max-sm:shrink-0 max-sm:snap-start'>
-              <div className='bg-shade relative aspect-[4/5] overflow-hidden rounded-[1.5rem]'>
-                <Image src={m.img} alt='' fill sizes='(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 80vw' className='object-cover transition-transform duration-700 ease-(--ease-quint) group-hover:scale-[1.04]' />
-                <div className='absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5'>
-                  {m.courses.map(c => (
-                    <span key={c} className='chip bg-white/90 backdrop-blur'>
-                      {c}
+            <article
+              key={m.role}
+              data-reveal
+              style={d((i % 3) * 80)}
+              className='group shadow-soft flex flex-col rounded-[1.75rem] bg-white p-2 max-sm:w-[84%] max-sm:shrink-0 max-sm:snap-center'
+            >
+              <div className='bg-shade relative aspect-[16/10] overflow-hidden rounded-[1.35rem]'>
+                <Image src={m.img} alt='' fill sizes='(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 84vw' className='object-cover transition-transform duration-700 ease-(--ease-quint) group-hover:scale-[1.04]' />
+              </div>
+              <div className='flex flex-1 flex-col p-5'>
+                {m.name && <p className='text-ink-soft text-sm'>{m.name}</p>}
+                <h3 className='text-xl'>{m.role}</h3>
+                <p className='text-ink-soft mt-2 text-sm leading-relaxed'>{m.focus}</p>
+                <ul className='mt-4 mb-6 flex flex-wrap gap-1.5' aria-label='Specialisations'>
+                  {m.skills.map(k => (
+                    <li key={k} className='chip bg-shade text-ink-soft'>
+                      {k}
+                    </li>
+                  ))}
+                </ul>
+                <p className='border-line text-ink-soft mt-auto border-t pt-4 text-sm'>
+                  Teaches{' '}
+                  {m.teaches.map((t, j) => (
+                    <span key={t.slug}>
+                      {j > 0 && ', '}
+                      <Link href={`/courses/${t.slug}`} className='text-ink hover:text-brand-ink font-semibold transition-colors duration-200'>
+                        {t.label}
+                      </Link>
                     </span>
                   ))}
-                </div>
+                </p>
               </div>
-              <h3 className='mt-4 text-base font-semibold'>{m.role}</h3>
-              <p className='text-ink-soft mt-1 text-sm'>{m.note}</p>
-            </div>
+            </article>
           ))}
         </div>
       </section>
@@ -432,7 +443,22 @@ export default async function HomePage() {
                 <h3 className='text-xl font-semibold'>{f.name}</h3>
                 {f.highlight && <span className='chip bg-white/10 text-white'>Most chosen</span>}
               </div>
-              <p className={`label mt-2 ${f.highlight ? 'text-white/50' : 'text-ink-faint'}`}>{f.length}</p>
+              {f.name === 'Workshop' ? (
+                <ul className='mt-3 grid gap-1.5'>
+                  {workshops.map(w => (
+                    <li key={w.slug}>
+                      <Link href={`/courses/${w.slug}`} className='hover:text-brand-ink flex justify-between gap-4 text-sm transition-colors duration-200'>
+                        <span className='font-medium'>{w.title}</span>
+                        <span className='text-ink-soft shrink-0'>
+                          {courseLength(w)} · {w.hoursPerWeek} hrs / week
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className={`label mt-2 ${f.highlight ? 'text-white/60' : 'text-ink-soft'}`}>{f.length}</p>
+              )}
               <p className={`mt-5 text-sm leading-relaxed ${f.highlight ? 'text-white/75' : 'text-ink-soft'}`}>{f.text}</p>
               <ul className={`mt-6 grid gap-3 border-t pt-6 text-sm ${f.highlight ? 'border-white/10' : 'border-line'}`}>
                 {f.points.map(p => (

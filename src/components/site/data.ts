@@ -28,7 +28,7 @@ export const CATEGORY_STYLE: Record<string, { dot: string; chip: string }> = {
   Video: { dot: 'bg-gold', chip: 'bg-gold-tint text-gold-ink' },
   '3D': { dot: 'bg-brand', chip: 'bg-brand-tint text-brand-ink' },
   Design: { dot: 'bg-coral', chip: 'bg-coral-tint text-coral-ink' },
-  Social: { dot: 'bg-brand', chip: 'bg-brand-tint text-brand-ink' },
+  Marketing: { dot: 'bg-brand', chip: 'bg-brand-tint text-brand-ink' },
   AI: { dot: 'bg-[#2f7a4b]', chip: 'bg-leaf-tint text-leaf-ink' }
 }
 

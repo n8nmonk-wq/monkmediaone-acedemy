@@ -22,7 +22,7 @@ export function ProfileForm({ student }: { student: PublicStudent }) {
         <FormField id='p-phone' label='Phone / WhatsApp' error={err('phone')}>
           <input id='p-phone' name='phone' defaultValue={student.phone} type='tel' autoComplete='tel' className={inputClass} aria-invalid={!!err('phone')} />
         </FormField>
-        <FormField id='p-stage' label='Which fits you best?' error={err('stage')}>
+        <FormField id='p-stage' label='Your background or goal' error={err('stage')}>
           <select id='p-stage' name='stage' defaultValue={student.stage} className={inputClass}>
             {LEARNER_STAGES.map(s => (
               <option key={s}>{s}</option>
