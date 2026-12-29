@@ -1,30 +1,32 @@
 import Link from 'next/link'
 
-import { ArrowUpRightIcon } from 'lucide-react'
+import { ArrowRightIcon } from 'lucide-react'
 
+import CourseArt from '@/components/site/CourseArt'
+import { courseTheme } from '@/components/site/course-theme'
 import { courseLength, type Course } from '@/lib/types'
 
-/** Course card, text only. The whole catalog fits one desktop screen. */
+/** Course card: its cover, what you leave with, how long it takes. Two rows fit one desktop screen. */
 export default function CourseCard({ course: c }: { course: Course }) {
+  const { bg, fg } = courseTheme(c)
+  const first = c.outcomes[0]
+
   return (
-    <Link
-      href={`/courses/${c.slug}`}
-      className='group bg-shade hover:bg-ink flex w-full flex-col rounded-2xl p-5 transition-colors duration-300 hover:text-white focus-visible:text-white focus-visible:bg-ink sm:min-h-72 sm:p-7'
-    >
-      <h3 className='flex items-start justify-between gap-3 text-[1.35rem] sm:text-[1.65rem]'>
-        {c.title}
-        <ArrowUpRightIcon className='ease-quint mt-1 size-5 shrink-0 opacity-40 transition-[translate,opacity] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100' />
-      </h3>
-      <p className='text-ink-soft mt-3 leading-relaxed transition-colors duration-300 group-hover:text-white/75 group-focus-visible:text-white/75'>
-        {c.summary}
-      </p>
-      <p className='mt-auto pt-6 font-medium'>
-        {courseLength(c)}
-        <span className='text-ink-soft block text-sm font-normal transition-colors duration-300 group-hover:text-white/75 group-focus-visible:text-white/75'>
-          {c.level}
-          {c.format === 'Workshop' && ' workshop'}, {c.hoursPerWeek} hrs/week
-        </span>
-      </p>
+    <Link href={`/courses/${c.slug}`} className='group border-line hover:border-ink flex w-full flex-col overflow-hidden rounded-2xl border bg-white transition-colors duration-200'>
+      <div className='overflow-hidden px-5 pt-4' style={{ background: bg, color: fg }}>
+        <h3 className='text-[1.4rem]'>{c.title}</h3>
+        <CourseArt course={c} className='ease-quint mx-auto mt-3 block w-full max-w-80 transition-transform duration-500 group-hover:-translate-y-1 xl:max-w-[17rem]' />
+      </div>
+      <div className='flex grow flex-col px-5 pt-4 pb-4'>
+        <p className='font-medium'>{first ? `You will make ${first[0].toLowerCase()}${first.slice(1)}` : c.summary}</p>
+        <p className='text-ink-soft mt-1 mb-3 text-sm'>
+          {courseLength(c)}, {c.modules.length} modules, {c.level}
+        </p>
+        <p className='border-line mt-auto flex items-center justify-between border-t pt-3 text-sm font-semibold'>
+          View course
+          <ArrowRightIcon className='ease-quint size-4 transition-transform duration-300 group-hover:translate-x-1' />
+        </p>
+      </div>
     </Link>
   )
 }

@@ -2,12 +2,17 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { ArrowLeftIcon, CheckIcon } from 'lucide-react'
+import { ArrowLeftIcon } from 'lucide-react'
 
+import Certificate from '@/components/site/Certificate'
+import CourseArt from '@/components/site/CourseArt'
 import CourseCard from '@/components/site/CourseCard'
+import { courseTheme } from '@/components/site/course-theme'
+import { MENTORS } from '@/components/site/mentors'
+import Syllabus from '@/components/site/Syllabus'
 import { getCourse, getCourses } from '@/lib/store'
 import { enrol } from '@/lib/student-actions'
-import { parseModule } from '@/lib/types'
+import { courseLength } from '@/lib/types'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -42,110 +47,133 @@ export default async function CoursePage({ params }: Props) {
     ['Where', 'Ahmedabad studio']
   ]
 
-  const details = (
+  const internship = course.format === 'Studio internship'
+  const total = internship ? 'Studio internship' : `${courseLength(course)}, ${course.weeks * course.hoursPerWeek} hours`
+  const mentor = MENTORS.find(m => m.teaches.some(t => t.slug === course.slug))
+  const { bg, fg } = courseTheme(course)
+
+  const lists = (
     [
       ['Who it is for', course.audience],
-      ['What you need', course.requirements],
-      ['Tools you will use', course.tools]
+      ['What you need', course.requirements]
     ] as const
   ).flatMap(([title, items]) => (items?.length ? [[title, items] as const] : []))
 
   return (
     <div className='flex flex-col gap-20 sm:gap-28'>
-      <div className='wrap grid gap-x-16 gap-y-10 pt-6 sm:pt-8 lg:grid-cols-[1fr_24rem] lg:grid-rows-[auto_1fr] xl:grid-cols-[1fr_27rem]'>
-        <header className='lg:pb-10'>
-          <Link href='/courses' className='text-ink-soft hover:text-ink inline-flex items-center gap-1.5 text-sm transition-colors duration-200'>
-            <ArrowLeftIcon className='size-4' /> All courses
-          </Link>
-          <h1 className='mt-8 text-[clamp(2.6rem,6.4vw,6.5rem)] !leading-[0.98] lg:mt-16'>{course.title}</h1>
-          <p className='mt-6 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl'>{course.summary}</p>
-          {course.description && <p className='text-ink-soft mt-4 max-w-2xl leading-relaxed'>{course.description}</p>}
-        </header>
-
-        {/* Price-box position: how long it is and how to apply. Follows the reader on desktop. */}
-        <aside className='lg:row-span-2'>
-          <div className='border-line overflow-hidden rounded-2xl border p-5 sm:p-6 lg:sticky lg:top-24'>
-            <dl className='text-sm'>
-              {facts.map(([k, v]) => (
-                <div key={k} className='border-line flex justify-between gap-4 border-b py-2.5 first:pt-0'>
-                  <dt className='text-ink-soft'>{k}</dt>
-                  <dd className='text-right font-medium'>{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <form action={enrol} className='mt-5'>
-              <input type='hidden' name='course' value={course.slug} />
-              <button type='submit' className='btn btn-ink btn-lg w-full'>
-                Apply for this course
-              </button>
-            </form>
-            <Link href={`/enquire?course=${course.slug}`} className='btn btn-ghost btn-lg mt-2.5 w-full'>
-              Get dates and fees
-            </Link>
-            <p className='text-ink-soft mt-4 text-sm leading-relaxed'>Applying needs a free account and no payment. We reply within one working day.</p>
+      <div>
+        <header style={{ background: bg, color: fg }}>
+          <div className='wrap grid items-end gap-x-16 gap-y-10 pt-6 sm:pt-8 lg:grid-cols-[1.15fr_1fr]'>
+            <div className='lg:pb-16'>
+              <Link href='/courses' className='inline-flex items-center gap-1.5 text-sm underline-offset-4 hover:underline'>
+                <ArrowLeftIcon className='size-4' /> All courses
+              </Link>
+              <h1 className='mt-8 text-[clamp(2.6rem,5.4vw,5.5rem)] !leading-[0.98] lg:mt-14'>{course.title}</h1>
+              <p className='mt-5 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl'>{course.summary}</p>
+              <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
+                <form action={enrol}>
+                  <input type='hidden' name='course' value={course.slug} />
+                  <button type='submit' className='btn btn-lg w-full' style={{ background: fg, color: fg === '#ffffff' ? '#1b1a18' : '#ffffff' }}>
+                    Apply for this course
+                  </button>
+                </form>
+                <a href='#syllabus' className='btn btn-lg shadow-[inset_0_0_0_1.5px_currentColor]'>
+                  See the syllabus
+                </a>
+              </div>
+            </div>
+            <CourseArt course={course} className='mx-auto block w-full max-w-xl lg:max-w-none' />
           </div>
-        </aside>
+        </header>
+        <dl className='border-line border-b'>
+          <div className='wrap grid grid-cols-2 gap-x-6 gap-y-5 py-6 sm:grid-cols-3 lg:grid-cols-5'>
+            {facts.map(([k, v]) => (
+              <div key={k}>
+                <dt className='text-ink-soft text-sm'>{k}</dt>
+                <dd className='text-lg font-semibold tracking-[-0.02em]'>{v}</dd>
+              </div>
+            ))}
+          </div>
+        </dl>
+      </div>
 
-        <div className='flex min-w-0 flex-col gap-14'>
-          <section>
-            <h2 className='text-2xl sm:text-3xl'>What you will make</h2>
-            <ul className='mt-5 grid gap-x-10 gap-y-3 sm:grid-cols-2'>
-              {[...course.outcomes, 'A mentor-signed certificate'].map(o => (
-                <li key={o} className='flex gap-3'>
-                  <CheckIcon className='text-brand mt-1 size-4 shrink-0' strokeWidth={2.5} />
-                  {o}
-                </li>
-              ))}
-            </ul>
-          </section>
+      <section className='wrap grid gap-8 lg:grid-cols-[1fr_2.4fr] lg:gap-12'>
+        <h2 className='text-2xl sm:text-3xl'>What you will make</h2>
+        <ol className='grid gap-4 sm:grid-cols-2 xl:grid-cols-3'>
+          {course.outcomes.map((o, i) => (
+            <li key={o} className='bg-shade flex min-h-36 flex-col justify-between gap-6 rounded-2xl p-5 sm:p-6'>
+              <span className='num text-ink-soft text-lg'>{i + 1}</span>
+              <span className='text-xl leading-snug font-semibold tracking-[-0.02em]'>{o}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-          <section>
-            <h2 className='text-2xl sm:text-3xl'>What you will cover</h2>
-            <p className='text-ink-soft mt-2'>
-              {course.modules.length} modules
-              {course.format === 'Studio internship'
-                ? ', paced with your mentor over your placement.'
-                : ` over ${course.weeks} ${course.weeks === 1 ? 'week' : 'weeks'}, about ${course.weeks * course.hoursPerWeek} hours in total.`}
-            </p>
-            <ol className='border-line mt-6 overflow-hidden rounded-2xl border'>
-              {course.modules.map(parseModule).map((m, i) => (
-                <li key={m.title} className='border-line border-b px-5 py-5 last:border-b-0 sm:px-7 sm:py-6'>
-                  <h3 className='text-lg'>
-                    {i + 1}. {m.title}
-                  </h3>
-                  {m.topics.length > 0 && (
-                    <ul className='text-ink-soft mt-2.5 grid list-disc gap-x-10 gap-y-1.5 pl-5 leading-relaxed xl:grid-cols-2'>
-                      {m.topics.map(t => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </section>
+      <section id='syllabus' className='wrap grid scroll-mt-28 gap-8 lg:grid-cols-[1fr_2.4fr] lg:gap-12'>
+        <div>
+          <h2 className='text-2xl sm:text-3xl'>Syllabus</h2>
+          <p className='text-ink-soft mt-2'>
+            {course.modules.length} modules{internship ? ', paced with your mentor' : `, about ${course.weeks * course.hoursPerWeek} hours`}
+          </p>
+        </div>
+        <Syllabus modules={course.modules} />
+      </section>
 
-          {details.length > 0 && (
-            <div className='grid gap-10 sm:grid-cols-2 xl:grid-cols-3'>
-              {details.map(([title, items]) => (
-                <section key={title}>
-                  <h2 className='text-xl'>{title}</h2>
-                  <ul className='text-ink-soft mt-3 grid list-disc gap-1.5 pl-5 leading-relaxed'>
-                    {items.map(t => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
+      {!!course.tools?.length && (
+        <section className='wrap grid gap-8 lg:grid-cols-[1fr_2.4fr] lg:gap-12'>
+          <h2 className='text-2xl sm:text-3xl'>Tools you will use</h2>
+          <ul className='flex flex-wrap gap-3'>
+            {course.tools.map(t => (
+              <li key={t} className='border-line rounded-xl border px-5 py-3.5 font-medium'>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className='wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20'>
+        <div className='flex flex-col gap-10'>
+          {mentor && (
+            <div>
+              <h2 className='text-2xl sm:text-3xl'>Your mentor</h2>
+              <p className='mt-4 text-xl font-semibold tracking-[-0.02em]'>
+                {mentor.name && `${mentor.name}, `}
+                {mentor.role}
+              </p>
+              <p className='text-ink-soft mt-1 max-w-lg leading-relaxed'>{mentor.focus}</p>
             </div>
           )}
+          {lists.map(([title, items]) => (
+            <div key={title}>
+              <h2 className='text-2xl sm:text-3xl'>{title}</h2>
+              <ul className='text-ink-soft mt-4 grid list-disc gap-1.5 pl-5 leading-relaxed'>
+                {items.map(t => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </div>
+        <Certificate course={course.title} detail={total} />
+      </section>
+
+      <section className='wrap'>
+        <div className='flex flex-col items-start justify-between gap-6 rounded-2xl px-6 py-10 sm:px-12 lg:flex-row lg:items-center' style={{ background: bg, color: fg }}>
+          <div>
+            <h2 className='text-2xl sm:text-3xl'>Next batch dates and fees</h2>
+            <p className='mt-2'>Ask us and we reply within one working day.</p>
+          </div>
+          <Link href={`/enquire?course=${course.slug}`} className='btn btn-lg' style={{ background: fg, color: fg === '#ffffff' ? '#1b1a18' : '#ffffff' }}>
+            Get dates and fees
+          </Link>
+        </div>
+      </section>
 
       {more.length > 0 && (
         <section className='wrap'>
           <h2 className='text-2xl sm:text-3xl'>Other courses</h2>
-          <div className='mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4'>
+          <div className='mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
             {more.map(c => (
               <CourseCard key={c.slug} course={c} />
             ))}

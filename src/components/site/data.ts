@@ -17,6 +17,7 @@ export const SOCIALS = [
 
 export const NAV: { label: string; href: string; external?: boolean }[] = [
   { label: 'Courses', href: '/courses' },
+  { label: 'Career paths', href: '/paths' },
   { label: 'About us', href: '/about' },
   { label: 'Blog', href: '/blog' },
   { label: 'Our work', href: 'https://www.monkmediaone.in', external: true },

@@ -1,42 +1,63 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import Certificate from '@/components/site/Certificate'
 import ContactBand from '@/components/site/ContactBand'
 import CourseCard from '@/components/site/CourseCard'
 import Faq from '@/components/site/Faq'
+import { GOALS } from '@/components/site/goals'
 import { MENTORS } from '@/components/site/mentors'
 import PathList from '@/components/site/PathList'
 import SectionHead from '@/components/site/SectionHead'
+import SyllabusExplorer from '@/components/site/SyllabusExplorer'
 import { getCourses } from '@/lib/store'
 
-const INCLUDED = [
-  ['A client-style brief', 'The kind of work brands send us.'],
-  ['A mentor beside you', 'Feedback from someone who does this for a living.'],
-  ['A studio workstation', 'Our machines and software, during sessions.'],
-  ['Work with your name on it', 'Finished projects and a mentor-signed certificate.']
+const STEPS = [
+  ['Learn it', 'A mentor shows you the skill on a studio workstation.'],
+  ['Make it', 'You use it on a brief like the ones brands send us.'],
+  ['Fix it', 'Your mentor reviews the work and you improve it.'],
+  ['Keep it', 'You leave with finished projects and a signed certificate.']
 ]
 
 export default async function HomePage() {
   const courses = await getCourses()
+  const weeks = courses.filter(c => c.format !== 'Studio internship').map(c => c.weeks)
+
+  const facts = [
+    [`${courses.length} courses`, 'from starter to pro'],
+    [`${Math.min(...weeks)} to ${Math.max(...weeks)} weeks`, 'for each course'],
+    ['In person', 'at our Ahmedabad studio'],
+    ['Certificate', 'signed by your mentor']
+  ]
 
   return (
     <div className='flex flex-col gap-24 sm:gap-32 lg:gap-44'>
       <section className='wrap grid gap-10 pt-6 sm:pt-10 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16'>
         <div>
           <h1 className='text-[clamp(2.4rem,4.4vw,4.5rem)]'>
-            Learn it beside people <span className='accent'>who do it for a living</span>
+            Learn the creative skills <span className='accent'>studios work with</span>
           </h1>
           <p className='text-ink-soft mt-6 max-w-xl text-base leading-relaxed sm:text-lg'>
-            Video, 3D, design, marketing and AI courses inside a working studio in Ahmedabad.
+            Courses in video, 3D, design, marketing and AI, taught by the people who do it for clients.
           </p>
           <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
             <Link href='/courses' className='btn btn-ink btn-lg'>
-              See all courses
+              Explore courses
             </Link>
             <Link href='/enquire' className='btn btn-ghost btn-lg'>
               Get dates and fees
             </Link>
           </div>
+          <p className='mt-10 font-medium'>I want to become a</p>
+          <ul className='mt-3 flex flex-wrap gap-2'>
+            {GOALS.map(g => (
+              <li key={g.id}>
+                <a href={`#${g.id}`} className='border-line hover:border-ink inline-flex rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors duration-200'>
+                  {g.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <Image
           src='/img/student.webp'
@@ -45,45 +66,66 @@ export default async function HomePage() {
           height={1000}
           priority
           sizes='(min-width: 1024px) 54vw, 92vw'
-          className='aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-auto lg:h-[min(74vh,42rem)]'
+          className='aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-auto lg:h-[min(66vh,40rem)]'
         />
-      </section>
-
-      <section className='wrap'>
-        <div className='flex flex-wrap items-end justify-between gap-x-10 gap-y-4'>
-          <SectionHead title='Pick what you want to learn' />
-          <Link href='/courses' className='link text-sm'>
-            Filter by field and level
-          </Link>
-        </div>
-        <div className='mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4'>
-          {courses.map(c => (
-            <CourseCard key={c.slug} course={c} />
-          ))}
-        </div>
-      </section>
-
-      <section className='wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16'>
-        <SectionHead title='Every course comes with' />
-        <dl className='grid gap-x-12 gap-y-8 sm:grid-cols-2'>
-          {INCLUDED.map(([title, text]) => (
-            <div key={title}>
-              <dt className='text-xl font-semibold tracking-[-0.02em]'>{title}</dt>
-              <dd className='text-ink-soft mt-1.5 leading-relaxed'>{text}</dd>
+        <dl className='border-line grid grid-cols-2 gap-x-6 gap-y-6 border-y py-6 lg:col-span-2 lg:grid-cols-4'>
+          {facts.map(([k, v]) => (
+            <div key={k}>
+              <dt className='text-lg font-semibold tracking-[-0.02em] sm:text-xl'>{k}</dt>
+              <dd className='text-ink-soft text-sm'>{v}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       <section className='wrap'>
-        <SectionHead title='Going for a career?' lead='The courses to take, in order, and how long each one runs.' />
+        <div className='flex flex-wrap items-end justify-between gap-x-10 gap-y-4'>
+          <SectionHead title='Choose your course' />
+          <Link href='/courses' className='link text-sm'>
+            Filter by field and level
+          </Link>
+        </div>
+        <div className='mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
+          {courses.map(c => (
+            <CourseCard key={c.slug} course={c} />
+          ))}
+        </div>
+      </section>
+
+      <section className='wrap'>
+        <SectionHead title='See what you will study' />
+        <div className='mt-8'>
+          <SyllabusExplorer courses={courses} />
+        </div>
+      </section>
+
+      <section className='wrap'>
+        <SectionHead title='Career paths' lead='Take these courses in order.' />
         <div className='mt-12'>
           <PathList courses={courses} />
         </div>
       </section>
 
+      <section className='wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20'>
+        <div>
+          <SectionHead title='How every course works' />
+          <ol className='border-line mt-8 border-t'>
+            {STEPS.map(([title, text], i) => (
+              <li key={title} className='border-line grid grid-cols-[2.5rem_1fr] border-b py-5'>
+                <span className='num text-ink-soft text-xl'>{i + 1}</span>
+                <div>
+                  <h3 className='text-xl'>{title}</h3>
+                  <p className='text-ink-soft mt-1 leading-relaxed'>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <Certificate course='AI Video Editing' detail='4 weeks, 24 hours' />
+      </section>
+
       <section className='wrap'>
-        <SectionHead title='Who teaches what' lead='Every course is taught by someone who does that work for clients.' />
+        <SectionHead title='Your mentors' />
         <ul className='mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'>
           {MENTORS.map(m => (
             <li key={m.role}>
