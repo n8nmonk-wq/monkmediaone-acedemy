@@ -5,9 +5,9 @@ import { notFound } from 'next/navigation'
 import { ArrowLeftIcon } from 'lucide-react'
 
 import Certificate from '@/components/site/Certificate'
-import CourseArt from '@/components/site/CourseArt'
-import CourseCard from '@/components/site/CourseCard'
-import { courseTheme } from '@/components/site/course-theme'
+import CourseList from '@/components/site/CourseList'
+import { LESSON_FOR } from '@/components/site/lessons/lesson-for'
+import { OneLesson } from '@/components/site/lessons/TryLesson'
 import { MENTORS } from '@/components/site/mentors'
 import Syllabus from '@/components/site/Syllabus'
 import { getCourse, getCourses } from '@/lib/store'
@@ -37,10 +37,17 @@ export default async function CoursePage({ params }: Props) {
 
   // Same field first, then the rest of the catalog.
   const others = all.filter(c => c.slug !== course.slug)
-  const more = [...others.filter(c => c.category === course.category), ...others.filter(c => c.category !== course.category)].slice(0, 4)
+
+  const more = [
+    ...others.filter(c => c.category === course.category),
+    ...others.filter(c => c.category !== course.category)
+  ].slice(0, 4)
 
   const facts = [
-    ['Length', course.format === 'Studio internship' ? 'Set with you' : course.weeks === 1 ? '1 week' : `${course.weeks} weeks`],
+    [
+      'Length',
+      course.format === 'Studio internship' ? 'Set with you' : course.weeks === 1 ? '1 week' : `${course.weeks} weeks`
+    ],
     ['Time', `${course.hoursPerWeek} hrs / week`],
     ['Level', course.level],
     ['Format', course.format],
@@ -48,9 +55,13 @@ export default async function CoursePage({ params }: Props) {
   ]
 
   const internship = course.format === 'Studio internship'
-  const total = internship ? 'Studio internship' : `${courseLength(course)}, ${course.weeks * course.hoursPerWeek} hours`
+
+  const total = internship
+    ? 'Studio internship'
+    : `${courseLength(course)}, ${course.weeks * course.hoursPerWeek} hours`
+
   const mentor = MENTORS.find(m => m.teaches.some(t => t.slug === course.slug))
-  const { bg, fg } = courseTheme(course)
+  const lesson = LESSON_FOR[course.slug]
 
   const lists = (
     [
@@ -62,30 +73,34 @@ export default async function CoursePage({ params }: Props) {
   return (
     <div className='flex flex-col gap-20 sm:gap-28'>
       <div>
-        <header style={{ background: bg, color: fg }}>
-          <div className='wrap grid items-end gap-x-16 gap-y-10 pt-6 sm:pt-8 lg:grid-cols-[1.15fr_1fr]'>
-            <div className='lg:pb-16'>
-              <Link href='/courses' className='inline-flex items-center gap-1.5 text-sm underline-offset-4 hover:underline'>
+        <header>
+          <div className='wrap pt-6 pb-12 sm:pt-8 lg:pb-20'>
+            <div className='grid gap-x-16 lg:grid-cols-[1.35fr_1fr] lg:items-end'>
+              <Link
+                href='/courses'
+                className='text-ink-soft hover:text-ink inline-flex w-fit items-center gap-1.5 text-sm transition-colors duration-200 lg:col-span-2'
+              >
                 <ArrowLeftIcon className='size-4' /> All courses
               </Link>
-              <h1 className='mt-8 text-[clamp(2.6rem,5.4vw,5.5rem)] !leading-[0.98] lg:mt-14'>{course.title}</h1>
-              <p className='mt-5 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl'>{course.summary}</p>
-              <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
-                <form action={enrol}>
-                  <input type='hidden' name='course' value={course.slug} />
-                  <button type='submit' className='btn btn-lg w-full' style={{ background: fg, color: fg === '#ffffff' ? '#1b1a18' : '#ffffff' }}>
-                    Apply for this course
-                  </button>
-                </form>
-                <a href='#syllabus' className='btn btn-lg shadow-[inset_0_0_0_1.5px_currentColor]'>
-                  See the syllabus
-                </a>
+              <h1 className='mt-8 text-[clamp(2.8rem,8vw,8.5rem)] !leading-[0.95] lg:mt-14'>{course.title}</h1>
+              <div>
+                <p className='mt-5 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl'>{course.summary}</p>
+                <div className='mt-8 flex flex-col gap-3 sm:flex-row'>
+                  <form action={enrol}>
+                    <input type='hidden' name='course' value={course.slug} />
+                    <button type='submit' className='btn btn-ink btn-lg w-full'>
+                      Apply for this course
+                    </button>
+                  </form>
+                  <a href='#syllabus' className='btn btn-ghost btn-lg'>
+                    See the syllabus
+                  </a>
+                </div>
               </div>
             </div>
-            <CourseArt course={course} className='mx-auto block w-full max-w-xl lg:max-w-none' />
           </div>
         </header>
-        <dl className='border-line border-b'>
+        <dl className='border-line border-y'>
           <div className='wrap grid grid-cols-2 gap-x-6 gap-y-5 py-6 sm:grid-cols-3 lg:grid-cols-5'>
             {facts.map(([k, v]) => (
               <div key={k}>
@@ -97,11 +112,20 @@ export default async function CoursePage({ params }: Props) {
         </dl>
       </div>
 
+      {lesson && (
+        <section className='wrap'>
+          <h2 className='text-2xl sm:text-3xl'>Try it now</h2>
+          <div className='mt-6'>
+            <OneLesson id={lesson} />
+          </div>
+        </section>
+      )}
+
       <section className='wrap grid gap-8 lg:grid-cols-[1fr_2.4fr] lg:gap-12'>
         <h2 className='text-2xl sm:text-3xl'>What you will make</h2>
         <ol className='grid gap-4 sm:grid-cols-2 xl:grid-cols-3'>
           {course.outcomes.map((o, i) => (
-            <li key={o} className='bg-shade flex min-h-36 flex-col justify-between gap-6 rounded-2xl p-5 sm:p-6'>
+            <li key={o} className='border-ink flex flex-col gap-6 border-t-2 pt-4'>
               <span className='num text-ink-soft text-lg'>{i + 1}</span>
               <span className='text-xl leading-snug font-semibold tracking-[-0.02em]'>{o}</span>
             </li>
@@ -113,7 +137,8 @@ export default async function CoursePage({ params }: Props) {
         <div>
           <h2 className='text-2xl sm:text-3xl'>Syllabus</h2>
           <p className='text-ink-soft mt-2'>
-            {course.modules.length} modules{internship ? ', paced with your mentor' : `, about ${course.weeks * course.hoursPerWeek} hours`}
+            {course.modules.length} modules
+            {internship ? ', paced with your mentor' : `, about ${course.weeks * course.hoursPerWeek} hours`}
           </p>
         </div>
         <Syllabus modules={course.modules} />
@@ -159,12 +184,12 @@ export default async function CoursePage({ params }: Props) {
       </section>
 
       <section className='wrap'>
-        <div className='flex flex-col items-start justify-between gap-6 rounded-2xl px-6 py-10 sm:px-12 lg:flex-row lg:items-center' style={{ background: bg, color: fg }}>
+        <div className='bg-ink flex flex-col items-start justify-between gap-6 rounded-2xl px-6 py-10 text-white sm:px-12 lg:flex-row lg:items-center'>
           <div>
             <h2 className='text-2xl sm:text-3xl'>Next batch dates and fees</h2>
             <p className='mt-2'>Ask us and we reply within one working day.</p>
           </div>
-          <Link href={`/enquire?course=${course.slug}`} className='btn btn-lg' style={{ background: fg, color: fg === '#ffffff' ? '#1b1a18' : '#ffffff' }}>
+          <Link href={`/enquire?course=${course.slug}`} className='btn btn-lg text-ink bg-white hover:bg-white/90'>
             Get dates and fees
           </Link>
         </div>
@@ -173,10 +198,8 @@ export default async function CoursePage({ params }: Props) {
       {more.length > 0 && (
         <section className='wrap'>
           <h2 className='text-2xl sm:text-3xl'>Other courses</h2>
-          <div className='mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
-            {more.map(c => (
-              <CourseCard key={c.slug} course={c} />
-            ))}
+          <div className='mt-8'>
+            <CourseList courses={more} />
           </div>
         </section>
       )}

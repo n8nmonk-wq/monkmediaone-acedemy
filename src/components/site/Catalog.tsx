@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import { SearchIcon } from 'lucide-react'
 
-import CourseCard from '@/components/site/CourseCard'
+import CourseList from '@/components/site/CourseList'
 import { CATEGORIES, LEVELS, type Course } from '@/lib/types'
 
 const field =
@@ -75,11 +75,7 @@ export default function Catalog({ courses }: { courses: Course[] }) {
       </p>
 
       {shown.length > 0 ? (
-        <div className='mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4'>
-          {shown.map(c => (
-            <CourseCard key={c.slug} course={c} />
-          ))}
-        </div>
+        <div className='mt-8'><CourseList courses={shown} /></div>
       ) : (
         <div className='bg-shade mt-6 rounded-2xl p-10'>
           <p className='font-medium'>No course matches that.</p>

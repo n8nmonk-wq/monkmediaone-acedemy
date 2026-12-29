@@ -4,7 +4,6 @@ import { useState } from 'react'
 
 import Link from 'next/link'
 
-import { courseTheme } from '@/components/site/course-theme'
 import Syllabus from '@/components/site/Syllabus'
 import { courseLength, type Course } from '@/lib/types'
 
@@ -20,7 +19,6 @@ export default function SyllabusExplorer({ courses }: { courses: Course[] }) {
       <div className='no-scrollbar bleed flex gap-2 overflow-x-auto lg:mx-0 lg:flex-col lg:gap-1 lg:px-0' role='group' aria-label='Choose a course'>
         {courses.map(x => {
           const on = x.slug === slug
-          const { bg, fg } = courseTheme(x)
 
           return (
             <button
@@ -28,8 +26,7 @@ export default function SyllabusExplorer({ courses }: { courses: Course[] }) {
               type='button'
               aria-pressed={on}
               onClick={() => setSlug(x.slug)}
-              style={on ? { background: bg, color: fg } : undefined}
-              className={`shrink-0 rounded-xl px-4 py-3 text-left font-medium transition-colors duration-200 lg:text-lg ${on ? '' : 'bg-shade lg:hover:bg-shade lg:bg-transparent'}`}
+              className={`shrink-0 rounded-xl px-4 py-3 text-left font-medium transition-colors duration-200 lg:text-lg ${on ? 'bg-ink text-white' : 'bg-shade lg:hover:bg-shade lg:bg-transparent'}`}
             >
               {x.title}
             </button>

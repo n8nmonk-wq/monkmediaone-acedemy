@@ -4,8 +4,8 @@ import LogoSvg from '@/assets/svg/logo'
 export default function Certificate({ course, detail }: { course: string; detail: string }) {
   return (
     <figure>
-      <div className='bg-gold rounded-2xl p-4 sm:p-8'>
-        <div className='flex aspect-[1.42] flex-col justify-between rounded-md bg-white p-5 sm:p-9' aria-hidden='true'>
+      <div className='bg-shade rounded-2xl p-5 sm:p-12'>
+        <div className='flex aspect-[1.42] flex-col justify-between shadow-soft-lg rounded-sm bg-white p-5 sm:p-9' aria-hidden='true'>
           <p className='flex items-center gap-2.5 text-sm leading-tight font-semibold sm:text-base'>
             <LogoSvg className='size-7 sm:size-9' />
             Monk Media One Academy

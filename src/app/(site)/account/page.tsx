@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 import { ArrowRightIcon, CheckCircle2Icon, LogOutIcon } from 'lucide-react'
 
 import { PasswordForm, ProfileForm } from '@/components/site/AccountForms'
-import CourseCard from '@/components/site/CourseCard'
+import CourseList from '@/components/site/CourseList'
 import * as store from '@/lib/store'
 import { logoutStudent } from '@/lib/student-actions'
 import { currentStudent } from '@/lib/student-auth'
@@ -100,11 +100,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               All courses <ArrowRightIcon className='size-4' />
             </Link>
           </div>
-          <div className='mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4'>
-            {suggestions.map(c => (
-              <CourseCard key={c.slug} course={c} />
-            ))}
-          </div>
+          <div className='mt-8'><CourseList courses={suggestions} /></div>
         </section>
       )}
 
