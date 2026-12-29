@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { SearchIcon } from 'lucide-react'
 
 import CourseList from '@/components/site/CourseList'
-import { CATEGORIES, LEVELS, type Course } from '@/lib/types'
+import { CATEGORIES, type Course } from '@/lib/types'
 
 const field =
   'bg-shade h-11 rounded-xl px-4 text-sm outline-none transition-[box-shadow,background-color] duration-200 focus:bg-white focus:ring-4 focus:ring-brand/20'
@@ -21,7 +21,6 @@ export default function Catalog({ courses }: { courses: Course[] }) {
     if (fromUrl) setQ(fromUrl)
   }, [])
   const [category, setCategory] = useState('All')
-  const [level, setLevel] = useState('Any level')
 
   const shown = useMemo(() => {
     const query = q.trim().toLowerCase()
@@ -29,10 +28,9 @@ export default function Catalog({ courses }: { courses: Course[] }) {
     return courses.filter(
       c =>
         (category === 'All' || c.category === category) &&
-        (level === 'Any level' || c.level === level) &&
         (!query || [c.title, c.summary, c.category, ...c.modules].some(t => t.toLowerCase().includes(query)))
     )
-  }, [courses, q, category, level])
+  }, [courses, q, category])
 
   return (
     <div>
@@ -58,11 +56,6 @@ export default function Catalog({ courses }: { courses: Course[] }) {
           })}
         </div>
         <div className='flex gap-2'>
-          <select aria-label='Level' className={`${field} shrink-0`} value={level} onChange={e => setLevel(e.target.value)}>
-            {['Any level', ...LEVELS].map(l => (
-              <option key={l}>{l}</option>
-            ))}
-          </select>
           <div className='relative min-w-0 flex-1'>
             <SearchIcon className='text-ink-faint pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2' />
             <input value={q} onChange={e => setQ(e.target.value)} placeholder='Search courses' aria-label='Search courses' className={`${field} w-full pl-10 lg:w-64`} />
@@ -85,7 +78,6 @@ export default function Catalog({ courses }: { courses: Course[] }) {
             onClick={() => {
               setQ('')
               setCategory('All')
-              setLevel('Any level')
             }}
           >
             Show all courses

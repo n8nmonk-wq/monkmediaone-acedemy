@@ -1,164 +1,90 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import Certificate from '@/components/site/Certificate'
+import { ArrowRightIcon } from 'lucide-react'
+
 import ContactBand from '@/components/site/ContactBand'
 import CourseList from '@/components/site/CourseList'
-import Faq from '@/components/site/Faq'
-import { MENTORS } from '@/components/site/mentors'
-import PathList from '@/components/site/PathList'
+import { GOALS } from '@/components/site/goals'
 import SectionHead from '@/components/site/SectionHead'
-import SyllabusExplorer from '@/components/site/SyllabusExplorer'
 import { getCourses } from '@/lib/store'
-
-const STEPS = [
-  ['Learn it', 'A mentor shows you the skill on a studio workstation.'],
-  ['Make it', 'You use it on a brief like the ones brands send us.'],
-  ['Fix it', 'Your mentor reviews the work and you improve it.'],
-  ['Keep it', 'You leave with finished projects and a signed certificate.']
-]
 
 export default async function HomePage() {
   const courses = await getCourses()
-  const weeks = courses.filter(c => c.format !== 'Studio internship').map(c => c.weeks)
 
-  const facts = [
-    [`${courses.length} courses`, 'from starter to pro'],
-    [`${Math.min(...weeks)} to ${Math.max(...weeks)} weeks`, 'for each course'],
-    ['In person', 'at our Ahmedabad studio'],
-    ['Certificate', 'signed by your mentor']
-  ]
+  const goals = GOALS.map(g => ({
+    ...g,
+    weeks: courses.filter(c => (g.slugs as readonly string[]).includes(c.slug)).reduce((n, c) => n + c.weeks, 0)
+  }))
 
   return (
-    <div className='flex flex-col gap-24 sm:gap-32 lg:gap-44'>
-      <section>
-        <div className='grid items-stretch gap-y-10 lg:grid-cols-[1fr_1.2fr]'>
-          <div className='flex flex-col justify-center px-[var(--gutter)] py-8 sm:py-12'>
-            <h1 className='text-[clamp(2.7rem,5.4vw,7rem)] !leading-[1]'>
-              Learn it in class. <span className='accent'>Make it in the studio.</span>
-            </h1>
-            <p className='mt-7 max-w-xl text-lg leading-relaxed sm:text-xl'>
-              Courses in video, design, 3D, marketing and AI, taught in person by the Monk Media One team in Ahmedabad.
-            </p>
-            <div className='mt-9 flex flex-col gap-3 sm:flex-row'>
-              <Link href='/courses' className='btn btn-ink btn-lg'>
-                Explore courses
-              </Link>
-              <Link href='/enquire' className='btn btn-ghost btn-lg'>
-                Get dates and fees
-              </Link>
-            </div>
-          </div>
-          <Image
-            src='/img/student.webp'
-            alt='A student studying at a desk, seen on the screen of a film camera'
-            width={1330}
-            height={1000}
-            priority
-            sizes='(min-width: 1024px) 55vw, 100vw'
-            className='aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[min(80vh,46rem)]'
-          />
+    <div className='flex flex-col gap-20 sm:gap-28 lg:gap-36'>
+      <section className='grid items-stretch lg:grid-cols-[1fr_1.2fr]'>
+        <div className='flex flex-col justify-center px-[var(--gutter)] py-10 sm:py-14'>
+          <h1 className='text-[clamp(2.7rem,5.4vw,7rem)] !leading-[1]'>
+            Learn it in class. <span className='accent'>Make it in the studio.</span>
+          </h1>
+          <p className='mt-7 max-w-xl text-lg leading-relaxed sm:text-xl'>
+            Video, design, 3D, marketing and AI courses, in person in Ahmedabad.
+          </p>
+          <Link href='/courses' className='btn btn-ink btn-lg mt-9 sm:w-fit'>
+            Explore courses
+          </Link>
         </div>
-        <dl className='wrap grid grid-cols-2 gap-x-6 gap-y-6 pt-10 lg:grid-cols-4'>
-          {facts.map(([k, v]) => (
-            <div key={k}>
-              <dt className='text-lg font-semibold tracking-[-0.02em] sm:text-xl'>{k}</dt>
-              <dd className='text-ink-soft'>{v}</dd>
-            </div>
-          ))}
-        </dl>
+        <Image
+          src='/img/student.webp'
+          alt='A student studying at a desk, seen on the screen of a film camera'
+          width={1330}
+          height={1000}
+          priority
+          sizes='(min-width: 1024px) 55vw, 100vw'
+          className='aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[min(86vh,60rem)]'
+        />
       </section>
 
       <section className='wrap'>
-        <div className='flex flex-wrap items-end justify-between gap-x-10 gap-y-4'>
-          <SectionHead title='Choose your course' />
-          <Link href='/courses' className='link text-sm'>
-            Filter by field and level
-          </Link>
-        </div>
+        <SectionHead title='What do you want to learn?' />
         <div className='mt-8'>
           <CourseList courses={courses} />
         </div>
       </section>
 
-      <section className='wrap'>
-        <SectionHead title='See what you will study' />
-        <div className='mt-8'>
-          <SyllabusExplorer courses={courses} />
-        </div>
-      </section>
-
-      <section className='wrap'>
-        <SectionHead title='Career paths' lead='Take these courses in order.' />
-        <div className='mt-12'>
-          <PathList courses={courses} />
-        </div>
-      </section>
-
-      <section className='wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20'>
-        <div>
-          <SectionHead title='How every course works' />
-          <ol className='border-line mt-8 border-t'>
-            {STEPS.map(([title, text], i) => (
-              <li key={title} className='border-line grid grid-cols-[2.5rem_1fr] border-b py-5'>
-                <span className='num text-ink-soft text-xl'>{i + 1}</span>
-                <div>
-                  <h3 className='text-xl'>{title}</h3>
-                  <p className='text-ink-soft mt-1 leading-relaxed'>{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <Certificate course='AI Video Editing' detail='4 weeks, 24 hours' />
-      </section>
-
-      <section className='wrap'>
-        <SectionHead title='Your mentors' />
-        <ul className='mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'>
-          {MENTORS.map(m => (
-            <li key={m.role}>
-              <h3 className='text-xl'>
-                {m.name && `${m.name}, `}
-                {m.role}
-              </h3>
-              <p className='text-ink-soft mt-2 max-w-md leading-relaxed'>{m.focus}</p>
-              <p className='mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm'>
-                {m.teaches.map(t => (
-                  <Link key={t.slug} href={`/courses/${t.slug}`} className='link'>
-                    {t.label}
-                  </Link>
-                ))}
-              </p>
+      <section className='wrap grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16'>
+        <SectionHead title='I want to become a' />
+        <ul className='border-ink border-t'>
+          {goals.map(g => (
+            <li key={g.id} className='border-line border-b'>
+              <Link href={`/paths#${g.id}`} className='group flex items-baseline justify-between gap-6 py-5 sm:py-6'>
+                <span className='ease-quint text-[clamp(1.5rem,3.4vw,3.25rem)] leading-tight font-light tracking-[-0.04em] transition-transform duration-300 group-hover:translate-x-3'>
+                  {g.label}
+                </span>
+                <span className='flex shrink-0 items-center gap-4 font-medium'>
+                  {g.weeks} weeks
+                  <ArrowRightIcon className='ease-quint size-5 transition-transform duration-300 group-hover:translate-x-1 max-sm:hidden' />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className='wrap grid items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16'>
+      <section className='wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16'>
         <Image
           src='/img/founders-flea.webp'
           alt="Entrance of the GGIS Founders' Flea in Ahmedabad"
           width={900}
           height={440}
-          sizes='(min-width: 1024px) 38vw, 92vw'
-          className='aspect-[4/3] w-full rounded-2xl object-cover'
+          sizes='(min-width: 1024px) 48vw, 92vw'
+          className='h-auto w-full rounded-2xl'
         />
         <figure>
-          <blockquote className='text-[clamp(1.5rem,2.9vw,2.75rem)] leading-[1.2] font-light tracking-[-0.035em]'>
-            &ldquo;The company used modern technology &amp; creativity to deliver the work to the clients while keeping
-            the same human touch with some icing of originality.&rdquo;
+          <blockquote className='text-[clamp(1.8rem,3.6vw,3.75rem)] leading-[1.12] font-light tracking-[-0.04em]'>
+            &ldquo;&hellip;the same human touch with some icing of originality.&rdquo;
           </blockquote>
-          <figcaption className='text-ink-soft mt-6 max-w-xl leading-relaxed'>
-            Our first intern, a GGIS student, who learned video, ad reels and Blender here and presented the work at the
-            Founders&apos; Flea.
+          <figcaption className='text-ink-soft mt-6 leading-relaxed'>
+            Our first intern, at the Founders&apos; Flea
           </figcaption>
         </figure>
-      </section>
-
-      <section className='wrap grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16'>
-        <SectionHead title='Common questions' />
-        <Faq />
       </section>
 
       <ContactBand />

@@ -14,9 +14,6 @@ export default async function CoursesPage() {
   return (
     <div className='wrap pt-6 sm:pt-8'>
       <Catalog courses={courses} />
-      <p className='text-ink-soft mt-8 max-w-2xl text-sm leading-relaxed'>
-        Starter needs no experience. Builder assumes you know the basics. Pro is for people already doing paid work.
-      </p>
     </div>
   )
 }

@@ -407,3 +407,83 @@ html:has(.site) { font-size: 16px; }
   html:has(.site) { font-size: calc(100vw / 120); }
 }
 
+
+/* Course words. --go runs 0 to 1 and back: one tile at a time in a slow wave, or while pointed at. */
+@property --go {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes tile-go {
+  0%,
+  13%,
+  100% {
+    --go: 0;
+  }
+  4%,
+  9% {
+    --go: 1;
+  }
+}
+@keyframes tile-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.site .tile {
+  --tile: var(--color-shade);
+  background: var(--tile);
+  color: var(--color-ink);
+  animation: tile-go 18s cubic-bezier(0.22, 1, 0.36, 1) calc(1s + var(--n, 0) * 2.2s) infinite;
+  transition:
+    --go 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s,
+    color 0.3s;
+}
+.site a.tile:hover,
+.site a.tile:focus-visible {
+  --tile: var(--color-ink);
+  --go: 1;
+  color: #fff;
+  animation: none;
+}
+.site .tile svg {
+  overflow: visible;
+}
+.tile-blink {
+  animation: tile-blink 1.2s steps(1) infinite;
+}
+.w-tighten {
+  transform-origin: 200px 150px;
+  transform: scale(calc(1 - var(--go) * 0.06));
+}
+.w-cut-a {
+  transform: translate(calc(var(--go) * -10px), calc(-12px - var(--go) * 14px));
+}
+.w-cut-b {
+  transform: translate(calc(var(--go) * 10px), calc(12px + var(--go) * 14px));
+}
+.w-slide {
+  transform: translateX(calc(-70px + var(--go) * 140px));
+}
+.w-depth {
+  transform: translate(calc(var(--i) * (3px + var(--go) * 3.6px)), calc(var(--i) * (-3px - var(--go) * 3.6px)));
+}
+.w-fill {
+  transform-origin: 204px 0;
+  transform: scaleX(var(--go));
+}
+.w-stretch {
+  transform-origin: 34px 228px;
+  transform: scaleY(calc(1 + var(--go) * 0.22));
+}
+.w-grow {
+  transform-origin: 24px 226px;
+  transform: scale(calc(0.9 + var(--go) * 0.1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .site .tile,
+  .tile-blink {
+    animation: none;
+  }
+}

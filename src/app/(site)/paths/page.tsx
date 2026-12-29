@@ -17,7 +17,7 @@ export default async function PathsPage() {
       <SectionHead
         as='h1'
         title='Learning paths'
-        lead='Choose the job you want. Each path lists the courses to take, in order, with the length of each one and the total.'
+        lead='Choose the job you want, then take these courses in order.'
       />
       <div className='mt-14'>
         <PathList courses={courses} as='h2' />
