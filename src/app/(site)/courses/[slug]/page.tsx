@@ -6,8 +6,6 @@ import { ArrowLeftIcon } from 'lucide-react'
 
 import Certificate from '@/components/site/Certificate'
 import CourseList from '@/components/site/CourseList'
-import { LESSON_FOR } from '@/components/site/lessons/lesson-for'
-import { OneLesson } from '@/components/site/lessons/TryLesson'
 import { MENTORS } from '@/components/site/mentors'
 import Syllabus from '@/components/site/Syllabus'
 import { getCourse, getCourses } from '@/lib/store'
@@ -61,7 +59,6 @@ export default async function CoursePage({ params }: Props) {
     : `${courseLength(course)}, ${course.weeks * course.hoursPerWeek} hours`
 
   const mentor = MENTORS.find(m => m.teaches.some(t => t.slug === course.slug))
-  const lesson = LESSON_FOR[course.slug]
 
   const lists = (
     [
@@ -111,15 +108,6 @@ export default async function CoursePage({ params }: Props) {
           </div>
         </dl>
       </div>
-
-      {lesson && (
-        <section className='wrap'>
-          <h2 className='text-2xl sm:text-3xl'>Try it now</h2>
-          <div className='mt-6'>
-            <OneLesson id={lesson} />
-          </div>
-        </section>
-      )}
 
       <section className='wrap grid gap-8 lg:grid-cols-[1fr_2.4fr] lg:gap-12'>
         <h2 className='text-2xl sm:text-3xl'>What you will make</h2>
