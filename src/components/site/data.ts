@@ -2,7 +2,7 @@ export const CONTACT = {
   phone: '+91 88668 19349',
   phoneHref: 'tel:+918866819349',
   email: 'hello@monkmediaone.com',
-  whatsapp: 'https://wa.me/918866819349?text=Hi%20Monk%20Media%20One%20Academy!%20I%27d%20like%20to%20know%20more.',
+  whatsapp: 'https://wa.me/918866819349?text=Hi%20Monk%20Academy!%20I%27d%20like%20to%20know%20more.',
   address: '1239, Sun Gravitas, Shyamal Cross Road, Shyamal, Ahmedabad 380015',
   hours: 'Mon–Sat, 10am–7pm',
   maps: 'https://maps.google.com/?q=Sun+Gravitas+Shyamal+Cross+Road+Ahmedabad'

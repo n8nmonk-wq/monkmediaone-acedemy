@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { LoginForm } from '@/components/site/AuthForms'
 import AuthShell from '@/components/site/AuthShell'
 
-export const metadata: Metadata = { title: 'Log in', description: 'Log in to your Monk Media One Academy account.' }
+export const metadata: Metadata = { title: 'Log in', description: 'Log in to your Monk Academy account.' }
 
 export default function LoginPage() {
   return (

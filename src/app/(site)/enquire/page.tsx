@@ -11,7 +11,7 @@ import { getCourses } from '@/lib/store'
 
 export const metadata: Metadata = {
   title: 'Enquire',
-  description: 'Ask Monk Media One Academy about batch dates, fees and which course fits you.'
+  description: 'Ask Monk Academy about batch dates, fees and which course fits you.'
 }
 
 export default async function EnquirePage() {

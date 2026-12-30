@@ -8,7 +8,7 @@ import TeamRow from '@/components/site/TeamRow'
 export const metadata: Metadata = {
   title: 'About us',
   description:
-    'Monk Media One Academy is the learning side of Monk Media One, a creative and technology studio in Ahmedabad making films, ads, brands and software since 2017.'
+    'Monk Academy is the learning side of Monk Media One, a creative and technology studio in Ahmedabad making films, ads, brands and software since 2017.'
 }
 
 const FAMILY = [

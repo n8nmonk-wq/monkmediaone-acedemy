@@ -26,18 +26,17 @@ const description =
   'Learn AI video editing, product ad reels, Blender + AI, design and digital marketing inside a working creative studio. Courses, workshops and studio internships by Monk Media One, Ahmedabad.'
 
 export const metadata: Metadata = {
-  title: { default: 'Monk Media One Academy · Learn inside a working studio', template: '%s · Monk Media One Academy' },
+  title: { default: 'Monk Academy · Learn inside a working studio', template: '%s · Monk Academy' },
   description,
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'),
-  icons: { icon: '/img/favicon.png' },
   openGraph: {
-    title: 'Monk Media One Academy',
+    title: 'Monk Academy',
     description,
     type: 'website',
-    siteName: 'Monk Media One Academy',
-    images: [{ url: '/img/event/big-ideas.webp', width: 1280, height: 1280, alt: 'Monk Media One Academy' }]
+    siteName: 'Monk Academy',
+    images: [{ url: '/img/event/big-ideas.webp', width: 1280, height: 1280, alt: 'Monk Academy' }]
   },
-  twitter: { card: 'summary_large_image', title: 'Monk Media One Academy', description }
+  twitter: { card: 'summary_large_image', title: 'Monk Academy', description }
 }
 
 const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {

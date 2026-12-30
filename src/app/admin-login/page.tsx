@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { isAdmin } from '@/lib/auth'
 import LoginForm from '@/views/admin/login-form'
 
-export const metadata: Metadata = { title: 'Sign in · MMO Academy admin', robots: { index: false } }
+export const metadata: Metadata = { title: 'Admin sign in', robots: { index: false } }
 
 export default async function AdminLoginPage() {
   if (await isAdmin()) redirect('/admin')

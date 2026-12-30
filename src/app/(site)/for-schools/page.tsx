@@ -6,7 +6,7 @@ import SectionHead from '@/components/site/SectionHead'
 
 export const metadata: Metadata = {
   title: 'For schools & colleges',
-  description: 'School-approved studio internships, on-campus workshops and showcase support from Monk Media One Academy.'
+  description: 'School-approved studio internships, on-campus workshops and showcase support from Monk Academy.'
 }
 
 const OFFERS = [

@@ -1,5 +1,5 @@
 const themeConfig = {
-  templateName: 'MMO Academy',
+  templateName: 'Monk Academy',
   homePageUrl: '/admin'
 } as const
 

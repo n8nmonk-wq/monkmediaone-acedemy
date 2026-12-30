@@ -5,7 +5,7 @@ import { getCourses } from '@/lib/store'
 
 export const metadata: Metadata = {
   title: 'Courses',
-  description: 'AI video editing, product ad reels, Blender + AI, design and digital marketing courses at Monk Media One Academy.'
+  description: 'AI video editing, product ad reels, Blender + AI, design and digital marketing courses at Monk Academy.'
 }
 
 export default async function CoursesPage() {

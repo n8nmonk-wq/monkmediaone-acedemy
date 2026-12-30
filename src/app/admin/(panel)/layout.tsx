@@ -6,7 +6,7 @@ import { redirect } from 'next/navigation'
 import AdminShell from '@/components/layout/AdminShell'
 import { currentAdmin } from '@/lib/auth'
 
-export const metadata: Metadata = { title: 'Admin · MMO Academy', robots: { index: false } }
+export const metadata: Metadata = { title: 'Admin', robots: { index: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
