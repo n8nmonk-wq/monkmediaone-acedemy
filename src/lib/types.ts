@@ -12,6 +12,23 @@ export const LEARNER_STAGES = [
   'Other'
 ] as const
 
+// How a course's word moves. Each one is drawn in components/site/CourseWord.tsx.
+export const MOTIONS = ['record', 'cut', 'crop', 'depth', 'story', 'stretch', 'grow', 'type'] as const
+export type Motion = (typeof MOTIONS)[number]
+
+export const MOTION_LABEL: Record<Motion, string> = {
+  record: 'Camera frame',
+  cut: 'Sliced in two',
+  crop: 'Sliding crop',
+  depth: 'Stacked in 3D',
+  story: 'Story bars',
+  stretch: 'Stretch handles',
+  grow: 'Growing letters',
+  type: 'Typing cursor'
+}
+
+export const WORD_MAX = 10
+
 export type Category = (typeof CATEGORIES)[number]
 export type Level = (typeof LEVELS)[number]
 export type Format = (typeof FORMATS)[number]
@@ -29,6 +46,10 @@ export type Course = {
   weeks: number
   hoursPerWeek: number
   image: string
+
+  /** The animated word and its movement, both set in the admin. */
+  word?: string
+  motion?: Motion
 
   /** One per module: "Title | topic; topic; topic". The part after the bar is optional. */
   modules: string[]
@@ -54,6 +75,24 @@ export function parseModule(line: string) {
       .map(t => t.trim())
       .filter(Boolean)
   }
+}
+
+// Used until a course has its own word saved from the admin.
+const FIRST_WORDS: Record<string, [string, Motion]> = {
+  'studio-internship': ['Shoot', 'record'],
+  'ai-video-editing': ['Cut', 'cut'],
+  'product-ad-reels': ['Frame', 'crop'],
+  'blender-ai': ['Build', 'depth'],
+  'mobile-storytelling': ['Tell', 'story'],
+  'design-brand-basics': ['Shape', 'stretch'],
+  'digital-marketing': ['Reach', 'grow'],
+  'ai-tools-for-creators': ['Ask', 'type']
+}
+
+export function courseWord(c: Pick<Course, 'slug' | 'title' | 'word' | 'motion'>): { word: string; motion: Motion } {
+  const [word, motion] = FIRST_WORDS[c.slug] ?? [c.title.split(' ')[0].slice(0, WORD_MAX), 'stretch']
+
+  return { word: c.word || word, motion: c.motion ?? motion }
 }
 
 export const courseLength = (c: Pick<Course, 'format' | 'weeks'>) =>

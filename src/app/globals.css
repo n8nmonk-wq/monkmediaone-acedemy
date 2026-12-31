@@ -478,7 +478,7 @@ html:has(.site) { font-size: 16px; }
   transform: scaleY(calc(1 + var(--go) * 0.22));
 }
 .w-grow {
-  transform-origin: 24px 226px;
+  transform-origin: 200px 226px;
   transform: scale(calc(0.9 + var(--go) * 0.1));
 }
 @media (prefers-reduced-motion: reduce) {
@@ -488,96 +488,50 @@ html:has(.site) { font-size: 16px; }
   }
 }
 
-/* ---- Home system: 12 columns, one type scale, one spacing scale ---- */
+/* Backgrounds a word can sit on */
+.site .tile[data-tone='gold'] { --tile: var(--color-gold); }
+.site .tile[data-tone='coral'] { --tile: #ff7a72; }
+.site .tile[data-tone='blue'] { --tile: #3f5ce6; color: #fff; }
+.site .tile[data-tone='ink'] { --tile: var(--color-ink); color: #fff; }
+/* A word on its own, acting on a short loop */
+.site .tile-loop { animation: tile-loop 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes tile-loop {
+  0%, 12%, 88%, 100% { --go: 0; }
+  38%, 66% { --go: 1; }
+}
+
+/* ---- Home: 12 columns, one type scale, one spacing scale ---- */
 @utility g12 {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1rem, 1.7vw, 1.5rem);
+  gap: clamp(0.75rem, 1.2vw, 1.25rem);
 }
-/* Section padding: 72 / 104 / 136 px */
 @utility band {
   padding-block: clamp(4.5rem, 9.4vw, 8.5rem);
 }
 @layer components {
-  .site .t-display,
-  .site .t-title {
-    font-weight: 300;
-    text-transform: uppercase;
-    text-wrap: balance;
-    word-spacing: 0.1em;
-  }
-  .site .t-display { font-size: clamp(1.8rem, 9.1vw, 3.5rem); line-height: 1.06; letter-spacing: -0.04em; }
-  @media (min-width: 40rem) { .site .t-display { font-size: clamp(3.5rem, 6.2vw, 7rem); } }
-  .site .t-title { font-size: clamp(2rem, 4.1vw, 3.75rem); line-height: 1.14; letter-spacing: -0.03em; }
-  .site :is(.t-display, .t-title) b { font-weight: 700; }
-  .site .t-lead { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.6; }
-}
-/* Small line label above a title, as on monkmediaone.com */
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  margin-bottom: 1.25rem;
-  font-family: var(--font-label);
-  font-size: 1rem;
-  font-weight: 400;
-}
-.eyebrow::before {
-  content: '';
-  width: 2.5rem;
-  height: 7px;
-  background:
-    linear-gradient(currentColor, currentColor) 0 0 / 65% 1.5px no-repeat,
-    linear-gradient(currentColor, currentColor) 100% 100% / 85% 1.5px no-repeat;
+  .site .t-title { font-size: clamp(2.25rem, 5vw, 5rem); line-height: 1.04; font-weight: 600; letter-spacing: -0.045em; word-spacing: 0.07em; text-wrap: balance; }
 }
 
-/* Career panel */
-.career-word { display: block; white-space: nowrap; overflow: clip; overflow-clip-margin: 0.1em; }
-.career-word > b { display: block; animation: word-up 0.8s var(--ease-quint) both; }
-@keyframes word-up { from { transform: translateY(105%); } }
-.career-tab { position: relative; transition: background-color 0.35s, box-shadow 0.35s, color 0.25s; }
-.career-tab[aria-selected='true'] { background: #fff; box-shadow: 0 0 0 1px #1b1a180a, 0 10px 30px -12px #1b1a1826; }
-.career-tab i {
-  position: absolute;
-  inset: auto 1.25rem 0;
-  height: 2px;
-  background: var(--color-gold);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.career-tab[aria-selected='true'] i { transform: none; }
-.career-tab[aria-selected='true'][data-run='true'] i { animation: tab-run 7s linear both; }
+/* First screen: one course at a time */
+.stage-in { animation: stage-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes stage-in { from { opacity: 0; transform: translateY(18%); } }
+.stage-tab i { position: absolute; inset: 0 0 auto; height: 3px; background: #1b1a1820; overflow: hidden; }
+.stage-tab i::after { content: ''; position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
+.stage-tab[aria-selected='true'] i::after { transform: none; }
+.stage-tab[aria-selected='true'][data-run='true'] i::after { animation: tab-run 4.8s linear both; }
 @keyframes tab-run { from { transform: scaleX(0); } }
-.career-shot { position: absolute; inset: 0; clip-path: inset(0 0 0 100%); transition: clip-path 0s 0.9s; }
-.career-shot[data-on='true'] { z-index: 1; clip-path: inset(0); transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1); }
-.career-step { animation: step-in 0.6s var(--ease-quint) both; }
-@keyframes step-in { from { opacity: 0; transform: translateX(1.25rem); } }
-.numeral { font-size: 2rem; font-weight: 600; line-height: 1; color: transparent; -webkit-text-stroke: 1px #a9a49e; }
 
-/* Course cards */
-.card .card-art { transition: transform 0.9s var(--ease-quint); }
-.card .card-go { transition: background-color 0.3s, color 0.3s, transform 0.5s var(--ease-quint); }
-.card:is(:hover, :focus-visible) .card-art { transform: scale(1.05); }
-.card:is(:hover, :focus-visible) .card-go { background: var(--color-ink); color: #fff; transform: rotate(-45deg); }
-.card-in { animation: card-in 0.6s var(--ease-quint) both; }
-@keyframes card-in { from { opacity: 0; transform: translateY(1.25rem); } }
+/* Career filter */
+.pop-in { animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(1.5rem) scale(0.97); } }
 
-/* Scroll motion. Browsers without it simply show the finished state. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-    .drift { animation: drift linear both; animation-timeline: view(); }
-    .fill-text { view-timeline: --fill block; }
-    .fill-text span {
-      animation: fill linear both;
-      animation-timeline: --fill;
-      animation-range: cover calc(22% + var(--p) * 36%) cover calc(28% + var(--p) * 36%);
-    }
   }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
-@keyframes drift { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
-@keyframes fill { from { color: #dcd9d5; } }
 @media (prefers-reduced-motion: reduce) {
-  .career-word > b, .career-step, .card-in, .career-tab i { animation: none !important; }
+  .site .tile-loop, .stage-in, .pop-in, .stage-tab i::after { animation: none !important; }
 }

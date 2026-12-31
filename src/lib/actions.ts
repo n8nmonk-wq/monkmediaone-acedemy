@@ -9,7 +9,7 @@ import { z } from 'zod'
 
 import { requireAdmin } from '@/lib/auth'
 import * as store from '@/lib/store'
-import { CATEGORIES, ENQUIRY_STATUSES, ENROLMENT_STATUSES, FORMATS, LEVELS } from '@/lib/types'
+import { CATEGORIES, ENQUIRY_STATUSES, ENROLMENT_STATUSES, FORMATS, LEVELS, MOTIONS, WORD_MAX } from '@/lib/types'
 import type { Course, Post } from '@/lib/types'
 
 export type FormState = {
@@ -123,6 +123,8 @@ const courseSchema = z.object({
   hoursPerWeek: z.coerce.number().int().min(1).max(60),
   image: z.string().trim().min(1, 'Add an image path or URL'),
   badge: z.string().trim().max(24).optional(),
+  word: z.string().trim().max(WORD_MAX, `Use ${WORD_MAX} letters or fewer`).optional(),
+  motion: z.enum(MOTIONS).optional(),
   modules: lines,
   outcomes: lines,
   audience: lines,

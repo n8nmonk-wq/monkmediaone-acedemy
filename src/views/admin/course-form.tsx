@@ -4,6 +4,7 @@ import { useActionState, useState } from 'react'
 
 import Link from 'next/link'
 
+import CourseWord from '@/components/site/CourseWord'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -11,7 +12,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { saveCourseAction } from '@/lib/actions'
-import { CATEGORIES, FORMATS, LEVELS, type Course } from '@/lib/types'
+import { CATEGORIES, courseWord, FORMATS, LEVELS, MOTION_LABEL, MOTIONS, WORD_MAX, type Course, type Motion } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { selectClass } from '@/views/admin/format'
 
@@ -28,6 +29,9 @@ export default function CourseForm({ course }: { course?: Course }) {
   const [slug, setSlug] = useState(course?.slug ?? '')
   const [slugTouched, setSlugTouched] = useState(Boolean(course))
   const [image, setImage] = useState(course?.image ?? '/img/student.webp')
+  const saved = course && courseWord(course)
+  const [word, setWord] = useState(saved?.word ?? '')
+  const [motion, setMotion] = useState<Motion>(saved?.motion ?? 'stretch')
   const err = (k: string) => state?.fieldErrors?.[k]
 
   return (
@@ -76,6 +80,37 @@ export default function CourseForm({ course }: { course?: Course }) {
               <FieldLabel htmlFor='description'>Description</FieldLabel>
               <Textarea id='description' name='description' rows={4} defaultValue={course?.description} />
             </Field>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Animated word</CardTitle>
+          </CardHeader>
+          <CardContent className='grid gap-5'>
+            <Field className='gap-2'>
+              <FieldLabel htmlFor='word'>Word</FieldLabel>
+              <Input id='word' name='word' value={word} maxLength={WORD_MAX} onChange={e => setWord(e.target.value)} className='max-w-60' aria-invalid={!!err('word')} />
+              <FieldDescription>One short action word, such as Cut or Shape. It stands for this course across the site.</FieldDescription>
+              {err('word') && <FieldError>{err('word')}</FieldError>}
+            </Field>
+            <fieldset>
+              <legend className='mb-2 text-sm font-medium'>Animation</legend>
+              <div className='site grid grid-cols-2 gap-3 md:grid-cols-4'>
+                {MOTIONS.map(m => (
+                  <label
+                    key={m}
+                    className='has-checked:ring-foreground has-focus-visible:ring-ring ring-border cursor-pointer overflow-hidden rounded-xl ring-1 has-checked:ring-2 has-focus-visible:ring-3'
+                  >
+                    <input type='radio' name='motion' value={m} checked={motion === m} onChange={() => setMotion(m)} className='sr-only' />
+                    <span className='tile tile-loop block px-3 py-2'>
+                      <CourseWord word={word.trim() || title.split(' ')[0].slice(0, WORD_MAX) || 'Word'} motion={m} className='w-full' />
+                    </span>
+                    <span className='block px-3 py-2 text-sm'>{MOTION_LABEL[m]}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </CardContent>
         </Card>
 
@@ -156,7 +191,7 @@ export default function CourseForm({ course }: { course?: Course }) {
             </Field>
             <Field orientation='horizontal' className='gap-2'>
               <Checkbox id='featured' name='featured' defaultChecked={course?.featured} />
-              <FieldLabel htmlFor='featured'>Feature on the home page</FieldLabel>
+              <FieldLabel htmlFor='featured'>Show first on the home page</FieldLabel>
             </Field>
             <Field orientation='horizontal' className='gap-2'>
               <Checkbox id='published' name='published' defaultChecked={course?.published ?? true} />

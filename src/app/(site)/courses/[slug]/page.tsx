@@ -9,7 +9,7 @@ import CourseWord from '@/components/site/CourseWord'
 import { MENTORS } from '@/components/site/mentors'
 import { getCourse, getCourses } from '@/lib/store'
 import { enrol } from '@/lib/student-actions'
-import { courseLength } from '@/lib/types'
+import { courseLength, courseWord } from '@/lib/types'
 
 const LEVEL_TEXT = {
   Starter: 'No experience needed',
@@ -82,7 +82,7 @@ export default async function CoursePage({ params }: Props) {
           </div>
         </div>
         <div className='tile grid place-items-center p-6 max-lg:order-first sm:p-12'>
-          <CourseWord slug={course.slug} title={course.title} className='w-full max-w-[64rem]' />
+          <CourseWord {...courseWord(course)} className='w-full max-w-[64rem]' />
         </div>
       </header>
 
