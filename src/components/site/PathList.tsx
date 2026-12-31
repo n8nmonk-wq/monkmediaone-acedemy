@@ -19,8 +19,8 @@ export default function PathList({ courses }: { courses: Course[] }) {
     return { ...g, steps, total: steps.reduce((n, c) => n + c.weeks, 0) }
   })
 
-  // Three spare weeks leave room for the closing tile on the longest path.
-  const scale = Math.max(...paths.map(p => p.total), 1) + 3
+  // Five spare weeks leave room for the closing tile on the longest path.
+  const scale = Math.max(...paths.map(p => p.total), 1) + 5
 
   return (
     <div className='flex flex-col gap-20 lg:gap-28'>

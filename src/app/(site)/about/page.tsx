@@ -43,11 +43,11 @@ export default function AboutPage() {
 
       <section className='wrap'>
         <h2 className='t-title rise'>One studio, three doors.</h2>
-        <ul className='mt-10 grid gap-3 lg:mt-14 lg:grid-cols-3 lg:gap-4'>
+        <ul className='mt-10 grid gap-3 md:grid-cols-3 lg:mt-14 lg:gap-4'>
           {FAMILY.map((f, i) => (
             <li key={f.href} className='rise'>
-              <a href={f.href} target='_blank' rel='noopener' className='tile tile-loop group flex h-full flex-col rounded-2xl p-6' data-tone={f.tone} style={{ animationDelay: `${i * 0.8}s` }}>
-                <CourseWord word={f.word} motion={f.motion} className='w-full' />
+              <a href={f.href} target='_blank' rel='noopener' className='tile tile-loop group flex h-full flex-col justify-between rounded-2xl p-6 md:max-lg:p-5' data-tone={f.tone} style={{ animationDelay: `${i * 0.8}s` }}>
+                <CourseWord word={f.word} motion={f.motion} className='w-full max-md:max-h-56' />
                 <span className='mt-3 flex items-end justify-between gap-4'>
                   <span>
                     <h3 className='text-xl sm:text-2xl'>{f.name}</h3>

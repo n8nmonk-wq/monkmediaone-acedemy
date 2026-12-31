@@ -42,7 +42,7 @@ export default function SiteFooter() {
         <div className='g12 gap-y-12 pt-12 pb-16 lg:pt-16 lg:pb-24'>
           <div className='col-span-12 lg:col-span-6'>
             <h2 className='sr-only'>Contact</h2>
-            <p className='text-[clamp(1.375rem,6.6vw,1.75rem)] lg:text-[clamp(1.75rem,3.5vw,4rem)] leading-[1.15] font-semibold tracking-[-0.045em]'>
+            <p className='text-[clamp(1.375rem,6.6vw,1.75rem)] lg:text-[clamp(1.75rem,3.3vw,4rem)] leading-[1.15] font-semibold tracking-[-0.045em]'>
               <a href={CONTACT.phoneHref} className='draw-link'>
                 {CONTACT.phone}
               </a>
@@ -58,7 +58,7 @@ export default function SiteFooter() {
           </div>
           <nav aria-label='Academy' className='col-span-6 lg:col-span-2 lg:col-start-7'>
             <h2 className='sr-only'>Academy</h2>
-            <ul className='grid gap-2.5 text-lg font-medium'>
+            <ul className='grid gap-2.5 text-lg font-medium lg:max-xl:text-base'>
               {ACADEMY.map(([label, href]) => (
                 <li key={href}>
                   <Link href={href} className='roll-link'>
@@ -68,9 +68,9 @@ export default function SiteFooter() {
               ))}
             </ul>
           </nav>
-          <nav aria-label='Monk Media One' className='col-span-6 lg:col-span-2'>
+          <nav aria-label='Monk Media One' className='col-span-6 whitespace-nowrap lg:col-span-2'>
             <h2 className='sr-only'>Monk Media One</h2>
-            <ul className='grid gap-2.5 text-lg font-medium'>
+            <ul className='grid gap-2.5 text-lg font-medium lg:max-xl:text-base'>
               {STUDIO.map(([label, href]) => (
                 <li key={href}>
                   <a href={href} {...out} className='roll-link'>
@@ -83,7 +83,7 @@ export default function SiteFooter() {
           </nav>
           <nav aria-label='Social' className='col-span-12 lg:col-span-2'>
             <h2 className='sr-only'>Social</h2>
-            <ul className='grid gap-2.5 text-lg font-medium max-lg:grid-cols-2 max-lg:gap-x-3'>
+            <ul className='grid gap-2.5 text-lg font-medium lg:max-xl:text-base lg:pl-2 max-lg:grid-cols-2 max-lg:gap-x-3'>
               {SOCIALS.map(s => (
                 <li key={s.label}>
                   <a href={s.href} {...out} className='roll-link'>

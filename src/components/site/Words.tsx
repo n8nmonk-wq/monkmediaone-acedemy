@@ -44,7 +44,7 @@ export const Depth = ({ at: t, children }: Word) => (
 export const Grow = ({ at: t, children }: Word) => (
   <span className='hw hw-grow' style={at(t)}>
     {[...children].map((l, i) => (
-      <span key={i} style={{ '--i': i, fontSize: `${0.62 + (i * 0.45) / Math.max(children.length - 1, 1)}em` } as CSSProperties}>
+      <span key={i} style={{ '--i': i, '--t': i / Math.max(children.length - 1, 1) } as CSSProperties}>
         {l}
       </span>
     ))}

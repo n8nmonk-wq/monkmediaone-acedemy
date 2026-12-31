@@ -110,7 +110,7 @@ export function Closing() {
   return (
     <section className='wrap'>
       <div className='bg-ink relative overflow-hidden rounded-[1.75rem] text-white'>
-        <Mark className='see pointer-events-none absolute top-1/2 right-[-6%] h-[125%] -translate-y-1/2 max-lg:hidden' />
+        <Mark className='see pointer-events-none absolute top-1/2 right-[-6%] h-[125%] -translate-y-1/2 max-xl:right-[-4%] max-xl:h-[72%] max-lg:hidden' />
         <div className='relative px-6 py-14 sm:px-12 lg:px-16 lg:py-24'>
           <h2 className='t-title max-w-[10em]'>
             Tell us what you want to become.

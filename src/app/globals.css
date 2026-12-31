@@ -515,15 +515,18 @@ html:has(.site) { font-size: 16px; }
 
 /* Hero reveal: the curtain is cut and opens, lines rise, then each word acts at its --at time. */
 .site .hero-line {
-  font-size: min(17vw, 14svh);
+  font-size: 20.6cqw;
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.05em;
 }
-@media (min-width: 40rem) { .site .hero-line { font-size: min(13vw, 19svh); } }
+/* Sized by the space inside the page margins (cqw, which allows for a scrollbar), so the longest line always reaches the right edge */
+@media (min-width: 40rem) { .site .hero-line { font-size: 14.2cqw; } }
+@media (min-width: 64rem) { .site .hero-line { font-size: 9.15cqw; --small: 0.7em; --more: 0.82em; } }
+.hero-line .hl { display: inline-block; }
 .hl { display: block; white-space: nowrap; animation: hl-up 1s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both; }
 @keyframes hl-up { from { opacity: 0; transform: translateY(45%); } }
-.hero-foot { animation: hl-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.8s both; }
+.hero-foot { animation: hl-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.45s both; }
 
 .hw { --go: 1; position: relative; display: inline-block; animation: hw-act 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--at) both; }
 @keyframes hw-act { from { --go: 0; } }
@@ -533,7 +536,7 @@ html:has(.site) { font-size: 16px; }
 .hw-cut > i { position: absolute; top: 0; bottom: 0; left: 54%; width: 0.026em; background: var(--color-gold); transform: scaleY(var(--go)); transform-origin: top; }
 .hw-cut > i::before { content: ''; position: absolute; top: 0; left: 50%; width: 0.13em; height: 0.13em; background: inherit; clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); transform: translateX(-50%); }
 
-.hw-box { margin-inline: 0.09em 0.12em; }
+.hw-box { margin-inline: 0.07em 0.12em; }
 .hw-box > i { position: absolute; inset: 0.06em -0.07em -0.02em; border: 0.018em solid var(--color-brand); opacity: var(--go); transform: scale(calc(1.12 - var(--go) * 0.12)); }
 .hw-box b { position: absolute; width: 0.085em; height: 0.085em; margin: -0.0425em; background: #fff; border: 0.018em solid var(--color-brand); }
 
@@ -541,18 +544,19 @@ html:has(.site) { font-size: 16px; }
 .hw-depth > em { position: relative; font-style: normal; }
 .hw-depth > span { position: absolute; inset: 0; color: #fff; -webkit-text-stroke: 0.012em var(--color-ink); transform: translate(calc(var(--i) * var(--go) * 0.026em), calc(var(--i) * var(--go) * -0.026em)); }
 
-.hw-grow > span { display: inline-block; transform-origin: 50% 82%; transform: scale(calc(0.7 + clamp(0, var(--go) * 2 - var(--i) * 0.1, 1) * 0.3)); }
+/* Letters stretch upwards only, so the spaces between them never open up */
+.hw-grow > span { display: inline-block; font-size: calc(var(--small, 0.62em) + var(--t) * var(--more, 0.45em)); transform-origin: 50% 82%; transform: scaleY(calc(0.75 + clamp(0, var(--go) * 2 - var(--i) * 0.1, 1) * 0.25)); }
+.hw-grow > span:last-child { margin-left: -0.05em; }
 
-/* Coloured vectors beside the words */
-.ha { --go: 1; display: inline-block; width: 0.86em; height: 0.86em; margin-left: 0.1em; vertical-align: -0.11em; overflow: visible; animation: hw-act 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--at) + 0.15s) both, ha-pop 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) var(--at) both; }
-@keyframes ha-pop { from { opacity: 0; scale: 0.3; rotate: -20deg; } }
+/* Coloured vectors beside the words. They arrive with their line, then move: no blank space is held for them. */
+.ha { --go: 1; display: inline-block; width: 0.86em; height: 0.86em; margin-left: 0.1em; vertical-align: -0.11em; overflow: visible; animation: hw-act 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--at) + 0.1s) both; }
 .ha-clap { transform-origin: 17px 49px; transform: rotate(calc(var(--go) * -17deg)); }
 .ha-draw { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--go)); }
 .ha-pen { transform: translate(calc((1 - var(--go)) * 16px), calc((1 - var(--go)) * -16px)); }
 .ha-face { transform: translate(calc((1 - var(--go)) * var(--x) * 1px), calc((1 - var(--go)) * var(--y) * 1px)); }
 .ha-waves { transform-origin: 84px 63px; opacity: var(--go); transform: scale(calc(0.6 + var(--go) * 0.4)); }
 
-.curtain { position: absolute; inset: 0; z-index: 2; pointer-events: none; animation: curtain-off 0s 2.1s both; }
+.curtain { position: absolute; inset: 0 0 auto; height: max(100%, 100svh - 4.5rem); z-index: 2; pointer-events: none; animation: curtain-off 0s 2.1s both; }
 @keyframes curtain-off { to { visibility: hidden; } }
 .curtain > span { position: absolute; inset: 0; display: grid; place-items: center; background: var(--color-ink); color: #fff; clip-path: inset(0 50% 0 0); animation: part-left 0.95s cubic-bezier(0.76, 0, 0.24, 1) 1.05s both; }
 .curtain > span + span { clip-path: inset(0 0 0 50%); animation-name: part-right; }
@@ -610,8 +614,9 @@ html:has(.site) { font-size: 16px; }
 .faq::after { height: 3px; border-radius: 3px; background: var(--color-gold); transform: scaleX(0); transform-origin: left; transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
 .faq[data-open='true']::after { transform: scaleX(1); }
 .faq-q { transition: translate 0.45s var(--ease-quint); }
-.faq button:hover .faq-q, .faq[data-open='true'] .faq-q { translate: 0.5rem 0; }
-.faq-a { padding-left: 0.5rem; opacity: 0; translate: 0 1rem; transition: opacity 0.3s, translate 0.5s var(--ease-quint); }
+/* Nudges while pointed at; an open question goes back in line with the others */
+.faq[data-open='false'] button:hover .faq-q { translate: 0.5rem 0; }
+.faq-a { opacity: 0; translate: 0 1rem; transition: opacity 0.3s, translate 0.5s var(--ease-quint); }
 .faq[data-open='true'] .faq-a { opacity: 1; translate: 0 0; transition-delay: 0.12s; }
 .faq-sign { position: relative; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: var(--color-shade); transition: background-color 0.3s, rotate 0.5s var(--ease-quint); }
 .faq-sign::before, .faq-sign::after { content: ''; position: absolute; inset: 0; margin: auto; width: 0.95rem; height: 2px; border-radius: 2px; background: var(--color-ink); transition: rotate 0.5s var(--ease-quint); }

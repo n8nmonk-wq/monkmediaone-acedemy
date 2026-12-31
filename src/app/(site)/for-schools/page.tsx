@@ -55,9 +55,9 @@ export default function SchoolsPage() {
 
       <section className='wrap'>
         <h2 className='t-title rise'>What we bring to you.</h2>
-        <ul className='mt-10 grid gap-3 lg:mt-14 lg:grid-cols-3 lg:gap-4'>
+        <ul className='mt-10 grid gap-3 md:grid-cols-3 lg:mt-14 lg:gap-4'>
           {OFFERS.map((o, i) => (
-            <li key={o.title} className='rise bg-shade flex flex-col rounded-2xl p-6 sm:p-8'>
+            <li key={o.title} className='rise bg-shade flex flex-col rounded-2xl p-6 sm:p-8 md:max-lg:p-5'>
               <div className='loop-art' style={{ animationDelay: `${i * 0.6}s` }}>
                 <o.Art className='mx-auto my-6 w-[clamp(10rem,16vw,18rem)]' />
               </div>
