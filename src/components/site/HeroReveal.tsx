@@ -2,6 +2,8 @@ import type { CSSProperties } from 'react'
 
 import Link from 'next/link'
 
+import { CubeArt, DesignArt, MarketingArt, VideoArt } from '@/components/site/HeroArt'
+
 /*
  * First screen. A cut opens the page, then each word of the headline acts out its own skill and stays that way.
  * All of it is CSS (see "Hero reveal" in globals.css), so it needs no script and is skipped for reduced motion.
@@ -68,14 +70,18 @@ export default function HeroReveal() {
             <span className='hl' style={at(1.25)}>
               Learn <br className='sm:hidden' />
               <Video />
+              <VideoArt at={2.2} />
             </span>
             <span className='hl' style={at(1.37)}>
-              <Design /> <br className='sm:hidden' />
-              <ThreeD /> <span className='sm:hidden'>and</span>
+              <Design />
+              <DesignArt at={2.5} /> <br className='sm:hidden' />
+              <ThreeD />
+              <CubeArt at={2.8} /> <span className='sm:hidden'>and</span>
             </span>
             <span className='hl' style={at(1.49)}>
               <span className='max-sm:hidden'>and </span>
               <Marketing />
+              <MarketingArt at={3.1} />
             </span>
           </span>
         </h1>
