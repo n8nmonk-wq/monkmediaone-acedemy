@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRightIcon } from 'lucide-react'
 
 import ContactBand from '@/components/site/ContactBand'
+import FirstNotes from '@/components/site/FirstNotes'
 import { GOALS } from '@/components/site/goals'
 import Opening from '@/components/site/Opening'
 import SectionHead from '@/components/site/SectionHead'
@@ -19,7 +20,9 @@ export default async function HomePage() {
 
   return (
     <div className='flex flex-col gap-20 sm:gap-28 lg:gap-36'>
-      <Opening courses={courses.map(c => ({ slug: c.slug, title: c.title }))} />
+      <Opening />
+
+      <FirstNotes courses={courses} />
 
       <section className='wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16'>
         <Image

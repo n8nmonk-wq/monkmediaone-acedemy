@@ -1,95 +1,79 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import Link from 'next/link'
 
-import { MAKES } from '@/components/site/makes'
-import Studio from '@/components/site/Studio'
+import Poster from '@/components/site/Poster'
 
-const TURN = 5600
+// How long each step stays: first try, then mark and fix four times. The last one stays for good.
+const HOLD = [1900, 1500, 1000, 1500, 1200, 1500, 1100, 1400]
+const LAST = HOLD.length
 
-/** The first screen: what you learn to make here. It moves through the courses until the visitor picks one. */
-export default function Opening({ courses }: { courses: { slug: string; title: string }[] }) {
-  const shown = Object.keys(MAKES).flatMap(slug => courses.filter(c => c.slug === slug))
-  const [i, setI] = useState(0)
-  const [picked, setPicked] = useState(false)
-  const [held, setHeld] = useState(false)
-  const slot = useRef<HTMLSpanElement>(null)
-  const course = shown[i]
-  const make = MAKES[course.slug]
+/** The first screen is the Academy at work: a first try, a mentor's marks, the finished poster. */
+export default function Opening() {
+  const [step, setStep] = useState(0)
+  const [playing, setPlaying] = useState(true)
 
   useEffect(() => {
-    if (picked || held || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = setTimeout(() => setI(n => (n + 1) % shown.length), TURN)
+    if (!playing || step === LAST) return
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const t = setTimeout(() => setStep(still ? LAST : step + 1), still ? 0 : HOLD[step])
 
     return () => clearTimeout(t)
-  }, [i, picked, held, shown.length])
+  }, [step, playing])
 
-  // The word's space eases to its new width, so the sentence glides instead of jumping.
-  useEffect(() => {
-    const el = slot.current!
-    const fit = () => (el.style.width = `${(el.firstElementChild as HTMLElement).offsetWidth}px`)
-
-    fit()
-    document.fonts.ready.then(fit)
-    addEventListener('resize', fit)
-
-    return () => removeEventListener('resize', fit)
-  }, [i])
+  const done = step === LAST
 
   return (
-    <section className='opening'>
-      <div className='wrap text-center'>
+    <section className='wrap opening'>
+      <div>
         <h1>
-          <span className='sr-only'>Learn to make videos, logos, ads, 3D models and more</span>
-          <span aria-hidden='true'>
-            Learn to make{' '}
-            <span ref={slot} className='opening-word'>
-              <span key={course.slug}>
-                {[...`${make.word}.`].map((l, n) => (
-                  <span key={n} style={{ animationDelay: `${n * 35}ms` }}>
-                    {l === ' ' ? '\u00a0' : l}
-                  </span>
-                ))}
-              </span>
-            </span>
-          </span>
+          <span data-on={done || step === 0}>You make it.</span>
+          <span data-on={done || step % 2 === 1}>We mark it.</span>
+          <span data-on={done || (step > 0 && step % 2 === 0)}>You get better.</span>
         </h1>
-        <p className='opening-says' key={course.slug}>
-          {make.says}
+        <p className='mt-6 max-w-md text-lg leading-relaxed sm:text-xl'>
+          Video, design, 3D, marketing and AI courses, taught in a working studio in Ahmedabad.
         </p>
-        <Link
-          href={`/courses/${course.slug}`}
-          className='btn btn-ink btn-lg'
-          aria-label={`See the ${course.title} course`}
-          onPointerEnter={() => setHeld(true)}
-          onPointerLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
-          onBlur={() => setHeld(false)}
-        >
-          See this course
+        <Link href='/courses' className='btn btn-ink btn-lg mt-8'>
+          Explore courses
         </Link>
       </div>
-      <div className='opening-scene'>
-        <Studio slug={course.slug} />
-      </div>
-      <ul className='wrap opening-list' aria-label='Courses'>
-        {shown.map((c, n) => (
-          <li key={c.slug}>
+      <div>
+        <Poster step={step} />
+        <div className='mt-4 flex gap-6'>
+          {(
+            [
+              ['First try', 0],
+              ['After four notes', LAST]
+            ] as const
+          ).map(([label, to]) => (
             <button
+              key={label}
               type='button'
-              aria-pressed={n === i}
+              aria-pressed={step === to}
+              className='text-ink-soft hover:text-ink aria-pressed:border-ink aria-pressed:text-ink border-b-2 border-transparent pb-1 font-medium transition-colors'
               onClick={() => {
-                setI(n)
-                setPicked(true)
+                setPlaying(false)
+                setStep(to)
               }}
             >
-              {c.title}
+              {label}
             </button>
-          </li>
-        ))}
-      </ul>
+          ))}
+          <button
+            type='button'
+            className='text-ink-soft hover:text-ink ml-auto pb-1 font-medium transition-colors'
+            onClick={() => {
+              setStep(0)
+              setPlaying(true)
+            }}
+          >
+            Play again
+          </button>
+        </div>
+      </div>
     </section>
   )
 }
