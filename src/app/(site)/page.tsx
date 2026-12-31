@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { ArrowRightIcon } from 'lucide-react'
 
 import ContactBand from '@/components/site/ContactBand'
-import CourseList from '@/components/site/CourseList'
 import { GOALS } from '@/components/site/goals'
+import Opening from '@/components/site/Opening'
 import SectionHead from '@/components/site/SectionHead'
 import { getCourses } from '@/lib/store'
 
@@ -19,33 +19,26 @@ export default async function HomePage() {
 
   return (
     <div className='flex flex-col gap-20 sm:gap-28 lg:gap-36'>
-      <section className='grid items-stretch lg:grid-cols-[1fr_1.2fr]'>
-        <div className='flex flex-col justify-center px-[var(--gutter)] py-10 sm:py-14'>
-          <h1 className='text-[clamp(2.7rem,5.4vw,7rem)] !leading-[1]'>
-            Learn it in class. <span className='accent'>Make it in the studio.</span>
-          </h1>
-          <p className='mt-7 max-w-xl text-lg leading-relaxed sm:text-xl'>
-            Video, design, 3D, marketing and AI courses, in person in Ahmedabad.
-          </p>
-          <Link href='/courses' className='btn btn-ink btn-lg mt-9 sm:w-fit'>
-            Explore courses
-          </Link>
-        </div>
+      <Opening courses={courses.map(c => ({ slug: c.slug, title: c.title }))} />
+
+      <section className='wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16'>
         <Image
           src='/img/student.webp'
           alt='A student studying at a desk, seen on the screen of a film camera'
           width={1330}
           height={1000}
-          priority
-          sizes='(min-width: 1024px) 55vw, 100vw'
-          className='aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-[min(86vh,60rem)]'
+          sizes='(min-width: 1024px) 46vw, 92vw'
+          className='aspect-[4/3] w-full rounded-2xl object-cover'
         />
-      </section>
-
-      <section className='wrap'>
-        <SectionHead title='What do you want to learn?' />
-        <div className='mt-8'>
-          <CourseList courses={courses} />
+        <div>
+          <SectionHead title='You learn it in a real studio' />
+          <ul className='mt-8 text-lg sm:text-xl'>
+            {['In person, at our studio in Ahmedabad.', 'Taught by the people who do this work every day.', 'You leave with finished work of your own.'].map(t => (
+              <li key={t} className='border-line border-t py-5'>
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -66,25 +59,6 @@ export default async function HomePage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className='wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16'>
-        <Image
-          src='/img/founders-flea.webp'
-          alt="Entrance of the GGIS Founders' Flea in Ahmedabad"
-          width={900}
-          height={440}
-          sizes='(min-width: 1024px) 48vw, 92vw'
-          className='h-auto w-full rounded-2xl'
-        />
-        <figure>
-          <blockquote className='text-[clamp(1.8rem,3.6vw,3.75rem)] leading-[1.12] font-light tracking-[-0.04em]'>
-            &ldquo;&hellip;the same human touch with some icing of originality.&rdquo;
-          </blockquote>
-          <figcaption className='text-ink-soft mt-6 leading-relaxed'>
-            Our first intern, at the Founders&apos; Flea
-          </figcaption>
-        </figure>
       </section>
 
       <ContactBand />
