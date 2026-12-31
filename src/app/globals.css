@@ -522,7 +522,11 @@ html:has(.site) { font-size: 16px; }
 }
 /* Sized by the space inside the page margins (cqw, which allows for a scrollbar), so the longest line always reaches the right edge */
 @media (min-width: 40rem) { .site .hero-line { font-size: 14.2cqw; } }
-@media (min-width: 64rem) { .site .hero-line { font-size: 9.15cqw; --small: 0.7em; --more: 0.82em; } }
+/* Desktop: as wide as the page, unless that would push the buttons off the first screen */
+@media (min-width: 64rem) { .site .hero-line { font-size: clamp(10cqw, (100svh - 11rem) / 3.07, 14.2cqw); line-height: 1; } }
+/* Shallower stack in the headline, so it stays clear of the comma above */
+.hero-line .hw-depth > span { transform: translate(calc(var(--i) * var(--go) * 0.026em), calc(var(--i) * var(--go) * -0.012em)); }
+.hero-line .hw-cut > span + span { transform: translateY(calc(var(--go) * 0.045em)); }
 .hero-line .hl { display: inline-block; }
 .hl { display: block; white-space: nowrap; animation: hl-up 1s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both; }
 @keyframes hl-up { from { opacity: 0; transform: translateY(45%); } }
@@ -544,8 +548,8 @@ html:has(.site) { font-size: 16px; }
 .hw-depth > em { position: relative; font-style: normal; }
 .hw-depth > span { position: absolute; inset: 0; color: #fff; -webkit-text-stroke: 0.012em var(--color-ink); transform: translate(calc(var(--i) * var(--go) * 0.026em), calc(var(--i) * var(--go) * -0.026em)); }
 
-/* Letters stretch upwards only, so the spaces between them never open up */
-.hw-grow > span { display: inline-block; font-size: calc(var(--small, 0.62em) + var(--t) * var(--more, 0.45em)); transform-origin: 50% 82%; transform: scaleY(calc(0.75 + clamp(0, var(--go) * 2 - var(--i) * 0.1, 1) * 0.25)); }
+/* Letters settle one after another. They never change shape or spacing. */
+.hw-grow > span { display: inline-block; font-size: calc(0.62em + var(--t) * 0.45em); transform: translateY(calc((1 - clamp(0, var(--go) * 2 - var(--i) * 0.1, 1)) * -0.1em)); }
 .hw-grow > span:last-child { margin-left: -0.05em; }
 
 /* Coloured vectors beside the words. They arrive with their line, then move: no blank space is held for them. */
