@@ -150,7 +150,7 @@ const Grow: Draw = ({ word }) => {
 }
 
 const Type: Draw = ({ word }) => {
-  const size = fit(word, 268, 134)
+  const size = fit(word, 256, 134)
 
   return (
     <>
@@ -158,7 +158,7 @@ const Type: Draw = ({ word }) => {
       <text x='54' y={base(150, size)} fontSize={size} style={T}>
         {word}
       </text>
-      <rect x={Math.min(344, 64 + width(word) * size)} y='92' width='7' height='116' rx='2' className='fill-gold tile-blink' />
+      <rect x={Math.min(348, 74 + width(word) * size)} y='92' width='7' height='116' rx='2' className='fill-gold tile-blink' />
     </>
   )
 }

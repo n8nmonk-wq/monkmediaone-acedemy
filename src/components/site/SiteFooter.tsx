@@ -1,99 +1,112 @@
+import type { CSSProperties } from 'react'
+
 import Link from 'next/link'
 
 import { ArrowUpRightIcon } from 'lucide-react'
 
-import Brand from '@/components/site/Brand'
 import { CONTACT, SOCIALS } from '@/components/site/data'
+import Mark from '@/components/site/Mark'
+import OpenNow from '@/components/site/OpenNow'
 
-const head = 'label text-ink-faint mb-5'
-const link = 'text-ink-soft hover:text-ink text-sm transition-colors duration-200'
+const ACADEMY = [
+  ['Courses', '/courses'],
+  ['Career paths', '/paths'],
+  ['For schools', '/for-schools'],
+  ['About us', '/about'],
+  ['Blog', '/blog'],
+  ['Register', '/register'],
+  ['Log in', '/login']
+]
+
+const STUDIO = [
+  ['Agency website', 'https://www.monkmediaone.com'],
+  ['Our work', 'https://www.monkmediaone.in'],
+  ['Tech services', 'https://www.monkmediaone.tech'],
+  ['Careers', 'https://www.monkmediaone.com/careers']
+]
+
+const out = { target: '_blank', rel: 'noopener' }
+
+/** Label that rolls over to a second copy of itself when pointed at. */
+const Roll = ({ children }: { children: string }) => (
+  <span className='roll' data-text={children}>
+    <span>{children}</span>
+  </span>
+)
 
 export default function SiteFooter() {
   return (
-    <footer className='border-line mt-24 border-t sm:mt-28'>
-      <div className='grid wrap gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr_1.3fr] md:gap-0'>
-        <div className='md:pr-10'>
-          <Brand />
-          <p className='text-ink-soft mt-5 max-w-xs text-sm leading-relaxed'>
-            The learning side of Monk Media One, a creative and technology studio in Ahmedabad since 2017.
-          </p>
-          <div className='mt-6 flex flex-wrap gap-2'>
-            {SOCIALS.map(s => (
-              <a key={s.label} href={s.href} target='_blank' rel='noopener' className='chip bg-shade text-ink-soft hover:text-ink transition-colors duration-200'>
-                {s.label}
+    <footer className='mt-24 overflow-clip sm:mt-32'>
+      <div className='wrap'>
+        <div className='line-in' />
+        <div className='g12 gap-y-12 pt-12 pb-16 lg:pt-16 lg:pb-24'>
+          <div className='col-span-12 lg:col-span-6'>
+            <h2 className='sr-only'>Contact</h2>
+            <p className='text-[clamp(1.375rem,6.6vw,1.75rem)] lg:text-[clamp(1.75rem,3.5vw,4rem)] leading-[1.15] font-semibold tracking-[-0.045em]'>
+              <a href={CONTACT.phoneHref} className='draw-link'>
+                {CONTACT.phone}
               </a>
-            ))}
+              <br />
+              <a href={`mailto:${CONTACT.email}`} className='draw-link'>
+                {CONTACT.email}
+              </a>
+            </p>
+            <OpenNow className='mt-8 text-base' />
+            <a href={CONTACT.maps} {...out} className='text-ink-soft hover:text-ink mt-3 block max-w-sm text-base transition-colors duration-200'>
+              {CONTACT.address}
+            </a>
           </div>
-        </div>
-        <div className='grid grid-cols-2 gap-10 md:contents'>
-          <div className='md:border-line md:border-l md:px-10'>
-            <h2 className={head}>Academy</h2>
-            <ul className='space-y-3'>
-              {[
-                { label: 'Courses', href: '/courses' },
-                { label: 'Learning paths', href: '/paths' },
-                { label: 'For schools', href: '/for-schools' },
-                { label: 'About us', href: '/about' },
-                { label: 'Blog', href: '/blog' },
-                { label: 'Register', href: '/register' },
-                { label: 'Log in', href: '/login' }
-              ].map(n => (
-                <li key={n.href}>
-                  <Link href={n.href} className={link}>
-                    {n.label}
+          <nav aria-label='Academy' className='col-span-6 lg:col-span-2 lg:col-start-7'>
+            <h2 className='sr-only'>Academy</h2>
+            <ul className='grid gap-2.5 text-lg font-medium'>
+              {ACADEMY.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href} className='roll-link'>
+                    <Roll>{label}</Roll>
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-          <div className='md:border-line md:border-l md:px-10'>
-            <h2 className={head}>Monk Media One</h2>
-            <ul className='space-y-3'>
-              {[
-                ['Agency website', 'https://www.monkmediaone.com'],
-                ['Our work', 'https://www.monkmediaone.in'],
-                ['Tech services', 'https://www.monkmediaone.tech'],
-                ['Careers', 'https://www.monkmediaone.com/careers']
-              ].map(([label, href]) => (
+          </nav>
+          <nav aria-label='Monk Media One' className='col-span-6 lg:col-span-2'>
+            <h2 className='sr-only'>Monk Media One</h2>
+            <ul className='grid gap-2.5 text-lg font-medium'>
+              {STUDIO.map(([label, href]) => (
                 <li key={href}>
-                  <a href={href} target='_blank' rel='noopener' className={`${link} inline-flex items-center gap-1`}>
-                    {label}
-                    <ArrowUpRightIcon className='size-3.5' />
+                  <a href={href} {...out} className='roll-link'>
+                    <Roll>{label}</Roll>
+                    <ArrowUpRightIcon className='size-4' aria-hidden='true' />
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
+          <nav aria-label='Social' className='col-span-12 lg:col-span-2'>
+            <h2 className='sr-only'>Social</h2>
+            <ul className='grid gap-2.5 text-lg font-medium max-lg:grid-cols-2 max-lg:gap-x-3'>
+              {SOCIALS.map(s => (
+                <li key={s.label}>
+                  <a href={s.href} {...out} className='roll-link'>
+                    <Roll>{s.label}</Roll>
+                    <ArrowUpRightIcon className='size-4' aria-hidden='true' />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <div className='md:border-line md:border-l md:pl-10'>
-          <h2 className={head}>Visit the studio</h2>
-          <ul className='space-y-3'>
-            <li>
-              <a href={CONTACT.maps} target='_blank' rel='noopener' className={link}>
-                {CONTACT.address}
-              </a>
-            </li>
-            <li className='text-ink-soft text-sm'>{CONTACT.hours}</li>
-            <li>
-              <a href={CONTACT.phoneHref} className={link}>
-                {CONTACT.phone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${CONTACT.email}`} className={link}>
-                {CONTACT.email}
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className='border-line border-t'>
-        <div className='wrap'>
-          <div className='text-ink-faint flex flex-wrap justify-between gap-2 py-6 pr-20 text-xs'>
-            <span>© {new Date().getFullYear()} Monk Media One. All rights reserved.</span>
-            <span>academy.monkmediaone.tech</span>
-          </div>
-        </div>
+
+        <Link href='/' aria-label='Monk Academy home' className='sign'>
+          <Mark className='see' />
+          <span aria-hidden='true'>
+            {[...'Monk Academy'].map((l, i) => (
+              <span key={i} style={{ '--i': i } as CSSProperties}>
+                {l === ' ' ? '\u00a0' : l}
+              </span>
+            ))}
+          </span>
+        </Link>
+        <p className='text-ink-soft pt-10 pb-9 pr-20 text-sm'>© {new Date().getFullYear()} Monk Media One. All rights reserved.</p>
       </div>
     </footer>
   )

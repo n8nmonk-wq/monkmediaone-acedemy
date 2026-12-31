@@ -61,7 +61,7 @@ export default async function CoursePage({ params }: Props) {
             <ArrowLeftIcon className='size-4' /> All courses
           </Link>
           <div className='my-auto pt-10'>
-            <h1 className='text-[clamp(2.7rem,5.4vw,7rem)] !leading-[1]'>{course.title}</h1>
+            <h1 className='pop-in text-[clamp(2.7rem,5.4vw,7rem)] !leading-[1.02] !font-semibold !tracking-[-0.05em]'>{course.title}</h1>
             <p className='mt-6 max-w-xl text-lg leading-relaxed sm:text-xl'>{course.summary}</p>
             <div className='mt-9 flex flex-col gap-3 sm:flex-row'>
               <Link href={`/enquire?course=${course.slug}`} className='btn btn-ink btn-lg'>
@@ -87,14 +87,14 @@ export default async function CoursePage({ params }: Props) {
       </header>
 
       <section className='wrap grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16'>
-        <h2 className='text-[clamp(1.6rem,3vw,2.25rem)]'>You will make</h2>
-        <ul className='border-ink border-t'>
+        <h2 className='t-title rise lg:sticky lg:top-28 lg:self-start'>You will make</h2>
+        <ul>
           {course.outcomes.map(o => (
             <li
               key={o}
-              className='border-line border-b py-5 text-[clamp(1.5rem,3.4vw,3.25rem)] leading-tight font-light tracking-[-0.04em] sm:py-6'
+              className='make py-5 text-[clamp(1.5rem,3.4vw,3.25rem)] leading-tight font-semibold tracking-[-0.045em] sm:py-7'
             >
-              {o}
+              <span>{o}</span>
             </li>
           ))}
         </ul>
@@ -102,7 +102,7 @@ export default async function CoursePage({ params }: Props) {
 
       {more.length > 0 && (
         <section className='wrap'>
-          <h2 className='text-[clamp(1.6rem,3vw,2.25rem)]'>Other courses</h2>
+          <h2 className='t-title rise'>Other courses</h2>
           <div className='mt-8'>
             <CourseList courses={more} />
           </div>

@@ -18,6 +18,7 @@ import {
 import CourseWord from '@/components/site/CourseWord'
 import { CONTACT } from '@/components/site/data'
 import Faq from '@/components/site/Faq'
+import Mark from '@/components/site/Mark'
 import { MENTORS } from '@/components/site/mentors'
 import type { Motion } from '@/lib/types'
 
@@ -98,11 +99,8 @@ export function Work() {
 export function Questions() {
   return (
     <section className='border-line border-t'>
-      <div className='wrap band g12 gap-y-10'>
-        <h2 className='t-title rise col-span-12 lg:col-span-5'>Before you join.</h2>
-        <div className='col-span-12 lg:col-span-7'>
-          <Faq />
-        </div>
+      <div className='wrap band'>
+        <Faq title='Before you join.' />
       </div>
     </section>
   )
@@ -112,14 +110,7 @@ export function Closing() {
   return (
     <section className='wrap'>
       <div className='bg-ink relative overflow-hidden rounded-[1.75rem] text-white'>
-        <svg viewBox='110 790 555 420' aria-hidden='true' className='pointer-events-none absolute top-1/2 right-[-6%] h-[125%] -translate-y-1/2 max-lg:hidden'>
-          <path fill='#ffbd3f' d='M257.5 803 323 905 241 1141 122 1198Z' />
-          <path fill='#f0af37' d='M291 855 323 905 241 1141 183 1169Z' />
-          <path fill='#4468f7' d='M387.5 803 276 1125 353 1087 387.5 1198 422 1087 499 1125Z' />
-          <path fill='#395aea' d='M387.5 803 499 1125 422 1087 387.5 1198Z' />
-          <path fill='#ff5750' d='M517.5 803 452 905 534 1141 653 1198Z' />
-          <path fill='#ee5148' d='M484 855 452 905 534 1141 592 1169Z' />
-        </svg>
+        <Mark className='see pointer-events-none absolute top-1/2 right-[-6%] h-[125%] -translate-y-1/2 max-lg:hidden' />
         <div className='relative px-6 py-14 sm:px-12 lg:px-16 lg:py-24'>
           <h2 className='t-title max-w-[10em]'>
             Tell us what you want to become.

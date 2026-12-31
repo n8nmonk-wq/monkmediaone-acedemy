@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import PostCard from '@/components/site/PostCard'
-import SectionHead from '@/components/site/SectionHead'
+import { PageTitle, Typed } from '@/components/site/Words'
 import { getPosts } from '@/lib/store'
 
 export const metadata: Metadata = {
@@ -14,21 +14,15 @@ export default async function BlogPage() {
 
   return (
     <div className='wrap pt-10 sm:pt-16'>
-      <SectionHead
-        as='h1'
-        title={
-          <>
-            Notes from <span className='accent'>the studio floor</span>
-          </>
-        }
-        lead='Practical guides on editing, 3D, design, AI tools and creative careers, written by the people who teach here.'
-      />
+      <PageTitle text='Notes from the studio floor.' className='max-w-[9em]'>
+        <Typed at={0.4}>Notes from the studio floor.</Typed>
+      </PageTitle>
       {posts.length === 0 ? (
         <p className='text-ink-soft mt-14'>The first posts are on their way.</p>
       ) : (
-        <div className='mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6'>
-          {posts.map(p => (
-            <div key={p.id} className='flex'>
+        <div className='mt-14 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-x-6'>
+          {posts.map((p, i) => (
+            <div key={p.id} className='pop-in flex' style={{ animationDelay: `${0.3 + i * 0.12}s` }}>
               <PostCard post={p} />
             </div>
           ))}

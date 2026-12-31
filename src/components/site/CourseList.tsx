@@ -10,7 +10,7 @@ export default function CourseList({ courses }: { courses: Course[] }) {
   return (
     <ul className='grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4'>
       {courses.map((c, i) => (
-        <li key={c.slug}>
+        <li key={c.slug} className='pop-in' style={{ animationDelay: `${i * 0.05}s` }}>
           <Link
             href={`/courses/${c.slug}`}
             className='tile flex h-full flex-col rounded-2xl px-5 pt-4 pb-5'

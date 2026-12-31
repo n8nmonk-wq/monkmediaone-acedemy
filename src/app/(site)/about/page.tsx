@@ -1,9 +1,15 @@
 import type { Metadata } from 'next'
 
+import { ArrowUpRightIcon } from 'lucide-react'
+
+import CourseWord from '@/components/site/CourseWord'
 import { CONTACT } from '@/components/site/data'
-import SectionHead from '@/components/site/SectionHead'
+import { PinArt } from '@/components/site/HeroArt'
+import OpenNow from '@/components/site/OpenNow'
 import StudioProof from '@/components/site/StudioProof'
 import TeamRow from '@/components/site/TeamRow'
+import { Grow, PageTitle } from '@/components/site/Words'
+import type { Motion } from '@/lib/types'
 
 export const metadata: Metadata = {
   title: 'About us',
@@ -11,69 +17,61 @@ export const metadata: Metadata = {
     'Monk Academy is the learning side of Monk Media One, a creative and technology studio in Ahmedabad making films, ads, brands and software since 2017.'
 }
 
-const FAMILY = [
-  ['Monk Media One', 'The agency: video, marketing, design and brand strategy.', 'https://www.monkmediaone.com'],
-  ['Our work', 'The portfolio: films, campaigns and brands we have made for clients.', 'https://www.monkmediaone.in'],
-  ['Monk Media One Tech', 'AI automation, websites and software for businesses.', 'https://www.monkmediaone.tech']
+const FAMILY: { name: string; what: string; href: string; word: string; motion: Motion; tone: string }[] = [
+  { name: 'Monk Media One', what: 'The agency', href: 'https://www.monkmediaone.com', word: 'Brand', motion: 'stretch', tone: 'gold' },
+  { name: 'Our work', what: 'Films, campaigns and brands', href: 'https://www.monkmediaone.in', word: 'Play', motion: 'story', tone: 'ink' },
+  { name: 'Monk Media One Tech', what: 'AI, websites and software', href: 'https://www.monkmediaone.tech', word: 'Code', motion: 'type', tone: 'blue' }
 ]
 
 export default function AboutPage() {
   return (
     <div className='flex flex-col gap-24 sm:gap-32 lg:gap-40'>
       <section className='wrap pt-8 sm:pt-14'>
-        <div className='grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16'>
-          <h1 className='text-[clamp(2.6rem,6.4vw,6.5rem)] !leading-[0.98]'>
-            A working studio <span className='accent'>that also teaches</span>
-          </h1>
-          <p className='text-ink-soft max-w-xl text-base leading-relaxed sm:text-lg'>
-            Monk Media One has made films, ads, brands and software for clients since 2017. The Academy opens the same studio in Ahmedabad to
-            students, career starters and professionals.
-          </p>
-        </div>
+        <PageTitle text='A working studio that also teaches.' className='max-w-[9em]'>
+          A working studio that also <Grow at={0.7}>teaches.</Grow>
+        </PageTitle>
         <h2 className='sr-only'>The team</h2>
         <div className='mt-12 sm:mt-16'>
           <TeamRow />
         </div>
       </section>
 
-      <section className='wrap'>
-        <SectionHead title='Who we work for' />
-        <div className='mt-8'>
-          <StudioProof />
-        </div>
+      <section className='wrap overflow-x-clip'>
+        <h2 className='sr-only'>The studio in numbers</h2>
+        <StudioProof />
       </section>
 
-      <section className='wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16'>
-        <SectionHead title='The rest of Monk Media One' />
-        <ul className='border-line border-t'>
-          {FAMILY.map(([name, what, href]) => (
-            <li key={name} className='border-line grid gap-x-8 gap-y-1.5 border-b py-5 md:grid-cols-[14rem_1fr_auto]'>
-              <h3 className='text-base'>{name}</h3>
-              <p className='text-ink-soft text-sm leading-relaxed'>{what}</p>
-              <a href={href} target='_blank' rel='noopener' className='link justify-self-start text-sm'>
-                {href.replace('https://www.', '')}
+      <section className='wrap'>
+        <h2 className='t-title rise'>One studio, three doors.</h2>
+        <ul className='mt-10 grid gap-3 lg:mt-14 lg:grid-cols-3 lg:gap-4'>
+          {FAMILY.map((f, i) => (
+            <li key={f.href} className='rise'>
+              <a href={f.href} target='_blank' rel='noopener' className='tile tile-loop group flex h-full flex-col rounded-2xl p-6' data-tone={f.tone} style={{ animationDelay: `${i * 0.8}s` }}>
+                <CourseWord word={f.word} motion={f.motion} className='w-full' />
+                <span className='mt-3 flex items-end justify-between gap-4'>
+                  <span>
+                    <h3 className='text-xl sm:text-2xl'>{f.name}</h3>
+                    <span className='mt-1 block text-base sm:text-lg'>{f.what}</span>
+                  </span>
+                  <ArrowUpRightIcon className='size-7 shrink-0 transition-transform duration-500 ease-(--spring) group-hover:translate-x-1 group-hover:-translate-y-1' aria-hidden='true' />
+                </span>
               </a>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className='wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16'>
-        <SectionHead title='Come and see it' />
-        <div>
-          <p className='max-w-3xl text-[clamp(1.5rem,2.9vw,2.75rem)] leading-[1.2] font-light tracking-[-0.035em]'>{CONTACT.address}</p>
-          <p className='text-ink-soft mt-5'>{CONTACT.hours}</p>
-          <p className='mt-6 flex flex-wrap gap-x-8 gap-y-3'>
-            <a href={CONTACT.maps} target='_blank' rel='noopener' className='link'>
-              Open in Maps
-            </a>
-            <a href={CONTACT.phoneHref} className='link'>
-              {CONTACT.phone}
-            </a>
-            <a href={`mailto:${CONTACT.email}`} className='link'>
-              {CONTACT.email}
-            </a>
-          </p>
+      <section className='wrap g12 items-center gap-y-10'>
+        <div className='see col-span-12 lg:col-span-5'>
+          <PinArt className='w-[clamp(12rem,30vw,32rem)]' />
+        </div>
+        <div className='rise col-span-12 lg:col-span-7'>
+          <h2 className='t-title'>Come and see it.</h2>
+          <p className='mt-6 max-w-2xl text-[clamp(1.25rem,2vw,2rem)] leading-snug tracking-[-0.02em]'>{CONTACT.address}</p>
+          <OpenNow className='mt-5 text-lg' />
+          <a href={CONTACT.maps} target='_blank' rel='noopener' className='btn btn-ink btn-lg mt-8'>
+            Open in Maps
+          </a>
         </div>
       </section>
     </div>

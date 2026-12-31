@@ -35,7 +35,7 @@ export default function Catalog({ courses }: { courses: Course[] }) {
   return (
     <div>
       <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-3'>
-        <h1 className='text-[clamp(2.2rem,4vw,3.25rem)] lg:mr-auto'>Courses</h1>
+        <h1 className='pop-in text-[clamp(2.4rem,4.4vw,4.25rem)] !font-semibold !tracking-[-0.05em] lg:mr-auto'>Courses</h1>
         <div className='no-scrollbar bleed flex gap-2 overflow-x-auto sm:mx-0 sm:flex-wrap sm:px-0' role='group' aria-label='Filter by field'>
           {['All', ...CATEGORIES].map(c => {
             const on = category === c
@@ -68,7 +68,9 @@ export default function Catalog({ courses }: { courses: Course[] }) {
       </p>
 
       {shown.length > 0 ? (
-        <div className='mt-8'><CourseList courses={shown} /></div>
+        <div key={category} className='mt-8'>
+          <CourseList courses={shown} />
+        </div>
       ) : (
         <div className='bg-shade mt-6 rounded-2xl p-10'>
           <p className='font-medium'>No course matches that.</p>

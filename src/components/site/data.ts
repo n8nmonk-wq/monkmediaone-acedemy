@@ -35,26 +35,32 @@ export const CATEGORY_STYLE: Record<string, { dot: string; chip: string }> = {
 
 export const FAQS = [
   {
+    art: 'people',
     q: 'Who are the courses for?',
     a: 'Anyone who wants to make things people watch: school and college students, people starting a creative career, and professionals adding video, 3D or AI to their skills. Levels go by skill, not age.'
   },
   {
+    art: 'laptop',
     q: 'Do I need experience or my own equipment?',
     a: 'No experience is needed for Starter courses. Studio sessions use our workstations; phone-based workshops work with any recent smartphone. Each course page lists exactly what you need.'
   },
   {
+    art: 'pin',
     q: 'Where do classes happen?',
     a: 'At the Monk Media One studio on Shyamal Cross Road, Ahmedabad. Workshops for schools and colleges can run on campus.'
   },
   {
+    art: 'sign',
     q: 'What about learners under 18?',
     a: 'We take written consent from a parent or guardian before anyone under 18 joins. For school-approved internships we also coordinate with the school and share hour logs and a named mentor.'
   },
   {
+    art: 'tag',
     q: 'What does it cost?',
     a: 'Fees depend on the format and length. Send an enquiry and we will share the current batch dates and fees, usually within one working day.'
   },
   {
+    art: 'award',
     q: 'Do I get a certificate?',
     a: 'Yes, a mentor-signed certificate with a record of what you finished. More useful: the work itself, which you keep for your portfolio.'
   }

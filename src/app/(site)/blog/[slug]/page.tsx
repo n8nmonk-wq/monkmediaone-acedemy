@@ -32,6 +32,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article className='wrap pt-10 sm:pt-16'>
+      <div className='read-bar' aria-hidden='true' />
       <div className='mx-auto max-w-3xl'>
         <Link href='/blog' className='text-ink-soft hover:text-ink inline-flex items-center gap-2 text-sm transition-colors'>
           <ArrowLeftIcon className='size-4' /> All posts
@@ -39,22 +40,22 @@ export default async function PostPage({ params }: Props) {
         <p className='text-ink-soft mt-8 text-sm'>
           {post.tag} · {postDate(post.publishedAt)}
         </p>
-        <h1 className='mt-5 text-[clamp(2.2rem,5.4vw,3.75rem)]'>
+        <h1 className='pop-in mt-5 text-[clamp(2.2rem,5.4vw,4.25rem)] !font-semibold !tracking-[-0.045em]'>
           {post.title}
         </h1>
         <p className='text-ink-soft mt-6 text-lg leading-relaxed'>
           {post.excerpt}
         </p>
       </div>
-      <div className='bg-shade relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-2xl'>
+      <div className='open-up bg-shade relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-2xl'>
         <Image src={post.cover} alt='' fill priority sizes='(min-width: 1024px) 64rem, 92vw' className='object-cover' />
       </div>
       <div className='mx-auto mt-14 max-w-2xl'>
         <Prose body={post.body} />
         <div className='bg-shade mt-16 flex flex-col items-start gap-4 rounded-2xl p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8'>
           <p className='text-ink max-w-sm font-medium'>Want to learn this with a mentor, on real briefs?</p>
-          <Link href='/courses' className='btn btn-ink shrink-0'>
-            See the courses <ArrowRightIcon className='size-4' />
+          <Link href='/courses' className='btn btn-ink group shrink-0'>
+            See the courses <ArrowRightIcon className='size-4 transition-transform duration-500 ease-(--spring) group-hover:translate-x-1' />
           </Link>
         </div>
       </div>

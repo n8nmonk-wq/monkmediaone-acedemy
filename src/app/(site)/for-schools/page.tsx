@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import SectionHead from '@/components/site/SectionHead'
+import { CheckIcon } from 'lucide-react'
+
+import { BadgeArt, BoardArt, StageArt } from '@/components/site/HeroArt'
+import { Line, PageTitle } from '@/components/site/Words'
 
 export const metadata: Metadata = {
   title: 'For schools & colleges',
@@ -12,17 +15,17 @@ export const metadata: Metadata = {
 const OFFERS = [
   {
     title: 'School-approved internships',
-    text: 'Short, structured studio placements. Every intern gets a named mentor, daily hour logs and a final showcase.',
-    points: ['Consent handled with families', 'Hours record for the school', 'One finished project']
+    Art: BadgeArt,
+    points: ['A named mentor for every intern', 'Hours record for the school', 'One finished project']
   },
   {
     title: 'On-campus workshops',
-    text: 'Hands-on sessions on AI video, storytelling, design and digital marketing for a class or club. We confirm the exact duration in writing before you book.',
+    Art: BoardArt,
     points: ['Groups of 15–40', 'Phones are enough for most', 'Fits a timetable slot']
   },
   {
     title: 'Showcase support',
-    text: 'We help students turn projects into something they can present at fairs, exhibitions and open days.',
+    Art: StageArt,
     points: ['Review sessions', 'Presentation coaching', 'Studio-quality polish']
   }
 ]
@@ -32,11 +35,9 @@ export default function SchoolsPage() {
     <div className='flex flex-col gap-20 sm:gap-28'>
       <section className='grid wrap items-center gap-14 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-20'>
         <div>
-          <SectionHead
-            as='h1'
-            title='Industry exposure for your students'
-            lead='GGIS showed what happens when a school lets students explore a real industry early. We would like to do that with more schools and colleges.'
-          />
+          <PageTitle text='Industry exposure for your students.' className='!text-[clamp(2.6rem,5.4vw,6rem)]'>
+            Industry exposure for your <Line at={0.7}>students.</Line>
+          </PageTitle>
           <Link href='/enquire?interest=school-partnership' className='btn btn-ink btn-lg mt-10'>
             Talk to us about a partnership
           </Link>
@@ -48,25 +49,30 @@ export default function SchoolsPage() {
           height={440}
           priority
           sizes='(min-width: 1024px) 46vw, 92vw'
-          className='w-full rounded-2xl'
+          className='open-up w-full rounded-2xl'
         />
       </section>
 
       <section className='wrap'>
-        <SectionHead title='What we offer' />
-        <div className='mt-8 grid gap-10 lg:grid-cols-3'>
-          {OFFERS.map(o => (
-            <div key={o.title} className='border-ink border-t-2 pt-5'>
-              <h3 className='text-xl'>{o.title}</h3>
-              <p className='text-ink-soft mt-2 leading-relaxed'>{o.text}</p>
-              <ul className='mt-4 grid list-disc gap-1.5 pl-5'>
+        <h2 className='t-title rise'>What we bring to you.</h2>
+        <ul className='mt-10 grid gap-3 lg:mt-14 lg:grid-cols-3 lg:gap-4'>
+          {OFFERS.map((o, i) => (
+            <li key={o.title} className='rise bg-shade flex flex-col rounded-2xl p-6 sm:p-8'>
+              <div className='loop-art' style={{ animationDelay: `${i * 0.6}s` }}>
+                <o.Art className='mx-auto my-6 w-[clamp(10rem,16vw,18rem)]' />
+              </div>
+              <h3 className='mt-6 text-2xl sm:text-[1.75rem]'>{o.title}</h3>
+              <ul className='mt-4 grid gap-2 text-lg'>
                 {o.points.map(p => (
-                  <li key={p}>{p}</li>
+                  <li key={p} className='flex items-start gap-3'>
+                    <CheckIcon className='text-brand mt-1 size-5 shrink-0' strokeWidth={2.5} aria-hidden='true' />
+                    {p}
+                  </li>
                 ))}
               </ul>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </div>
   )

@@ -1,19 +1,23 @@
 'use client'
 
-import { useActionState, useEffect, useRef } from 'react'
+import { useActionState, useEffect, useState } from 'react'
 
-import { CheckCircle2Icon } from 'lucide-react'
+import { SendIcon } from 'lucide-react'
+
+import CourseWord from '@/components/site/CourseWord'
+import { PlaneArt } from '@/components/site/HeroArt'
 
 import { submitEnquiry } from '@/lib/actions'
+import type { Motion } from '@/lib/types'
 
-type Option = { value: string; label: string }
+export type Option = { value: string; label: string; word: string; motion: Motion }
 
 const input =
   'bg-shade w-full rounded-xl px-4 py-3 text-[0.95rem] outline-none transition-[box-shadow,background-color] duration-200 placeholder:text-ink-faint focus:bg-white focus:ring-4 focus:ring-brand/20 aria-[invalid=true]:bg-coral-tint aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-coral/40'
 
 export default function EnquiryForm({ options }: { options: Option[] }) {
   const [state, action, pending] = useActionState(submitEnquiry, undefined)
-  const interestRef = useRef<HTMLSelectElement>(null)
+  const [picked, setPicked] = useState('not-sure')
 
   // Preselect from the link that brought them here; read in the browser so the page stays static.
   useEffect(() => {
@@ -21,18 +25,21 @@ export default function EnquiryForm({ options }: { options: Option[] }) {
     const path = sp.get('path')
     const wanted = sp.get('course') ?? sp.get('interest') ?? (path ? `path-${path}` : null)
 
-    if (wanted && interestRef.current && options.some(o => o.value === wanted)) interestRef.current.value = wanted
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (wanted && options.some(o => o.value === wanted)) setPicked(wanted)
   }, [options])
+
+  const choice = options.find(o => o.value === picked)
   const err = (k: string) => state?.fieldErrors?.[k]
   const v = (k: string) => state?.values?.[k]
 
   if (state?.ok) {
     return (
       <div className='flex flex-col items-center gap-3 p-10 text-center'>
-        <span className='bg-leaf-tint grid size-16 place-items-center rounded-full'>
-          <CheckCircle2Icon className='text-leaf-ink size-8' />
-        </span>
-        <h3 className='mt-2 text-2xl font-medium'>Thanks, we have it.</h3>
+        <div className='act'>
+          <PlaneArt className='w-40' />
+        </div>
+        <h3 className='mt-4 text-3xl'>Thanks, we have it.</h3>
         <p className='text-ink-soft max-w-sm'>Someone from the studio will call or WhatsApp you within one working day with batch dates and fees.</p>
       </div>
     )
@@ -49,7 +56,15 @@ export default function EnquiryForm({ options }: { options: Option[] }) {
   )
 
   return (
-    <form action={action} className='grid gap-4' noValidate>
+    <form action={action} noValidate>
+      {choice && (
+        <div className='tile tile-loop grid h-44 place-items-center overflow-hidden sm:h-60' aria-hidden='true'>
+          <div key={choice.value} className='pop-in h-full py-2 sm:py-4'>
+            <CourseWord word={choice.word} motion={choice.motion} className='h-full' />
+          </div>
+        </div>
+      )}
+      <div className='grid grid-cols-1 gap-4 p-5 sm:p-10'>
       <div className='grid gap-4 sm:grid-cols-2'>
         {field('name', 'Your name', <input id='f-name' name='name' defaultValue={v('name')} autoComplete='name' required className={input} aria-invalid={!!err('name')} />)}
         {field(
@@ -66,7 +81,7 @@ export default function EnquiryForm({ options }: { options: Option[] }) {
       {field(
         'interest',
         'Interested in',
-        <select ref={interestRef} id='f-interest' name='interest' defaultValue={v('interest') ?? 'not-sure'} className={input} aria-invalid={!!err('interest')}>
+        <select id='f-interest' name='interest' value={picked} onChange={e => setPicked(e.target.value)} className={input} aria-invalid={!!err('interest')}>
           {options.map(o => (
             <option key={o.value} value={o.value}>
               {o.label}
@@ -88,8 +103,10 @@ export default function EnquiryForm({ options }: { options: Option[] }) {
         className='btn btn-ink btn-lg mt-2 w-full disabled:opacity-60'
       >
         {pending ? 'Sending…' : 'Send enquiry'}
+        <SendIcon className='send size-4' data-off={pending} aria-hidden='true' />
       </button>
       <p className='text-ink-faint text-xs leading-relaxed'>We only use these details to reply to you. For learners under 18 we will also speak with a parent or guardian.</p>
+      </div>
     </form>
   )
 }

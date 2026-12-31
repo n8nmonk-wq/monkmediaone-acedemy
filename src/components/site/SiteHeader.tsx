@@ -59,7 +59,7 @@ export default function SiteHeader() {
                   {...(item.external ? { target: '_blank', rel: 'noopener' } : {})}
                   aria-current={active ? 'page' : undefined}
                   className={`nav-link inline-flex items-center gap-1 rounded-full px-3 py-2 transition-colors duration-200 ${
-                    active ? 'bg-shade text-ink' : 'text-ink-soft hover:text-ink'
+                    active ? 'bg-shade text-ink' : 'nav-draw text-ink-soft hover:text-ink'
                   }`}
                 >
                   {item.label}
