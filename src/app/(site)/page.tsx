@@ -1,6 +1,6 @@
 import CareerWall from '@/components/site/CareerWall'
-import CourseStage from '@/components/site/CourseStage'
 import { GOALS } from '@/components/site/goals'
+import HeroReveal from '@/components/site/HeroReveal'
 import { Closing, Questions, Studio, Work } from '@/components/site/HomeSections'
 import { getCourses } from '@/lib/store'
 import { courseLength, courseWord } from '@/lib/types'
@@ -14,7 +14,6 @@ export default async function HomePage() {
     title: c.title,
     summary: c.summary,
     length: courseLength(c),
-    makes: c.outcomes[0],
     ...courseWord(c)
   }))
 
@@ -27,7 +26,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <CourseStage courses={courses} />
+      <HeroReveal />
       <CareerWall courses={courses} careers={careers} />
       <Studio />
       <Work />

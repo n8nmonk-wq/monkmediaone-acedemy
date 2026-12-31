@@ -6,10 +6,12 @@ import Link from 'next/link'
 
 import { ArrowRightIcon, BoxIcon, ClapperboardIcon, LayoutGridIcon, MegaphoneIcon, PenToolIcon, type LucideIcon } from 'lucide-react'
 
-import type { HomeCourse } from '@/components/site/CourseStage'
 import CourseWord from '@/components/site/CourseWord'
+import type { Motion } from '@/lib/types'
 
 const ICON: Record<string, LucideIcon> = { editor: ClapperboardIcon, marketer: MegaphoneIcon, '3d': BoxIcon, designer: PenToolIcon }
+
+export type HomeCourse = { slug: string; title: string; summary: string; length: string; word: string; motion: Motion }
 
 export type Career = { id: string; label: string; weeks: number; slugs: string[] }
 

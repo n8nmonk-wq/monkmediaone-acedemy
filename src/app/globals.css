@@ -513,14 +513,50 @@ html:has(.site) { font-size: 16px; }
   .site .t-title { font-size: clamp(2.25rem, 5vw, 5rem); line-height: 1.04; font-weight: 600; letter-spacing: -0.045em; word-spacing: 0.07em; text-wrap: balance; }
 }
 
-/* First screen: one course at a time */
-.stage-in { animation: stage-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes stage-in { from { opacity: 0; transform: translateY(18%); } }
-.stage-tab i { position: absolute; inset: 0 0 auto; height: 3px; background: #1b1a1820; overflow: hidden; }
-.stage-tab i::after { content: ''; position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
-.stage-tab[aria-selected='true'] i::after { transform: none; }
-.stage-tab[aria-selected='true'][data-run='true'] i::after { animation: tab-run 4.8s linear both; }
-@keyframes tab-run { from { transform: scaleX(0); } }
+/* Hero reveal: the curtain is cut and opens, lines rise, then each word acts at its --at time. */
+.site .hero-line {
+  font-size: min(17vw, 14svh);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+@media (min-width: 40rem) { .site .hero-line { font-size: min(13vw, 19svh); } }
+.hl { display: block; white-space: nowrap; animation: hl-up 1s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both; }
+@keyframes hl-up { from { opacity: 0; transform: translateY(45%); } }
+.hero-foot { animation: hl-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.8s both; }
+
+.hw { --go: 1; position: relative; display: inline-block; animation: hw-act 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--at) both; }
+@keyframes hw-act { from { --go: 0; } }
+
+.hw-cut > span { display: block; clip-path: inset(-20% 46% -20% -20%); transform: translateY(calc(var(--go) * -0.07em)); }
+.hw-cut > span + span { position: absolute; inset: 0; clip-path: inset(-20% -20% -20% 54%); transform: translateY(calc(var(--go) * 0.07em)); }
+.hw-cut > i { position: absolute; top: 0; bottom: 0; left: 54%; width: 0.026em; background: var(--color-gold); transform: scaleY(var(--go)); transform-origin: top; }
+.hw-cut > i::before { content: ''; position: absolute; top: 0; left: 50%; width: 0.13em; height: 0.13em; background: inherit; clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); transform: translateX(-50%); }
+
+.hw-box { margin-inline: 0.09em 0.12em; }
+.hw-box > i { position: absolute; inset: 0.06em -0.07em -0.02em; border: 0.018em solid var(--color-brand); opacity: var(--go); transform: scale(calc(1.12 - var(--go) * 0.12)); }
+.hw-box b { position: absolute; width: 0.085em; height: 0.085em; margin: -0.0425em; background: #fff; border: 0.018em solid var(--color-brand); }
+
+.hw-depth { margin-right: 0.12em; }
+.hw-depth > em { position: relative; font-style: normal; }
+.hw-depth > span { position: absolute; inset: 0; color: #fff; -webkit-text-stroke: 0.012em var(--color-ink); transform: translate(calc(var(--i) * var(--go) * 0.026em), calc(var(--i) * var(--go) * -0.026em)); }
+
+.hw-grow > span { display: inline-block; transform-origin: 50% 82%; transform: scale(calc(0.7 + clamp(0, var(--go) * 2 - var(--i) * 0.1, 1) * 0.3)); }
+
+.curtain { position: absolute; inset: 0; z-index: 2; pointer-events: none; animation: curtain-off 0s 2.1s both; }
+@keyframes curtain-off { to { visibility: hidden; } }
+.curtain > span { position: absolute; inset: 0; display: grid; place-items: center; background: var(--color-ink); color: #fff; clip-path: inset(0 50% 0 0); animation: part-left 0.95s cubic-bezier(0.76, 0, 0.24, 1) 1.05s both; }
+.curtain > span + span { clip-path: inset(0 0 0 50%); animation-name: part-right; }
+.curtain b { font-size: min(27vw, 52svh); font-weight: 700; line-height: 1; letter-spacing: -0.05em; }
+.curtain > span b { animation: slip-up 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both; }
+.curtain > span + span b { animation-name: slip-down; }
+@keyframes slip-up { to { transform: translateY(-0.08em); } }
+@keyframes slip-down { to { transform: translateY(0.08em); } }
+@keyframes part-left { to { transform: translateX(-50%); } }
+@keyframes part-right { to { transform: translateX(50%); } }
+.curtain > i { position: absolute; inset: 0 auto 0 50%; width: 4px; margin-left: -2px; background: var(--color-gold); transform-origin: top; animation: blade 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both, blade-off 0.2s 1.05s forwards; }
+@keyframes blade { from { transform: scaleY(0); } }
+@keyframes blade-off { to { opacity: 0; } }
 
 /* Career filter */
 .pop-in { animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -533,5 +569,6 @@ html:has(.site) { font-size: 16px; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
 @media (prefers-reduced-motion: reduce) {
-  .site .tile-loop, .stage-in, .pop-in, .stage-tab i::after { animation: none !important; }
+  .site .tile-loop, .pop-in, .hl, .hw, .hero-foot { animation: none !important; }
+  .curtain { display: none; }
 }
